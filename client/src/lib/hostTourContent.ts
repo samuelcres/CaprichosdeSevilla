@@ -1,0 +1,132 @@
+import type { Language } from '@/lib/i18n';
+
+export type HostStep = 'welcome' | 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'tools' | 'end';
+
+export const HOST_STEPS: { id: HostStep; target: string | null }[] = [
+  { id: 'welcome', target: null },
+  { id: 'transport', target: '[data-testid="card-menu-transport"]' },
+  { id: 'checkin', target: '[data-testid="card-menu-checkin"]' },
+  { id: 'wifi', target: '[data-testid="card-menu-wifi"]' },
+  { id: 'tourism', target: '[data-testid="card-menu-tourism"]' },
+  { id: 'events', target: '[data-testid="card-menu-events"]' },
+  { id: 'contact', target: '[data-testid="card-menu-contact"]' },
+  { id: 'tools', target: '[data-tour="tools"]' },
+  { id: 'end', target: '[data-testid="button-guide"]' },
+];
+
+interface HostText {
+  name: string;
+  steps: Record<HostStep, string>;
+  wifiIbarra: string;
+  next: string;
+  back: string;
+  skip: string;
+  start: string;
+  finish: string;
+  replay: string;
+}
+
+export const HOST: Record<Language, HostText> = {
+  es: {
+    name: 'Rocío',
+    steps: {
+      welcome: '¡Hola! Soy Rocío y te doy la bienvenida al {apt}. En un minuto te enseño todo lo que puedes hacer con esta web.',
+      transport: 'Aquí ves cómo llegar desde el aeropuerto, la estación o en coche, con tiempos y precios. Hasta tienes una pantalla para enseñarle la dirección al taxista.',
+      checkin: 'Las instrucciones de llegada, paso a paso y con fotos, para que entres al apartamento sin complicaciones.',
+      wifi: 'La clave del Wi-Fi a un toque y cómo funciona todo en el apartamento.',
+      tourism: 'Dónde comer cerca y qué pedir en cada sitio, las visitas imprescindibles con entradas oficiales, rutas a pie y los servicios del barrio: farmacias, supermercados, cajeros…',
+      events: 'Conciertos, espectáculos y planes en Sevilla para los días que estés aquí.',
+      contact: 'Cómo hablar con nosotros y, si lo necesitas, el hospital y la farmacia de guardia más cercanos.',
+      tools: 'Aquí arriba puedes buscar cualquier cosa, ver el tiempo de tus días y abrir el mapa. Y con el icono verde nos escribes por WhatsApp. ¡Todo en tu idioma!',
+      end: '¿Quieres volver a verme? Pulsa este botón cuando quieras. ¡Que disfrutes de Sevilla!',
+    },
+    wifiIbarra: 'La clave del Wi-Fi a un toque y guías sencillas del aire acondicionado, la lavadora, la cocina y la tele.',
+    next: 'Siguiente', back: 'Atrás', skip: 'Saltar', start: '¡Vamos!', finish: '¡A disfrutar!',
+    replay: 'Ver la presentación de Rocío',
+  },
+  en: {
+    name: 'Rocío',
+    steps: {
+      welcome: 'Hi! I’m Rocío and welcome to {apt}. In one minute I’ll show you everything you can do with this website.',
+      transport: 'Here’s how to get here from the airport, the train station or by car, with times and prices. There’s even a screen to show the address to your taxi driver.',
+      checkin: 'Arrival instructions, step by step and with photos, so you can get into the apartment hassle-free.',
+      wifi: 'The Wi-Fi password in one tap and how everything works in the apartment.',
+      tourism: 'Where to eat nearby and what to order at each place, the must-see sights with official tickets, walking routes and local services: pharmacies, supermarkets, ATMs…',
+      events: 'Concerts, shows and things to do in Seville during your stay.',
+      contact: 'How to reach us and, if you need it, the nearest hospital and on-duty pharmacy.',
+      tools: 'Up here you can search for anything, check the weather for your dates and open the map. And the green icon lets you message us on WhatsApp. All in your language!',
+      end: 'Want to see me again? Tap this button any time. Enjoy Seville!',
+    },
+    wifiIbarra: 'The Wi-Fi password in one tap and simple guides for the air conditioning, washing machine, kitchen and TV.',
+    next: 'Next', back: 'Back', skip: 'Skip', start: 'Let’s go!', finish: 'Enjoy!',
+    replay: 'Watch Rocío’s introduction',
+  },
+  fr: {
+    name: 'Rocío',
+    steps: {
+      welcome: 'Bonjour ! Je suis Rocío et je vous souhaite la bienvenue au {apt}. En une minute, je vous montre tout ce que vous pouvez faire avec ce site.',
+      transport: 'Ici, comment venir depuis l’aéroport, la gare ou en voiture, avec durées et prix. Il y a même un écran pour montrer l’adresse au chauffeur de taxi.',
+      checkin: 'Les instructions d’arrivée, étape par étape et en photos, pour entrer dans l’appartement sans difficulté.',
+      wifi: 'Le code Wi-Fi en un geste et le fonctionnement de tout l’appartement.',
+      tourism: 'Où manger près d’ici et quoi commander dans chaque adresse, les visites incontournables avec billets officiels, des balades à pied et les services du quartier : pharmacies, supermarchés, distributeurs…',
+      events: 'Concerts, spectacles et sorties à Séville pendant votre séjour.',
+      contact: 'Comment nous joindre et, si besoin, l’hôpital et la pharmacie de garde les plus proches.',
+      tools: 'Ici en haut, vous pouvez tout rechercher, voir la météo de vos dates et ouvrir la carte. L’icône verte vous permet de nous écrire sur WhatsApp. Le tout dans votre langue !',
+      end: 'Envie de me revoir ? Appuyez sur ce bouton quand vous voulez. Profitez bien de Séville !',
+    },
+    wifiIbarra: 'Le code Wi-Fi en un geste et des guides simples pour la climatisation, le lave-linge, la cuisine et la télé.',
+    next: 'Suivant', back: 'Retour', skip: 'Passer', start: 'C’est parti !', finish: 'Bon séjour !',
+    replay: 'Revoir la présentation de Rocío',
+  },
+  de: {
+    name: 'Rocío',
+    steps: {
+      welcome: 'Hallo! Ich bin Rocío und heiße Sie im {apt} willkommen. In einer Minute zeige ich Ihnen alles, was diese Website kann.',
+      transport: 'Hier sehen Sie, wie Sie vom Flughafen, vom Bahnhof oder mit dem Auto herkommen, mit Zeiten und Preisen. Es gibt sogar eine Ansicht, um dem Taxifahrer die Adresse zu zeigen.',
+      checkin: 'Die Anreise-Anleitung Schritt für Schritt mit Fotos, damit Sie problemlos in die Wohnung kommen.',
+      wifi: 'Das WLAN-Passwort mit einem Tipp und wie alles in der Wohnung funktioniert.',
+      tourism: 'Wo man in der Nähe isst und was man dort bestellt, die wichtigsten Sehenswürdigkeiten mit offiziellen Tickets, Spaziergänge und Services im Viertel: Apotheken, Supermärkte, Geldautomaten…',
+      events: 'Konzerte, Shows und Unternehmungen in Sevilla während Ihres Aufenthalts.',
+      contact: 'So erreichen Sie uns und, falls nötig, das nächste Krankenhaus und die Notdienst-Apotheke.',
+      tools: 'Hier oben können Sie alles suchen, das Wetter für Ihre Tage sehen und die Karte öffnen. Über das grüne Symbol schreiben Sie uns per WhatsApp. Alles in Ihrer Sprache!',
+      end: 'Möchten Sie mich wiedersehen? Tippen Sie jederzeit auf diese Taste. Viel Freude in Sevilla!',
+    },
+    wifiIbarra: 'Das WLAN-Passwort mit einem Tipp und einfache Anleitungen für Klimaanlage, Waschmaschine, Küche und Fernseher.',
+    next: 'Weiter', back: 'Zurück', skip: 'Überspringen', start: 'Los geht’s!', finish: 'Viel Spaß!',
+    replay: 'Rocíos Vorstellung ansehen',
+  },
+  it: {
+    name: 'Rocío',
+    steps: {
+      welcome: 'Ciao! Sono Rocío e ti do il benvenuto al {apt}. In un minuto ti mostro tutto quello che puoi fare con questo sito.',
+      transport: 'Qui vedi come arrivare dall’aeroporto, dalla stazione o in auto, con tempi e prezzi. C’è anche una schermata per mostrare l’indirizzo al tassista.',
+      checkin: 'Le istruzioni di arrivo, passo dopo passo e con foto, per entrare nell’appartamento senza complicazioni.',
+      wifi: 'La password del Wi-Fi con un tocco e come funziona tutto nell’appartamento.',
+      tourism: 'Dove mangiare vicino e cosa ordinare in ogni locale, le visite imperdibili con biglietti ufficiali, percorsi a piedi e i servizi del quartiere: farmacie, supermercati, bancomat…',
+      events: 'Concerti, spettacoli e cose da fare a Siviglia durante il tuo soggiorno.',
+      contact: 'Come contattarci e, se serve, l’ospedale e la farmacia di turno più vicini.',
+      tools: 'Qui in alto puoi cercare qualsiasi cosa, vedere il meteo dei tuoi giorni e aprire la mappa. Con l’icona verde ci scrivi su WhatsApp. Tutto nella tua lingua!',
+      end: 'Vuoi rivedermi? Tocca questo pulsante quando vuoi. Goditi Siviglia!',
+    },
+    wifiIbarra: 'La password del Wi-Fi con un tocco e guide semplici per aria condizionata, lavatrice, cucina e TV.',
+    next: 'Avanti', back: 'Indietro', skip: 'Salta', start: 'Andiamo!', finish: 'Buon soggiorno!',
+    replay: 'Rivedi la presentazione di Rocío',
+  },
+  zh: {
+    name: 'Rocío',
+    steps: {
+      welcome: '你好！我是 Rocío，欢迎来到 {apt}。花一分钟，我带你看看这个网站能做的一切。',
+      transport: '这里告诉你如何从机场、火车站或自驾前来，附有时间和价格，还有一个可以直接给出租车司机看地址的页面。',
+      checkin: '图文并茂的入住步骤，让你轻松进入公寓。',
+      wifi: '一键查看 Wi-Fi 密码，以及公寓里各种设备的使用方法。',
+      tourism: '附近哪里吃、每家点什么，必去景点和官方门票，步行路线，以及周边服务：药店、超市、取款机……',
+      events: '你在塞维利亚期间的音乐会、演出和活动。',
+      contact: '如何联系我们；如有需要，还有最近的医院和值班药店。',
+      tools: '在上方可以搜索任何内容、查看你入住期间的天气并打开地图。点绿色图标即可通过 WhatsApp 联系我们。全部支持你的语言！',
+      end: '想再看一遍？随时点这个按钮。祝你在塞维利亚玩得开心！',
+    },
+    wifiIbarra: '一键查看 Wi-Fi 密码，还有空调、洗衣机、厨房和电视的简明指南。',
+    next: '下一步', back: '上一步', skip: '跳过', start: '开始吧！', finish: '玩得开心！',
+    replay: '再看一遍 Rocío 的介绍',
+  },
+};

@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun } from 'lucide-react';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
+import HostTour, { hostTourSeen } from '@/components/HostTour';
 import { WeatherChip } from '@/components/Extras';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
@@ -70,6 +71,14 @@ interface MainMenuProps {
 export default function MainMenu({ options, onSelect, onBack, apartment, apartmentName, currentLanguage, onLanguageChange, t, showBackButton = true }: MainMenuProps) {
   const whatsappLink = hostWhatsAppLink(apartment, currentLanguage);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [hostOpen, setHostOpen] = useState(false);
+
+  // La primera vez que se abre la web, Rocío presenta la app.
+  useEffect(() => {
+    if (hostTourSeen()) return;
+    const id = window.setTimeout(() => setHostOpen(true), 700);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const currentLang = languages.find(l => l.code === currentLanguage);
   const apartmentBgUrl = apartment === 'ibarra' ? ibarraImageUrl : quevedoImageUrl;
@@ -173,7 +182,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
       <div className="relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4 md:p-6">
         <div className="max-w-4xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3 sm:block sm:space-y-6">
-          <div className="text-center sm:space-y-2 shrink-0">
+          <div className="text-center sm:space-y-2 shrink-0" data-tour="tools">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">
               {apartmentName}
             </h1>
@@ -233,7 +242,10 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
         currentLanguage={currentLanguage}
         apartment={apartment}
         onNavigate={(id) => onSelect(id)}
+        onReplayHost={() => { setGuideOpen(false); window.setTimeout(() => setHostOpen(true), 250); }}
       />
+
+      <HostTour open={hostOpen} onClose={() => setHostOpen(false)} apartment={apartment} lang={currentLanguage} />
     </div>
   );
 }

@@ -2,6 +2,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Bus, Key, Wifi, UtensilsCrossed, PartyPopper, Phone, ChevronRight, BookOpen } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
 import { GUIDE, SectionId } from '@/lib/guideContent';
+import { HOST } from '@/lib/hostTourContent';
+import HostCharacter from '@/components/HostCharacter';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -12,6 +14,7 @@ interface GuideDialogProps {
   currentLanguage: Language;
   apartment?: Apartment;
   onNavigate?: (id: SectionId) => void;
+  onReplayHost?: () => void;
 }
 
 const SECTIONS: { id: SectionId; icon: typeof Bus; color: string }[] = [
@@ -23,7 +26,7 @@ const SECTIONS: { id: SectionId; icon: typeof Bus; color: string }[] = [
   { id: 'contact', icon: Phone, color: 'bg-red-100 text-red-700' },
 ];
 
-export default function GuideDialog({ open, onOpenChange, t, currentLanguage, apartment, onNavigate }: GuideDialogProps) {
+export default function GuideDialog({ open, onOpenChange, t, currentLanguage, apartment, onNavigate, onReplayHost }: GuideDialogProps) {
   const G = GUIDE[currentLanguage] || GUIDE.en;
   const isIbarra = apartment === 'ibarra';
   const aptName = apartment === 'quevedo' ? 'Capricho de Quevedo' : apartment === 'ibarra' ? 'Capricho de Ibarra' : 'Caprichos de Sevilla';
@@ -54,6 +57,21 @@ export default function GuideDialog({ open, onOpenChange, t, currentLanguage, ap
         </div>
 
         <div className="p-4 space-y-5">
+          {onReplayHost && (
+            <button
+              type="button"
+              onClick={onReplayHost}
+              className="w-full rounded-2xl bg-primary/10 border border-primary/20 p-2 pr-4 flex items-center gap-3 text-left active:bg-primary/20 transition-colors"
+              data-testid="button-replay-host"
+            >
+              <span className="shrink-0 w-12 h-12 rounded-full bg-white overflow-hidden flex items-start justify-center">
+                <HostCharacter className="w-14 h-[70px] -mt-1" />
+              </span>
+              <span className="font-semibold text-sm text-primary flex-1">{(HOST[currentLanguage] || HOST.en).replay}</span>
+              <ChevronRight className="w-4 h-4 text-primary" />
+            </button>
+          )}
+
           {/* Recorrido de la estancia */}
           <section>
             <h3 className="font-bold text-base mb-2">{G.journeyTitle}</h3>
