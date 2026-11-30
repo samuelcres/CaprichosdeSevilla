@@ -17,25 +17,37 @@ function markSeen() {
 // Voz: la síntesis de voz del propio navegador, en el idioma de la app.
 const SOUND_KEY = 'cs_host_sound';
 const SPEECH_LANG: Record<Language, string> = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', zh: 'zh-CN' };
-const FEMALE_HINTS = /(female|mujer|m[oó]nica|paulina|helena|elvira|lucia|laura|marisol|samantha|serena|kate|karen|moira|tessa|libby|sonia|susan|amelie|am[eé]lie|audrey|aurelie|julie|denise|anna|petra|katja|vicki|alice|elsa|federica|isabella|ting|mei|xiaoxiao|xiaoyi|huihui|yaoyao|li-mu|sin-ji)/i;
-const MALE_HINTS = /(male|jorge|diego|juan|pablo|alvaro|daniel|thomas|oliver|arthur|fred|alex|nicolas|henri|markus|hans|conrad|stefan|luca|diego|cosimo|kangkang|yunxi|yunyang)/i;
+// Voces femeninas conocidas en iPhone/Mac, Windows/Edge, Chrome y Android, por orden de preferencia.
+const FEMALE_VOICES: Record<Language, string[]> = {
+  es: ['mónica', 'monica', 'paulina', 'marisol', 'isabela', 'elvira', 'helena', 'laura', 'lucia', 'ximena', 'dalia', 'sabina', 'google español', 'es-es-x-eea', 'es-es-x-eec', 'es-us-x-esc', 'sandy', 'shelley', 'flo'],
+  en: ['kate', 'serena', 'martha', 'stephanie', 'sonia', 'libby', 'hazel', 'susan', 'samantha', 'karen', 'moira', 'tessa', 'zira', 'aria', 'jenny', 'google uk english female', 'google us english', 'en-gb-x-gba', 'en-gb-x-gbc', 'en-gb-x-gbg', 'en-us-x-sfg', 'en-us-x-tpc', 'sandy', 'shelley', 'flo'],
+  fr: ['amélie', 'amelie', 'audrey', 'aurélie', 'aurelie', 'marie', 'denise', 'julie', 'hortense', 'eloise', 'sylvie', 'google français', 'fr-fr-x-fra', 'fr-fr-x-frc', 'fr-fr-x-vlf', 'sandy', 'shelley', 'flo'],
+  de: ['anna', 'petra', 'helena', 'katja', 'hedda', 'amala', 'marlene', 'vicki', 'google deutsch', 'de-de-x-dea', 'de-de-x-nfh', 'sandy', 'shelley', 'flo'],
+  it: ['alice', 'federica', 'paola', 'elsa', 'isabella', 'google italiano', 'it-it-x-kda', 'it-it-x-itb', 'sandy', 'shelley', 'flo'],
+  zh: ['tingting', 'ting-ting', 'lili', 'meijia', 'yu-shu', 'huihui', 'yaoyao', 'xiaoxiao', 'xiaoyi', 'google 普通话', 'google 普通話', 'cmn-cn-x-cce', 'cmn-cn-x-ssa'],
+};
+const MALE_VOICE = /(\bmale\b|jorge|diego|juan|pablo|alvaro|álvaro|daniel|thomas|oliver|arthur|fred|alex|nicolas|henri|markus|hans|conrad|stefan|luca|cosimo|kangkang|yunxi|yunyang|rocko|reed|eddy|grandpa|ralph|albert|aaron|gordon|rishi|jacques|\bpaul\b|george|david|\bmark\b|\bguy\b|ryan|x-eed|x-eef|x-frb|x-frd|x-deb|x-ded|x-itc|x-itd|x-gbb|x-gbd|x-rjs|x-iol)/i;
+const NOVELTY = /(bad news|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|whisper|jester|organ|superstar|good news|junior|kathy|princess)/i;
 
 const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
-function pickVoice(lang: Language): SpeechSynthesisVoice | undefined {
-  const all = window.speechSynthesis.getVoices();
-  const code = SPEECH_LANG[lang];
+// Devuelve la voz y si es seguro que es de mujer.
+function pickVoice(lang: Language): { voice?: SpeechSynthesisVoice; female: boolean } {
+  const all = window.speechSynthesis.getVoices().filter((v) => !NOVELTY.test(v.name));
+  const code = SPEECH_LANG[lang].toLowerCase();
   const base = code.slice(0, 2);
-  const exact = all.filter((v) => v.lang.replace('_', '-').toLowerCase() === code.toLowerCase());
-  const same = all.filter((v) => v.lang.toLowerCase().startsWith(base));
-  for (const pool of [exact, same]) {
-    const female = pool.find((v) => FEMALE_HINTS.test(v.name) && !/\bmale\b/i.test(v.name));
-    if (female) return female;
-    const notMale = pool.find((v) => !MALE_HINTS.test(v.name));
-    if (notMale) return notMale;
-    if (pool[0]) return pool[0];
+  const norm = (v: SpeechSynthesisVoice) => v.lang.replace('_', '-').toLowerCase();
+  const sameLang = all.filter((v) => norm(v).startsWith(base) || (lang === 'zh' && /^(zh|cmn)/.test(norm(v))));
+  const exactFirst = [...sameLang].sort((a, b) => Number(norm(b) === code) - Number(norm(a) === code));
+  const id = (v: SpeechSynthesisVoice) => `${v.name} ${v.voiceURI}`.toLowerCase();
+  for (const name of FEMALE_VOICES[lang]) {
+    const v = exactFirst.find((x) => id(x).includes(name) && !MALE_VOICE.test(x.name));
+    if (v) return { voice: v, female: true };
   }
-  return undefined;
+  const female = exactFirst.find((v) => /female|mujer|femme|weiblich|donna|女/i.test(id(v)));
+  if (female) return { voice: female, female: true };
+  const notMale = exactFirst.find((v) => !MALE_VOICE.test(id(v)));
+  return { voice: notMale, female: false };
 }
 
 function readSound(): boolean {
@@ -89,10 +101,11 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     synth.cancel();
     const u = new SpeechSynthesisUtterance(t);
     u.lang = SPEECH_LANG[lang] || 'en-GB';
-    const v = pickVoice(lang);
-    if (v) u.voice = v;
+    const { voice, female } = pickVoice(lang);
+    if (voice) u.voice = voice;
     u.rate = lang === 'zh' ? 0.95 : 1;
-    u.pitch = 1.08;
+    // Si no hay una voz de mujer reconocida, se sube el tono para que suene femenina.
+    u.pitch = female ? 1.05 : 1.35;
     u.onstart = () => setVoiceTalking(true);
     u.onend = () => setVoiceTalking(false);
     u.onerror = () => setVoiceTalking(false);
