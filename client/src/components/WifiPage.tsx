@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import PageHeader from './PageHeader';
-import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode } from 'lucide-react';
+import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } from 'lucide-react';
 import { AC, WASHER, UI, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
-import { AcPanel, WasherPanel } from './ApplianceGuides';
+import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
+import { AcPanel, WasherPanel, KitchenPanel, TvPanel } from './ApplianceGuides';
 import { Apartment, Language } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
 import qrIbarraUrl from '@assets/QR Ibarra_1759701422984.png';
@@ -22,7 +23,7 @@ interface WifiPageProps {
 export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: WifiPageProps) {
   const [copied, setCopied] = useState<'ssid' | 'password' | null>(null);
   const [showQr, setShowQr] = useState(false);
-  const [tab, setTab] = useState<'wifi' | 'ac' | 'washer'>('wifi');
+  const [tab, setTab] = useState<'wifi' | 'ac' | 'washer' | 'kitchen' | 'tv'>('wifi');
   const { toast } = useToast();
   const U = UI[currentLanguage] || UI.en;
   const has = APARTMENT_APPLIANCES[apartment];
@@ -30,6 +31,8 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
     { id: 'wifi' as const, label: U.wifiTab, icon: Wifi },
     ...(has.ac ? [{ id: 'ac' as const, label: (AC[currentLanguage] || AC.en).tab, icon: AirVent }] : []),
     ...(has.washer ? [{ id: 'washer' as const, label: (WASHER[currentLanguage] || WASHER.en).tab, icon: WashingMachine }] : []),
+    ...(has.kitchen ? [{ id: 'kitchen' as const, label: (KITCHEN[currentLanguage] || KITCHEN.en).tab, icon: CookingPot }] : []),
+    ...(has.tv ? [{ id: 'tv' as const, label: (TV[currentLanguage] || TV.en).tab, icon: Tv }] : []),
   ];
 
   const wifiData = apartment === 'ibarra' ? t.wifi.ibarra : t.wifi.quevedo;
@@ -136,6 +139,8 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
 
         {tab === 'ac' && <AcPanel g={AC[currentLanguage] || AC.en} />}
         {tab === 'washer' && <WasherPanel g={WASHER[currentLanguage] || WASHER.en} />}
+        {tab === 'kitchen' && <KitchenPanel g={KITCHEN[currentLanguage] || KITCHEN.en} />}
+        {tab === 'tv' && <TvPanel g={TV[currentLanguage] || TV.en} />}
       </div>
     </div>
   );

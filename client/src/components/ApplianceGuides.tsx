@@ -1,6 +1,11 @@
 import { AlertTriangle, Power, Thermometer, Fan, Wind, Timer, Lock, Lightbulb, CircleDot } from 'lucide-react';
 import { AcGuide, AcButton, WasherGuide } from '@/lib/applianceGuides';
+import { KitchenGuide, SimpleGuide, TvGuide } from '@/lib/kitchenTvGuides';
 import acPhoto from '@assets/mando_aire_ibarra.webp';
+import washerPhoto from '@assets/lavadora_ibarra.webp';
+import hobPhoto from '@assets/vitro_ibarra.webp';
+import microwavePhoto from '@assets/microondas_ibarra.webp';
+import fridgePhoto from '@assets/nevera_ibarra.webp';
 
 const AC_ICONS: Record<AcButton, typeof Power> = {
   power: Power,
@@ -20,6 +25,86 @@ function Box({ title, children, icon: Icon }: { title: string; children: React.R
       </h3>
       {children}
     </section>
+  );
+}
+
+function Photo({ src, caption }: { src: string; caption: string }) {
+  return (
+    <div className="rounded-2xl bg-white border border-border shadow-sm overflow-hidden">
+      <img src={src} alt={caption} loading="lazy" className="w-full h-auto max-h-80 object-cover" />
+      <p className="px-4 py-2.5 text-xs text-muted-foreground border-t">{caption}</p>
+    </div>
+  );
+}
+
+function Alert({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 flex gap-3">
+      <AlertTriangle className="w-6 h-6 text-amber-600 shrink-0" />
+      <div className="space-y-1">
+        <p className="font-bold text-amber-900 leading-snug">{title}</p>
+        <p className="text-sm text-amber-900/90 leading-snug">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function SimpleGuidePanel({ g, photo, id }: { g: SimpleGuide; photo?: string; id: string }) {
+  return (
+    <div className="space-y-3" data-testid={`guide-${id}`}>
+      {photo ? <Photo src={photo} caption={g.model} /> : <p className="text-xs text-muted-foreground px-1">{g.model}</p>}
+      {g.alertTitle && g.alert && <Alert title={g.alertTitle} text={g.alert} />}
+      <Box title={g.stepsTitle}>
+        <ol className="space-y-2">
+          {g.steps.map((step, i) => (
+            <li key={i} className="flex gap-3 text-sm">
+              <span className="shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center">{i + 1}</span>
+              <span className="leading-snug pt-0.5">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </Box>
+      <Box title={g.tipsTitle} icon={Lightbulb}>
+        <ul className="space-y-1.5 text-sm text-muted-foreground">
+          {g.tips.map((tip) => (
+            <li key={tip} className="flex gap-2"><span className="text-primary">•</span><span className="leading-snug">{tip}</span></li>
+          ))}
+        </ul>
+      </Box>
+    </div>
+  );
+}
+
+export function KitchenPanel({ g }: { g: KitchenGuide }) {
+  const items = [
+    { id: 'hob', guide: g.hob, photo: hobPhoto },
+    { id: 'microwave', guide: g.microwave, photo: microwavePhoto },
+    { id: 'fridge', guide: g.fridge, photo: fridgePhoto },
+  ];
+  return (
+    <div className="space-y-6" data-testid="panel-kitchen">
+      <nav className="flex gap-2 overflow-x-auto pb-1">
+        {items.map((it) => (
+          <a key={it.id} href={`#kitchen-${it.id}`} className="shrink-0 rounded-full border border-border bg-white px-3 py-1.5 text-xs font-semibold text-primary shadow-sm">
+            {it.guide.title}
+          </a>
+        ))}
+      </nav>
+      {items.map((it) => (
+        <section key={it.id} id={`kitchen-${it.id}`} className="space-y-3 scroll-mt-20">
+          <h2 className="font-bold text-lg px-1">{it.guide.title}</h2>
+          <SimpleGuidePanel g={it.guide} photo={it.photo} id={it.id} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function TvPanel({ g }: { g: TvGuide }) {
+  return (
+    <div data-testid="panel-tv">
+      <SimpleGuidePanel g={g} id="tv" />
+    </div>
   );
 }
 
@@ -80,7 +165,7 @@ export function AcPanel({ g }: { g: AcGuide }) {
 export function WasherPanel({ g }: { g: WasherGuide }) {
   return (
     <div className="space-y-3" data-testid="panel-washer">
-      <p className="text-xs text-muted-foreground px-1">{g.model}</p>
+      <Photo src={washerPhoto} caption={g.model} />
 
       <Box title={g.stepsTitle}>
         <ol className="space-y-2">

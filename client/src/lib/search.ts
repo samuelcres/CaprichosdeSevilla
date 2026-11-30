@@ -7,6 +7,7 @@ import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
 import { visitDetails } from '@/lib/visitData';
 import { GUIDE } from '@/lib/guideContent';
 import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
+import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
 
 export type SearchSection = 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact';
@@ -169,6 +170,16 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
   if (app?.washer) {
     const wa: any = WASHER[lang] ?? WASHER.es;
     docs.push({ id: 'appliance:washer', section: 'wifi', title: wa.title ?? 'Washer', text: collect(wa).filter((s) => !isUrl(s)).join('. ') });
+  }
+  if (app?.kitchen) {
+    const k: any = KITCHEN[lang] ?? KITCHEN.es;
+    for (const key of ['hob', 'microwave', 'fridge']) {
+      docs.push({ id: `appliance:${key}`, section: 'wifi', title: k[key].title, text: collect(k[key]).join('. ') });
+    }
+  }
+  if (app?.tv) {
+    const tv: any = TV[lang] ?? TV.es;
+    docs.push({ id: 'appliance:tv', section: 'wifi', title: tv.title, text: collect(tv).join('. ') });
   }
 
   // Barrio y costumbres
