@@ -24,6 +24,8 @@ interface HostText {
   start: string;
   finish: string;
   replay: string;
+  listen: string;
+  mute: string;
 }
 
 export const HOST: Record<Language, HostText> = {
@@ -43,6 +45,7 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: 'La clave del Wi-Fi a un toque y guías sencillas del aire acondicionado, la lavadora, la cocina y la tele.',
     next: 'Siguiente', back: 'Atrás', skip: 'Saltar', start: '¡Vamos!', finish: '¡A disfrutar!',
     replay: 'Ver la presentación de Rocío',
+    listen: 'Escuchar', mute: 'Silenciar',
   },
   en: {
     name: 'Rocío',
@@ -60,6 +63,7 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: 'The Wi-Fi password in one tap and simple guides for the air conditioning, washing machine, kitchen and TV.',
     next: 'Next', back: 'Back', skip: 'Skip', start: 'Let’s go!', finish: 'Enjoy!',
     replay: 'Watch Rocío’s introduction',
+    listen: 'Listen', mute: 'Mute',
   },
   fr: {
     name: 'Rocío',
@@ -77,6 +81,7 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: 'Le code Wi-Fi en un geste et des guides simples pour la climatisation, le lave-linge, la cuisine et la télé.',
     next: 'Suivant', back: 'Retour', skip: 'Passer', start: 'C’est parti !', finish: 'Bon séjour !',
     replay: 'Revoir la présentation de Rocío',
+    listen: 'Écouter', mute: 'Couper le son',
   },
   de: {
     name: 'Rocío',
@@ -94,6 +99,7 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: 'Das WLAN-Passwort mit einem Tipp und einfache Anleitungen für Klimaanlage, Waschmaschine, Küche und Fernseher.',
     next: 'Weiter', back: 'Zurück', skip: 'Überspringen', start: 'Los geht’s!', finish: 'Viel Spaß!',
     replay: 'Rocíos Vorstellung ansehen',
+    listen: 'Anhören', mute: 'Stumm',
   },
   it: {
     name: 'Rocío',
@@ -111,6 +117,7 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: 'La password del Wi-Fi con un tocco e guide semplici per aria condizionata, lavatrice, cucina e TV.',
     next: 'Avanti', back: 'Indietro', skip: 'Salta', start: 'Andiamo!', finish: 'Buon soggiorno!',
     replay: 'Rivedi la presentazione di Rocío',
+    listen: 'Ascolta', mute: 'Silenzia',
   },
   zh: {
     name: 'Rocío',
@@ -128,5 +135,6 @@ export const HOST: Record<Language, HostText> = {
     wifiIbarra: '一键查看 Wi-Fi 密码，还有空调、洗衣机、厨房和电视的简明指南。',
     next: '下一步', back: '上一步', skip: '跳过', start: '开始吧！', finish: '玩得开心！',
     replay: '再看一遍 Rocío 的介绍',
+    listen: '收听', mute: '静音',
   },
 };
