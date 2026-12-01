@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { useLocation } from 'wouter';
+import { Headphones } from 'lucide-react';
+import { AUDIO_UI } from '@/lib/audioguiasContent';
 import PageHeader from './PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -441,6 +444,7 @@ interface TourismPageProps {
 
 export default function TourismPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: TourismPageProps) {
   const [activeTab, setActiveTab] = useState('restaurants');
+  const [, setLocation] = useLocation();
 
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
   const fastFood = apartment === 'ibarra' ? ibarraFastFood : quevedoFastFood;
@@ -662,6 +666,18 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
           </TabsContent>
 
           <TabsContent value="visits" className="mt-4 space-y-4">
+            <button
+              type="button"
+              onClick={() => setLocation('/audioguias')}
+              className="w-full flex items-center gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-left shadow-sm hover:bg-primary/90 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+              data-testid="button-audioguias"
+            >
+              <Headphones className="w-6 h-6 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block font-bold leading-tight">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).sectionTitle}</span>
+                <span className="block text-xs opacity-90">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuDesc}</span>
+              </span>
+            </button>
             <TicketsAndWalks apartment={apartment} lang={currentLanguage} />
             <Accordion type="multiple" className="space-y-4">
               {visitCategoryIds.map((categoryId) => {

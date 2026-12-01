@@ -1,0 +1,85 @@
+﻿id,slug,language,title,filename,duration_text,duration_seconds,music,voice,sha256
+01,catedral-giralda,de,Kathedrale und Giralda,de-01-catedral-giralda.mp3,16:00,960.026,monumentos,Sulafat,b1f8051844f77a931f685cb5093e799d89a105460e67fc54d568a2fb59b80774
+02,real-alcazar,de,Real Alcázar – Der Königspalast von Sevilla,de-02-real-alcazar.mp3,16:00,960.026,palacios,Sulafat,46a018325e1609e30023b5aaa367013ec7b51e4a029f29967de3d8839f2f9694
+03,plaza-espana-parque-maria-luisa,de,Plaza de España und Parque de María Luisa,de-03-plaza-espana-parque-maria-luisa.mp3,15:44,944.483,palacios,Sulafat,9ca7d0faef34456ac085b1456ec4bc55cf97ffee993de279d500b2934bcd162d
+04,casa-pilatos,de,Casa de Pilatos – Ein Palast im Wandel,de-04-casa-pilatos.mp3,16:00,960.026,palacios,Sulafat,b5db7de86993509401b56273c417e19e7a3761c13aa6144df707e76639512431
+05,palacio-duenas,de,Der Palacio de las Dueñas,de-05-palacio-duenas.mp3,16:00,960.026,palacios,Sulafat,840376efde969fd87f56bfcc998a2da892b7d52da485c04dbdf0b2398b96ebd5
+06,iglesia-salvador,de,Die Kirche El Salvador,de-06-iglesia-salvador.mp3,15:58,958.067,monumentos,Sulafat,dc7b96c7287a45ff6138db3a162c94e48536d5d4ee3a15ca29f5340d16d599c6
+07,museo-bellas-artes,de,Museum der Schönen Künste von Sevilla,de-07-museo-bellas-artes.mp3,16:00,960.026,monumentos,Sulafat,2d34d318edb818664e18f3248c809318d7fd165f1e8a687ed3ffc3fe5075b1e6
+08,santa-cruz,de,Das Viertel Santa Cruz,de-08-santa-cruz.mp3,16:00,960.026,barrios,Sulafat,f3c8d2443b957270b58827937aa5db1e737d02b2c54c2b41d1a8c84d64bb1157
+09,triana,de,Triana – das Viertel am anderen Ufer,de-09-triana.mp3,15:25,925.127,barrios,Sulafat,670e52f2c96ebce424b2544fa5593d9e4ac92a4e59acd26895542782d5c92944
+10,arenal-torre-oro,de,El Arenal und die Torre del Oro,de-10-arenal-torre-oro.mp3,15:46,946.469,barrios,Sulafat,98179439d4204c11f380b5bde70e191027d389c5a3d2111271c9c65708808fc5
+11,macarena-murallas,de,La Macarena und ihre Stadtmauern,de-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,4b36eabd7c27737dc058c2d80ffae861ecbddf60ec82db4d2b3f088ce6dbb325
+12,alameda-san-lorenzo,de,Alameda de Hércules und San Lorenzo,de-12-alameda-san-lorenzo.mp3,15:59,959.66,barrios,Sulafat,79c0c2b6b57e1018f461ba95bfe080b97b7bf52143c3fe382f677812a92d0e88
+13,encarnacion-regina-setas,de,Encarnación–Regina und Las Setas — Capricho de Quevedo,de-13-encarnacion-regina-setas.mp3,14:00,840.02,barrios,Sulafat,ef69b3ace2387e13ad092d42f4211559b6700c5d1191575ebfbe9df17cc5ac6f
+14,san-bartolome-antigua-juderia,de,San Bartolomé und das alte jüdische Viertel — Capricho de Ibarra,de-14-san-bartolome-antigua-juderia.mp3,15:49,949.029,barrios,Sulafat,5a919a6b664f238774a0de3eb07a130249351b15cb5bb65e49a64ce9b9d1d831
+01,catedral-giralda,en,The Cathedral and the Giralda,en-01-catedral-giralda.mp3,16:00,960.026,monumentos,Sulafat,d98e4905b8f92b2c7a1929599fd850ad8aeb7f047ef767dbf18a78529305cd2a
+02,real-alcazar,en,Real Alcázar: The Royal Palace,en-02-real-alcazar.mp3,16:00,960.026,palacios,Sulafat,4a3a7b6948a902631de8fc0631e96401aa6a18263f8c30dd5a80edfeb703e2df
+03,plaza-espana-parque-maria-luisa,en,Plaza de España and Parque de María Luisa,en-03-plaza-espana-parque-maria-luisa.mp3,16:00,960.026,palacios,Sulafat,0b45d1795829e3f6536080cb4f0f9f435a006d6a31c474b07cd0a5f39f2b1d4a
+04,casa-pilatos,en,Casa de Pilatos,en-04-casa-pilatos.mp3,15:50,950.126,palacios,Sulafat,17235e30c66ee795e5929484692045e384f1902a2ad6c3693315484f137e9762
+05,palacio-duenas,en,Palacio de las Dueñas: A House with Many Lives,en-05-palacio-duenas.mp3,15:59,959.242,palacios,Sulafat,137927a92b4bc276b7f5e24e137025869d66332cc721e6d7859f73dd4cef3d48
+06,iglesia-salvador,en,Church of El Salvador,en-06-iglesia-salvador.mp3,16:00,960.026,monumentos,Sulafat,b8caf9cba7cef371a3a1469be052e735ea36e02df45f45fca79dfba3e07fca2c
+07,museo-bellas-artes,en,Museum of Fine Arts,en-07-museo-bellas-artes.mp3,15:01,901.433,monumentos,Sulafat,127a12310ce05121183957fdec1e7be0e220776ef7d7db912d11e088330c001e
+08,santa-cruz,en,The Santa Cruz Quarter,en-08-santa-cruz.mp3,16:00,960.026,barrios,Sulafat,c40bf3d300664668323a41e179169225bf044f70ae1a52b270abf24ccb5cbc9b
+09,triana,en,Triana,en-09-triana.mp3,15:52,952.059,barrios,Sulafat,06cc9a3e38cf0ebdc77c61690cc887d8213e65686c9413227ab278bf52630d97
+10,arenal-torre-oro,en,El Arenal and the Torre del Oro,en-10-arenal-torre-oro.mp3,16:00,960.026,barrios,Sulafat,656e4f1b3758a768ffb6c22c14f929d19f97b93aacaf8b154e86b9189a440082
+11,macarena-murallas,en,La Macarena and its walls,en-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,082feb67873e94e51aafaf3e4da64140bf2d9ded2db555c85e4a48b439c7a9c5
+12,alameda-san-lorenzo,en,Alameda de Hércules and San Lorenzo,en-12-alameda-san-lorenzo.mp3,15:53,953.913,barrios,Sulafat,14fc0509a366a1fdb2cbe50bb15d60019560bf79533e4f0c6a806e44384d4a87
+13,encarnacion-regina-setas,en,Encarnación–Regina and Las Setas — Capricho de Quevedo,en-13-encarnacion-regina-setas.mp3,16:00,960.026,barrios,Sulafat,5e8b5d0b71e93dc95ad892e7120bb20d13915e0f785bbd046512b36be36c323a
+14,san-bartolome-antigua-juderia,en,San Bartolomé and the Old Jewish Quarter — Capricho de Ibarra,en-14-san-bartolome-antigua-juderia.mp3,15:25,925.727,barrios,Sulafat,8b7fe32a4df016b1568d9d69d7eb18b9ea4898f50502d9c89cc173b142437bf7
+01,catedral-giralda,es,Catedral y Giralda,es-01-catedral-giralda.mp3,15:20,920.242,monumentos,Sulafat,37f8a6c03f694048396a0ec33dc9de173f7cfe022737baceb14e70ac2d48da5b
+02,real-alcazar,es,Real Alcázar,es-02-real-alcazar.mp3,15:35,935.993,palacios,Sulafat,962c2af10ef18cc5db5907ceb43e64dfaa6b4203919abaec83397915d9adb01f
+03,plaza-espana-parque-maria-luisa,es,Plaza de España y Parque de María Luisa,es-03-plaza-espana-parque-maria-luisa.mp3,15:17,917.917,palacios,Sulafat,eb3a004e6d899bcb2ee878e67cdffddc4df8c1b9c704aee8f4f9fcd519ea0e4a
+04,casa-pilatos,es,Casa de Pilatos,es-04-casa-pilatos.mp3,15:37,937.587,palacios,Sulafat,b0e8220ba49a02f0b32229db266f49dd3d1faeca0dbf924d2a074f149b66046d
+05,palacio-duenas,es,Palacio de las Dueñas,es-05-palacio-duenas.mp3,15:38,938.815,palacios,Sulafat,b61353ffa9cff2272effa14fa9987c37733caee466870086e15a711e962f45b4
+06,iglesia-salvador,es,Iglesia del Salvador,es-06-iglesia-salvador.mp3,16:00,960.026,monumentos,Sulafat,75845076e54212950a9c24e16b03f5bb2dd7dcc7d1d64c03d1c475979c26c987
+07,museo-bellas-artes,es,Museo de Bellas Artes,es-07-museo-bellas-artes.mp3,15:13,913.946,monumentos,Sulafat,418f7a0f5f4db710a27d60849a8df0f8123a865a57a46e134c18ed1c90d5e6da
+08,santa-cruz,es,Barrio de Santa Cruz,es-08-santa-cruz.mp3,15:54,954.854,barrios,Sulafat,87959e20659affa39a1b118bbd7c6baa9ee7a7b191273ec55fcb8414ae7ea7cb
+09,triana,es,Triana,es-09-triana.mp3,15:49,949.002,barrios,Sulafat,9bd5fd587056f6a7ea13afad4b7c5bde2c6430ed2cdb2a58d64013d29d272513
+10,arenal-torre-oro,es,El Arenal y la Torre del Oro,es-10-arenal-torre-oro.mp3,16:00,960.026,barrios,Sulafat,1281cb202869650e8be84572f35fa0e35d2b67fed09b214a055eb99503a8b5dc
+11,macarena-murallas,es,La Macarena y sus murallas,es-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,e45d46a3778272aeb585959c1db18981ffd2a207427d35db760e91ab48ceee24
+12,alameda-san-lorenzo,es,Alameda de Hércules y San Lorenzo,es-12-alameda-san-lorenzo.mp3,16:00,960.026,barrios,Sulafat,7beca2df6b3bcf352ab754a6711093006b26be71c16b537dbdb359e7d1953a6e
+13,encarnacion-regina-setas,es,Encarnación–Regina y Las Setas — Capricho de Quevedo,es-13-encarnacion-regina-setas.mp3,16:00,960.026,barrios,Sulafat,45336f83a2729abe40c2c540b7453957989535bc124ab8cd6e1a0495e5387ae2
+14,san-bartolome-antigua-juderia,es,San Bartolomé y la antigua Judería — Capricho de Ibarra,es-14-san-bartolome-antigua-juderia.mp3,15:51,951.171,barrios,Sulafat,042c6885dd6c79f4936b3ddce6f6d47d55bb6721b6f21a2f9e67e66f782820a2
+01,catedral-giralda,fr,La Cathédrale et la Giralda,fr-01-catedral-giralda.mp3,15:53,953.783,monumentos,Sulafat,68610457caba513b80d780004c7552b712627203ef4258006510a3e87b04dad6
+02,real-alcazar,fr,Le Real Alcázar,fr-02-real-alcazar.mp3,16:00,960.026,palacios,Sulafat,416a431a37bb63f05fef6d955e8c21d326976e8b712a3e7ae756b9f3b1c818c8
+03,plaza-espana-parque-maria-luisa,fr,Plaza de España et parc de María Luisa,fr-03-plaza-espana-parque-maria-luisa.mp3,16:00,960.026,palacios,Sulafat,949d17f07e2fdf25849ae474ffb757703c7c1456360ab1b7427c1c6aa78275a0
+04,casa-pilatos,fr,La Casa de Pilatos,fr-04-casa-pilatos.mp3,15:25,925.388,palacios,Sulafat,eaa167e19f068c2f86c087a8c2cd858a487ac0d63736092bf27427921c816866
+05,palacio-duenas,fr,Le palais de las Dueñas,fr-05-palacio-duenas.mp3,14:35,875.938,palacios,Sulafat,ac1acde4d668a5cfa77aafc041ea62ca55a86461fd19bb0c9e528d07f0f797ba
+06,iglesia-salvador,fr,Église du Salvador,fr-06-iglesia-salvador.mp3,14:58,898.534,monumentos,Sulafat,851754aad4e44d5af952398cae9ccf1f3075d5cae5cd6c493ddf8aa2ca3d4afd
+07,museo-bellas-artes,fr,Musée des Beaux-Arts de Séville,fr-07-museo-bellas-artes.mp3,14:48,888.477,monumentos,Sulafat,c0d91e0551f833ead6d0d998f3fe644ebcd79d585fbba4a5f05245cd89b4afa1
+08,santa-cruz,fr,Le quartier de Santa Cruz,fr-08-santa-cruz.mp3,15:43,943.125,barrios,Sulafat,a9261d5046ce612e55970502a516d3955f30baa5dff27b28c92269805b1161aa
+09,triana,fr,Triana,fr-09-triana.mp3,16:00,960.026,barrios,Sulafat,cabe70f021983b0e46df88717a624d105321ef118748a11fd8f635482cea8034
+10,arenal-torre-oro,fr,El Arenal et la Torre del Oro,fr-10-arenal-torre-oro.mp3,15:25,925.022,barrios,Sulafat,5db2c67c6cee6b4eb84617e70dbdac2d4a4e87a88bdd0a5d849e6bbc6f1bcafb
+11,macarena-murallas,fr,La Macarena et ses remparts,fr-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,06a1f03cd46031842f6ac23c65ad183a612773205836709c70e20dd49bf4b882
+12,alameda-san-lorenzo,fr,L’Alameda de Hércules et San Lorenzo,fr-12-alameda-san-lorenzo.mp3,15:40,940.225,barrios,Sulafat,1d75e3421670e9ef241aaa457c76c6cdac87a4d43372f7f8d54fa63e16fc409b
+13,encarnacion-regina-setas,fr,Encarnación–Regina et Las Setas — Capricho de Quevedo,fr-13-encarnacion-regina-setas.mp3,15:00,900.911,barrios,Sulafat,2279661357306d620656b2f0db94325c5c8aac89b42fc89e755f20d0fb5b330f
+14,san-bartolome-antigua-juderia,fr,San Bartolomé et l’ancienne Judería — Capricho de Ibarra,fr-14-san-bartolome-antigua-juderia.mp3,16:00,960.026,barrios,Sulafat,62bfc393209401c6b0588e7c6ed43ee23b74947edba7bb24f16833ad2e8a16dd
+01,catedral-giralda,it,La Cattedrale e la Giralda,it-01-catedral-giralda.mp3,15:56,956.526,monumentos,Sulafat,a0c2207190bb644b071fd0fea13af90860fcd66c7ba5b6c519a8795cb0e0b76c
+02,real-alcazar,it,Real Alcázar: il palazzo reale di Siviglia,it-02-real-alcazar.mp3,16:00,960.026,palacios,Sulafat,16f766cf73eb7c228cb0f912aa7379310f556467d29876e3a866b1fc157d4267
+03,plaza-espana-parque-maria-luisa,it,Plaza de España e Parco di María Luisa,it-03-plaza-espana-parque-maria-luisa.mp3,15:49,949.917,palacios,Sulafat,759648f5300387ddc92e012a131dabbd02698cd0438e4451332e62473aa8516a
+04,casa-pilatos,it,Casa de Pilatos,it-04-casa-pilatos.mp3,16:00,960.026,palacios,Sulafat,362746da0b304414c845d9648bd990a045c58875458dbfe41517cb52d7802945
+05,palacio-duenas,it,Palazzo di Las Dueñas,it-05-palacio-duenas.mp3,16:00,960.026,palacios,Sulafat,3095b89aae1bd5bb737650a2b2868662cd2ce463fc919ad79b92d6a507ff1cda
+06,iglesia-salvador,it,Chiesa del Salvador,it-06-iglesia-salvador.mp3,16:00,960.026,monumentos,Sulafat,c3e13fa1e7b972fa3f8247beb05aa39e252e514a1ac03d489dfe0f842ffcc02c
+07,museo-bellas-artes,it,Museo di Belle Arti di Siviglia,it-07-museo-bellas-artes.mp3,16:00,960.026,monumentos,Sulafat,e02239674bc2ee094712b21a64b41ca3a535618ee80ed7b68d8f5b0e6a5c8a85
+08,santa-cruz,it,Il quartiere di Santa Cruz,it-08-santa-cruz.mp3,16:00,960.026,barrios,Sulafat,889e204c33b468d4a913cbc5675c9942c70def1650f2f05601e6fc19cad326bc
+09,triana,it,Triana,it-09-triana.mp3,15:55,955.951,barrios,Sulafat,34bc51d95d04f28562997fd3ea4e458b7a24d56d214e617b4011bda55a7efaae
+10,arenal-torre-oro,it,El Arenal e la Torre del Oro,it-10-arenal-torre-oro.mp3,16:00,960.026,barrios,Sulafat,5270d17ac6ddf8ef602f93f873b15a1ce5a0b9f16e489859e4ffff28c3adda8d
+11,macarena-murallas,it,La Macarena e le sue mura,it-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,f2456d8f5ca83ae29bdb9d2c587b287bdd1bfff7961369a2c758243d54172f6b
+12,alameda-san-lorenzo,it,Alameda de Hércules e San Lorenzo,it-12-alameda-san-lorenzo.mp3,14:44,884.558,barrios,Sulafat,45c34a735dfb4b722a6984502cf3e638848d5e6ae939991fa6acb6a12413721d
+13,encarnacion-regina-setas,it,Encarnación–Regina e Las Setas — Capricho de Quevedo,it-13-encarnacion-regina-setas.mp3,16:00,960.026,barrios,Sulafat,a360f7ae37104d452b71d787ce19b09978c29939e238f43269111276d60211b0
+14,san-bartolome-antigua-juderia,it,San Bartolomé e l'antica Judería — Capricho de Ibarra,it-14-san-bartolome-antigua-juderia.mp3,15:14,914.547,barrios,Sulafat,4bb095f842a2f1d5f8a643b9058a8cd027e13b81b9b278a2af59cc12f83ffbdf
+01,catedral-giralda,zh,塞维利亚大教堂与 Giralda 塔,zh-01-catedral-giralda.mp3,15:14,914.024,monumentos,Sulafat,de4e694c13d017a94fb34901d0b5b2c3cae9fe9ff446687f5a0d11f93c11eeb1
+02,real-alcazar,zh,塞维利亚王宫：不断演变的宫殿,zh-02-real-alcazar.mp3,15:25,925.074,palacios,Sulafat,24c91ce9da5ce1f6b0ddbb5bb89fd8e5aff60102f3fe5dd0c2b2ad8b0c58c16b
+03,plaza-espana-parque-maria-luisa,zh,西班牙广场与 María Luisa 公园,zh-03-plaza-espana-parque-maria-luisa.mp3,16:00,960.026,palacios,Sulafat,0ec72861f7d7538965c8b0191ef34e4f16132790b8c1346f9b3acb5067dde18a
+04,casa-pilatos,zh,彼拉多宫：一座不断生长的塞维利亚宅邸,zh-04-casa-pilatos.mp3,15:49,949.891,palacios,Sulafat,0995356c30c0bb9e00b40c054f078c34e4475c0c0464b542441ec8e8c5dc2812
+05,palacio-duenas,zh,杜埃尼亚斯宫,zh-05-palacio-duenas.mp3,16:00,960.026,palacios,Sulafat,f4e77aff30737c14bd5841fb7fbb68ee81550179a870a6a037fce9d366c8705a
+06,iglesia-salvador,zh,萨尔瓦多教堂,zh-06-iglesia-salvador.mp3,16:00,960.026,monumentos,Sulafat,09b2bcd6e552faa19638d3e0d7980ab34790bd9cbbd1c82af7efa219a4ce7d48
+07,museo-bellas-artes,zh,塞维利亚美术博物馆,zh-07-museo-bellas-artes.mp3,16:00,960.026,monumentos,Sulafat,770ac0907f445bb770f66e4ce950f34435fd9893774d576458df646536708b9f
+08,santa-cruz,zh,圣十字街区：在行走中读懂 Santa Cruz,zh-08-santa-cruz.mp3,16:00,960.026,barrios,Sulafat,af5b069f6ce322c386603abfa962c62cdbcd81cafd68c0cc21d64e8b1758574b
+09,triana,zh,Triana：河岸、手艺与生活的记忆,zh-09-triana.mp3,15:23,923.507,barrios,Sulafat,4bc223153dfd8d59e6b51105b98f3fc8358cdc976a7d137202fb3af0fb70a710
+10,arenal-torre-oro,zh,El Arenal 街区与黄金塔,zh-10-arenal-torre-oro.mp3,15:30,930.508,barrios,Sulafat,9218a579b6796445c1a3e2436ec6b63f8deddd9e7d441cab2edd01b096c9ffe1
+11,macarena-murallas,zh,Macarena 街区与城墙,zh-11-macarena-murallas.mp3,16:00,960.026,barrios,Sulafat,de30075fab67fdb0e2db17d6b954b9ddc1a8ca10e5b6edf6fa46b0f3bf28df53
+12,alameda-san-lorenzo,zh,赫拉克勒斯林荫广场与圣洛伦索,zh-12-alameda-san-lorenzo.mp3,15:32,932.441,barrios,Sulafat,dff299fc6e347e8496ddffe8d60615ee12e04540eca8b7ed3d5ac0cfb24d12f4
+13,encarnacion-regina-setas,zh,Encarnación–Regina 与 Las Setas：Capricho de Quevedo 周边文化漫步,zh-13-encarnacion-regina-setas.mp3,15:52,952.059,barrios,Sulafat,814166d97c27d328df6a06bc4cfe9e89742908e12a254dc883e530c304840692
+14,san-bartolome-antigua-juderia,zh,San Bartolomé 与旧犹太街区——Capricho de Ibarra,zh-14-san-bartolome-antigua-juderia.mp3,16:00,960.026,barrios,Sulafat,c2425279896d4d5ea8a0993009f6242ed96a700c649f7122e03111f858d2e9c4

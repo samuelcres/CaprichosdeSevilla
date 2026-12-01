@@ -9,6 +9,9 @@ import HostTour, { hostTourSeen } from '@/components/HostTour';
 import { WeatherChip } from '@/components/Extras';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
+import HostCharacter from '@/components/HostCharacter';
+import { AUDIO_UI } from '@/lib/audioguiasContent';
+import { Headphones } from 'lucide-react';
 
 const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
@@ -203,6 +206,23 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
               <SearchBox apartment={apartment} lang={currentLanguage} />
             </div>
           </div>
+
+          {/* Audioguías culturales «Descubre Sevilla con Rocío» */}
+          <button
+            type="button"
+            onClick={() => onSelect('audioguias')}
+            className="shrink-0 w-full max-w-6xl mx-auto flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-card border border-primary/30 shadow-md px-3 py-2 sm:py-3 text-left hover:shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+            data-testid="card-menu-audioguias"
+          >
+            <HostCharacter className="w-9 h-11 sm:w-12 sm:h-14 shrink-0" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold text-[15px] sm:text-lg leading-tight text-foreground">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuTitle}</span>
+              <span className="block text-[11px] sm:text-sm text-muted-foreground line-clamp-1">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuDesc}</span>
+            </span>
+            <span className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0" aria-hidden="true">
+              <Headphones className="w-5 h-5" />
+            </span>
+          </button>
 
           <div className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
             {options.map((option) => (
