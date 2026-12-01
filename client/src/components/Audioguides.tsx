@@ -3,124 +3,19 @@
 // - Una sola tarjeta por lugar con sus versiones de idioma.
 // - Un único <audio> compartido: nunca suenan dos audioguías a la vez.
 // - preload="none" y sin reproducción automática: solo se descarga el MP3 que se escucha.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Play, Pause, RotateCcw, RotateCw, X, Clock, BookOpen, Headphones, Loader2, ListOrdered, MapPin } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import HostCharacter from '@/components/HostCharacter';
 import type { Apartment, Language } from '@/lib/i18n';
 import {
   AUDIO_LANGS, AUDIO_UI, AudioUI, GUIDES, Guide, LANG_LABEL, LANG_SHORT, NEIGHBOURHOOD_GUIDE, NEIGHBOURHOOD_INTRO,
-  audioUrl, defaultAudioLang, formatTime, guideById, scriptUrl,
+  defaultAudioLang, formatTime, guideById, scriptUrl,
 } from '@/lib/audioguiasContent';
+import { PlayerState, closePlayer, seekPlayer, startGuide, togglePlayer, usePlayerState } from '@/lib/audioguidePlayer';
 
 /* ───────────────────────── Reproductor compartido ───────────────────────── */
-
-interface PlayerState {
-  guideId: string | null;
-  lang: Language;
-  playing: boolean;
-  loading: boolean;
-  time: number;
-  duration: number;
-  error: boolean;
-}
-
-// Avisa al resto de la app (p. ej. otros reproductores) de que empieza una audioguía.
-export const AUDIO_PLAY_EVENT = 'cs:audio-play';
-
-function useGuidePlayer(appLang: Language) {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [state, setState] = useState<PlayerState>({ guideId: null, lang: appLang, playing: false, loading: false, time: 0, duration: 0, error: false });
-  const pendingSeek = useRef<number | null>(null);
-
-  const getAudio = useCallback(() => {
-    if (!audioRef.current) {
-      const a = new Audio();
-      a.preload = 'none';
-      a.addEventListener('timeupdate', () => setState((s) => ({ ...s, time: a.currentTime })));
-      a.addEventListener('loadedmetadata', () => {
-        if (pendingSeek.current !== null) { a.currentTime = pendingSeek.current; pendingSeek.current = null; }
-        setState((s) => ({ ...s, duration: isFinite(a.duration) ? a.duration : s.duration }));
-      });
-      a.addEventListener('play', () => setState((s) => ({ ...s, playing: true, error: false })));
-      a.addEventListener('playing', () => setState((s) => ({ ...s, loading: false })));
-      a.addEventListener('waiting', () => setState((s) => ({ ...s, loading: true })));
-      a.addEventListener('pause', () => setState((s) => ({ ...s, playing: false, loading: false })));
-      a.addEventListener('ended', () => setState((s) => ({ ...s, playing: false })));
-      a.addEventListener('error', () => setState((s) => ({ ...s, playing: false, loading: false, error: !!a.src })));
-      audioRef.current = a;
-    }
-    return audioRef.current;
-  }, []);
-
-  // Al salir de la sección, la audioguía se detiene y se libera.
-  useEffect(() => () => {
-    const a = audioRef.current;
-    if (a) { a.pause(); a.removeAttribute('src'); a.load(); }
-  }, []);
-
-  // Si otro reproductor de la app empieza a sonar, pausamos.
-  useEffect(() => {
-    const onOther = (e: Event) => {
-      if ((e as CustomEvent).detail !== 'audioguide') audioRef.current?.pause();
-    };
-    window.addEventListener(AUDIO_PLAY_EVENT, onOther);
-    return () => window.removeEventListener(AUDIO_PLAY_EVENT, onOther);
-  }, []);
-
-  const start = useCallback((guide: Guide, lang: Language, at = 0) => {
-    const version = guide.audio[lang];
-    if (!version) return;
-    const a = getAudio();
-    a.pause();
-    pendingSeek.current = at > 0 ? at : null;
-    a.src = audioUrl(version.file);
-    a.preload = 'metadata';
-    setState({ guideId: guide.id, lang, playing: false, loading: true, time: at, duration: version.duration, error: false });
-    window.dispatchEvent(new CustomEvent(AUDIO_PLAY_EVENT, { detail: 'audioguide' }));
-    a.play().catch(() => setState((s) => ({ ...s, loading: false })));
-
-    if ('mediaSession' in navigator) {
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: version.title,
-          artist: 'Rocío · Caprichos de Sevilla',
-          artwork: [{ src: guide.photo, sizes: '800x533', type: 'image/webp' }],
-        });
-        navigator.mediaSession.setActionHandler('play', () => a.play());
-        navigator.mediaSession.setActionHandler('pause', () => a.pause());
-        navigator.mediaSession.setActionHandler('seekbackward', () => { a.currentTime = Math.max(0, a.currentTime - 10); });
-        navigator.mediaSession.setActionHandler('seekforward', () => { a.currentTime = Math.min(a.duration || Infinity, a.currentTime + 10); });
-      } catch { /* algunos navegadores no lo admiten */ }
-    }
-  }, [getAudio]);
-
-  const toggle = useCallback(() => {
-    const a = audioRef.current;
-    if (!a || !a.src) return;
-    if (a.paused) {
-      window.dispatchEvent(new CustomEvent(AUDIO_PLAY_EVENT, { detail: 'audioguide' }));
-      a.play().catch(() => {});
-    } else a.pause();
-  }, []);
-
-  const seek = useCallback((t: number) => {
-    const a = audioRef.current;
-    if (!a) return;
-    const max = isFinite(a.duration) ? a.duration : state.duration;
-    const v = Math.max(0, Math.min(max, t));
-    if (a.readyState >= 1) a.currentTime = v; else pendingSeek.current = v;
-    setState((s) => ({ ...s, time: v }));
-  }, [state.duration]);
-
-  const close = useCallback(() => {
-    const a = audioRef.current;
-    if (a) { a.pause(); a.removeAttribute('src'); a.load(); }
-    setState((s) => ({ ...s, guideId: null, playing: false, loading: false, time: 0, error: false }));
-  }, []);
-
-  return { state, start, toggle, seek, close };
-}
+// El estado vive en lib/audioguidePlayer.ts (un único <audio> para toda la app).
 
 /* ───────────────────────── Tarjeta de lugar ───────────────────────── */
 
@@ -174,6 +69,7 @@ interface CardProps {
   appLang: Language;
   ui: AudioUI;
   featured?: boolean;
+  highlight?: boolean;
   activeLang: Language | null; // idioma que suena si esta guía está cargada en el reproductor
   playing: boolean;
   onListen: (lang: Language) => void;
@@ -181,10 +77,12 @@ interface CardProps {
   onRead: (lang: Language) => void;
 }
 
-function GuideCard({ guide, appLang, ui, featured = false, activeLang, playing, onListen, onToggle, onRead }: CardProps) {
+function GuideCard({ guide, appLang, ui, featured = false, highlight = false, activeLang, playing, onListen, onToggle, onRead }: CardProps) {
   const [lang, setLang] = useState<Language>(() => defaultAudioLang(guide, appLang));
   // Si el huésped cambia el idioma de la app, la tarjeta lo sigue (si existe esa versión).
-  useEffect(() => { setLang(defaultAudioLang(guide, appLang)); }, [appLang, guide]);
+  useEffect(() => { setLang(activeLang ?? defaultAudioLang(guide, appLang)); }, [appLang, guide]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Si la guía se ha empezado desde el buscador, la tarjeta muestra el idioma que suena.
+  useEffect(() => { if (activeLang) setLang(activeLang); }, [activeLang]);
 
   const version = guide.audio[lang];
   const title = version?.title ?? guide.titles[appLang] ?? guide.titles.es;
@@ -199,7 +97,8 @@ function GuideCard({ guide, appLang, ui, featured = false, activeLang, playing, 
 
   return (
     <article
-      className={`overflow-hidden rounded-2xl bg-card border shadow-sm flex flex-col ${featured ? 'border-primary/40 ring-1 ring-primary/20' : 'border-border'}`}
+      id={idPrefix}
+      className={`overflow-hidden rounded-2xl bg-card border shadow-sm flex flex-col scroll-mt-24 ${highlight ? 'border-primary ring-4 ring-primary/40' : featured ? 'border-primary/40 ring-1 ring-primary/20' : 'border-border'}`}
       aria-labelledby={`${idPrefix}-title`}
       data-testid={`card-${idPrefix}`}
     >
@@ -425,7 +324,20 @@ function ScriptDialog({ target, ui, onClose }: { target: { guide: Guide; lang: L
 
 export default function Audioguides({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const ui = AUDIO_UI[lang] ?? AUDIO_UI.en;
-  const player = useGuidePlayer(lang);
+  const playerState = usePlayerState();
+  const player = { state: playerState, start: (g: Guide, l: Language, at = 0) => startGuide(g.id, l, at), toggle: togglePlayer, seek: seekPlayer, close: closePlayer };
+  // Enlace directo a una guía (p. ej. desde el buscador): /audioguias?guia=08
+  const [highlightId] = useState(() => {
+    const id = new URLSearchParams(window.location.search).get('guia');
+    return id && GUIDES.some((g) => g.id === id) ? id : null;
+  });
+  useEffect(() => {
+    if (!highlightId) return;
+    const t = window.setTimeout(() => document.getElementById(`guide-${highlightId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, [highlightId]);
+  // Al salir de la sección, la audioguía se detiene.
+  useEffect(() => () => closePlayer(), []);
   const [reading, setReading] = useState<{ guide: Guide; lang: Language } | null>(null);
 
   const featuredId = NEIGHBOURHOOD_GUIDE[apartment];
@@ -446,6 +358,7 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
   const cardProps = (g: Guide) => ({
     guide: g,
     appLang: lang,
+    highlight: g.id === highlightId,
     ui,
     activeLang: player.state.guideId === g.id ? player.state.lang : null,
     playing: player.state.guideId === g.id && player.state.playing,

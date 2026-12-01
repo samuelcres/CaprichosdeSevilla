@@ -443,7 +443,11 @@ interface TourismPageProps {
 }
 
 export default function TourismPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: TourismPageProps) {
-  const [activeTab, setActiveTab] = useState('restaurants');
+  // ?tab=visits|barrio|restaurants|activities (enlaces desde el buscador)
+  const [activeTab, setActiveTab] = useState(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    return tab && ['restaurants', 'visits', 'barrio', 'activities'].includes(tab) ? tab : 'restaurants';
+  });
   const [, setLocation] = useLocation();
 
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
