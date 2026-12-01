@@ -10,6 +10,7 @@ import wasteIbarra from '@assets/basura-ibarra.webp';
 import lockPhoto from '@assets/cerradura-apartamento.webp';
 import wasteQuevedo1 from '@assets/basura-quevedo-1.webp';
 import wasteQuevedo2 from '@assets/basura-quevedo-2.webp';
+import routerIbarra from '@assets/router-ibarra.webp';
 
 // Contenedores de basura más cercanos a cada apartamento.
 const WASTE: Record<Apartment, { photo: string; map: string }[]> = {
@@ -73,8 +74,20 @@ export function ArrivalTimeCard({ apartment, lang }: { apartment: Apartment; lan
   );
 }
 
+// Dónde está el router (de momento, solo Ibarra).
+function RouterWhere({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  if (apartment !== 'ibarra') return null;
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  return (
+    <div className="space-y-2" data-testid="router-where">
+      <p className="font-medium">{S.routerWhereIbarra}</p>
+      <img src={routerIbarra} alt={S.routerWhereIbarra} loading="lazy" className="w-full rounded-lg" />
+    </div>
+  );
+}
+
 // Cerradura interior (igual en los dos apartamentos).
-export function LockCard({ lang }: { lang: Language }) {
+export function LockCard({ lang, apartment }: { lang: Language; apartment: Apartment }) {
   const S = STAY_HELP[lang] || STAY_HELP.en;
   const n = 'shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center';
   return (
@@ -87,7 +100,10 @@ export function LockCard({ lang }: { lang: Language }) {
           <li className="flex gap-2"><span className={n}>2</span><span>{S.lockWheel}</span></li>
         </ol>
       </div>
-      <p className="text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3" data-testid="lock-router-tip">{S.lockRouter}</p>
+      <div className="text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3 space-y-2" data-testid="lock-router-tip">
+        <p>{S.lockRouter}</p>
+        <RouterWhere apartment={apartment} lang={lang} />
+      </div>
     </section>
   );
 }
@@ -174,6 +190,7 @@ export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: La
               {isOpen && (
                 <div className="pb-3 space-y-3">
                   <ol className="list-decimal pl-5 space-y-1 text-sm">{it.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
+                  {(it.id === 'wifi' || it.id === 'door') && <div className="text-sm"><RouterWhere apartment={apartment} lang={lang} /></div>}
                   <a href={waMessage(apartment, lang, it.msg)} target="_blank" rel="noopener noreferrer" className={waBtn}>
                     <SiWhatsapp className="w-4 h-4" />{S.stillWrong}
                   </a>

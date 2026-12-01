@@ -243,7 +243,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           document.body
         )}
 
-        <LockCard lang={currentLanguage} />
+        <LockCard lang={currentLanguage} apartment={apartment} />
 
         <CheckoutCard apartment={apartment} lang={currentLanguage} />
 
