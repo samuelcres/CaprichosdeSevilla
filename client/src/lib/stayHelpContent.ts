@@ -9,7 +9,7 @@ export interface StayHelpText {
   // Check-out
   checkoutTitle: string; checkoutIntro: string; checkoutList: string[];
   wasteTitle: string; wasteText: string; wasteMap: string; wasteTextQuevedo: string;
-  lockTitle: string; lockButton: string; lockWheel: string;
+  lockTitle: string; lockButton: string; lockWheel: string; lockRouter: string;
   lateCheckout: string; lateCheckoutMsg: string;
   // Extras
   extrasTitle: string; extrasText: string;
@@ -32,7 +32,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: 'La salida es a las 11:00. Antes de irte:',
     checkoutList: ['Apaga el aire acondicionado y las luces.', 'Cierra las ventanas.', 'Saca la basura.', 'Revisa cargadores, armarios y la nevera.', 'Comprueba que la puerta queda bien cerrada.'],
     wasteTitle: '¿Dónde tiro la basura?', wasteText: 'En los contenedores soterrados negros de la foto, muy cerca del apartamento.', wasteMap: 'Ver en el mapa', wasteTextQuevedo: 'En los contenedores de la calle de estas fotos. Tienes dos puntos cerca del apartamento: usa el que te pille de camino.',
-    lockTitle: 'La cerradura de la puerta', lockButton: 'Botón: púlsalo para abrir la puerta.', lockWheel: 'Rueda: gírala para abrir a mano o para echar el pestillo.',
+    lockTitle: 'La cerradura de la puerta', lockButton: 'Botón: el del centro de la cerradura. Púlsalo para abrir la puerta.', lockWheel: 'Rueda: gírala para abrir a mano o para echar el pestillo.', lockRouter: 'Si el enlace del móvil deja de abrir la puerta, reinicia el router: apágalo o desenchúfalo, espera unos segundos y vuelve a encenderlo. Tras unos minutos, el enlace vuelve a funcionar.',
     lateCheckout: 'Pedir salida más tarde', lateCheckoutMsg: '¿Sería posible salir más tarde de las 11:00?',
     extrasTitle: '¿Necesitas algo más?', extrasText: 'Pídenoslo por WhatsApp y te decimos si es posible.',
     extras: [
@@ -44,7 +44,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: 'Sigue sin funcionar: escríbenos',
     issues: [
       { id: 'wifi', title: 'El Wi-Fi no funciona', steps: ['Comprueba que eliges la red de la app y copia la clave con el botón.', 'Desactiva y vuelve a activar el Wi-Fi del móvil.', 'Desenchufa el router 30 segundos y vuelve a enchufarlo.'], msg: 'El Wi-Fi no funciona.' },
-      { id: 'door', title: 'La puerta no abre', steps: ['El enlace funciona desde las 15:00 del día de llegada.', 'Necesitas datos móviles: acércate a la puerta y recarga el enlace.', 'Pulsa el botón una sola vez y espera unos segundos.'], msg: 'La puerta no se abre con el enlace.' },
+      { id: 'door', title: 'La puerta no abre', steps: ['El enlace funciona desde las 15:00 del día de llegada.', 'Necesitas datos móviles: acércate a la puerta y recarga el enlace.', 'Pulsa el botón una sola vez y espera unos segundos.', 'Si sigue sin abrir, reinicia el router (apágalo y enciéndelo) y espera unos minutos.'], msg: 'La puerta no se abre con el enlace.' },
       { id: 'power', title: 'Se ha ido la luz', steps: ['Desenchufa el último aparato que encendiste.', 'Busca el cuadro eléctrico y sube el interruptor que haya bajado.'], msg: 'Se ha ido la luz en el apartamento.' },
       { id: 'ac', title: 'El aire o el agua caliente', steps: ['Aire: revisa en el mando que está en modo frío o calor (guía en Wi-Fi y Apartamento).', 'Agua caliente: deja correr el agua un minuto.'], msg: 'Tengo un problema con el aire o el agua caliente.' },
     ],
@@ -66,7 +66,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: 'Check-out is at 11:00. Before you go:',
     checkoutList: ['Turn off the air conditioning and the lights.', 'Close the windows.', 'Take out the rubbish.', 'Check chargers, wardrobes and the fridge.', 'Make sure the door is properly closed.'],
     wasteTitle: 'Where do I take the rubbish?', wasteText: 'To the black underground bins in the photo, very close to the apartment.', wasteMap: 'See on the map', wasteTextQuevedo: 'In the street bins shown in these photos. There are two spots near the apartment: use whichever is on your way.',
-    lockTitle: 'The door lock', lockButton: 'Button: press it to open the door.', lockWheel: 'Wheel: turn it to open the door by hand or to lock it.',
+    lockTitle: 'The door lock', lockButton: 'Button: the one in the middle of the lock. Press it to open the door.', lockWheel: 'Wheel: turn it to open the door by hand or to lock it.', lockRouter: 'If the phone link stops opening the door, restart the router: switch it off or unplug it, wait a few seconds and switch it on again. After a few minutes, the link works again.',
     lateCheckout: 'Ask for a late check-out', lateCheckoutMsg: 'Would it be possible to check out later than 11:00?',
     extrasTitle: 'Need anything else?', extrasText: 'Ask us on WhatsApp and we’ll tell you if it’s possible.',
     extras: [
@@ -78,7 +78,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: 'Still not working: message us',
     issues: [
       { id: 'wifi', title: 'The Wi-Fi isn’t working', steps: ['Make sure you pick the network shown in the app and copy the password with the button.', 'Turn your phone’s Wi-Fi off and on again.', 'Unplug the router for 30 seconds and plug it back in.'], msg: 'The Wi-Fi isn’t working.' },
-      { id: 'door', title: 'The door won’t open', steps: ['The link works from 15:00 on your arrival day.', 'You need mobile data: stand by the door and reload the link.', 'Tap the button once and wait a few seconds.'], msg: 'The door won’t open with the link.' },
+      { id: 'door', title: 'The door won’t open', steps: ['The link works from 15:00 on your arrival day.', 'You need mobile data: stand by the door and reload the link.', 'Tap the button once and wait a few seconds.', 'If it still won’t open, restart the router (switch it off and on) and wait a few minutes.'], msg: 'The door won’t open with the link.' },
       { id: 'power', title: 'The power has gone off', steps: ['Unplug the last appliance you switched on.', 'Find the fuse box and switch the tripped switch back up.'], msg: 'The power has gone off in the apartment.' },
       { id: 'ac', title: 'Air conditioning or hot water', steps: ['Air: check the remote is set to cool or heat (guide in Wi-Fi & Apartment).', 'Hot water: let the tap run for a minute.'], msg: 'I have a problem with the air conditioning or the hot water.' },
     ],
@@ -100,7 +100,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: 'Le départ est à 11h00. Avant de partir :',
     checkoutList: ['Éteignez la climatisation et les lumières.', 'Fermez les fenêtres.', 'Sortez les poubelles.', 'Vérifiez chargeurs, placards et réfrigérateur.', 'Vérifiez que la porte est bien fermée.'],
     wasteTitle: 'Où jeter les poubelles ?', wasteText: 'Dans les conteneurs enterrés noirs de la photo, tout près de l’appartement.', wasteMap: 'Voir sur la carte', wasteTextQuevedo: 'Dans les conteneurs de rue de ces photos. Il y a deux points près de l’appartement : prenez celui qui est sur votre chemin.',
-    lockTitle: 'La serrure de la porte', lockButton: 'Bouton : appuyez pour ouvrir la porte.', lockWheel: 'Molette : tournez-la pour ouvrir à la main ou pour fermer le verrou.',
+    lockTitle: 'La serrure de la porte', lockButton: 'Bouton : celui du milieu de la serrure. Appuyez pour ouvrir la porte.', lockWheel: 'Molette : tournez-la pour ouvrir à la main ou pour fermer le verrou.', lockRouter: 'Si le lien du téléphone n’ouvre plus la porte, redémarrez la box : éteignez-la ou débranchez-la, attendez quelques secondes et rallumez-la. Après quelques minutes, le lien fonctionne à nouveau.',
     lateCheckout: 'Demander un départ tardif', lateCheckoutMsg: 'Serait-il possible de partir après 11h00 ?',
     extrasTitle: 'Besoin d’autre chose ?', extrasText: 'Demandez-le-nous sur WhatsApp et nous vous dirons si c’est possible.',
     extras: [
@@ -112,7 +112,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: 'Toujours pas : écrivez-nous',
     issues: [
       { id: 'wifi', title: 'Le Wi-Fi ne marche pas', steps: ['Choisissez le réseau indiqué dans l’app et copiez le mot de passe avec le bouton.', 'Désactivez puis réactivez le Wi-Fi du téléphone.', 'Débranchez la box 30 secondes puis rebranchez-la.'], msg: 'Le Wi-Fi ne marche pas.' },
-      { id: 'door', title: 'La porte ne s’ouvre pas', steps: ['Le lien fonctionne à partir de 15h00 le jour d’arrivée.', 'Il faut des données mobiles : placez-vous devant la porte et rechargez le lien.', 'Appuyez une seule fois et attendez quelques secondes.'], msg: 'La porte ne s’ouvre pas avec le lien.' },
+      { id: 'door', title: 'La porte ne s’ouvre pas', steps: ['Le lien fonctionne à partir de 15h00 le jour d’arrivée.', 'Il faut des données mobiles : placez-vous devant la porte et rechargez le lien.', 'Appuyez une seule fois et attendez quelques secondes.', 'Si elle ne s’ouvre toujours pas, redémarrez la box (éteignez-la puis rallumez-la) et attendez quelques minutes.'], msg: 'La porte ne s’ouvre pas avec le lien.' },
       { id: 'power', title: 'Plus de courant', steps: ['Débranchez le dernier appareil allumé.', 'Trouvez le tableau électrique et remontez le disjoncteur qui a sauté.'], msg: 'Il n’y a plus de courant dans l’appartement.' },
       { id: 'ac', title: 'Climatisation ou eau chaude', steps: ['Clim : vérifiez sur la télécommande le mode froid ou chaud (guide dans Wi-Fi et Appartement).', 'Eau chaude : laissez couler l’eau une minute.'], msg: 'J’ai un problème avec la climatisation ou l’eau chaude.' },
     ],
@@ -134,7 +134,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: 'Check-out ist um 11:00 Uhr. Bevor Sie gehen:',
     checkoutList: ['Klimaanlage und Licht ausschalten.', 'Fenster schließen.', 'Müll hinausbringen.', 'Ladegeräte, Schränke und Kühlschrank prüfen.', 'Prüfen, dass die Tür richtig geschlossen ist.'],
     wasteTitle: 'Wohin mit dem Müll?', wasteText: 'In die schwarzen Unterflurcontainer auf dem Foto, ganz in der Nähe der Wohnung.', wasteMap: 'Auf der Karte ansehen', wasteTextQuevedo: 'In die Straßencontainer auf diesen Fotos. Es gibt zwei Stellen nahe der Wohnung: Nehmen Sie die, die auf Ihrem Weg liegt.',
-    lockTitle: 'Das Türschloss', lockButton: 'Taste: drücken, um die Tür zu öffnen.', lockWheel: 'Drehknopf: drehen, um die Tür von Hand zu öffnen oder zu verriegeln.',
+    lockTitle: 'Das Türschloss', lockButton: 'Taste: die in der Mitte des Schlosses. Drücken, um die Tür zu öffnen.', lockWheel: 'Drehknopf: drehen, um die Tür von Hand zu öffnen oder zu verriegeln.', lockRouter: 'Wenn der Link auf dem Handy die Tür nicht mehr öffnet, starten Sie den Router neu: ausschalten oder ausstecken, ein paar Sekunden warten und wieder einschalten. Nach einigen Minuten funktioniert der Link wieder.',
     lateCheckout: 'Späten Check-out anfragen', lateCheckoutMsg: 'Wäre ein Check-out nach 11:00 Uhr möglich?',
     extrasTitle: 'Brauchen Sie noch etwas?', extrasText: 'Fragen Sie uns per WhatsApp, und wir sagen Ihnen, ob es möglich ist.',
     extras: [
@@ -146,7 +146,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: 'Geht immer noch nicht: Schreiben Sie uns',
     issues: [
       { id: 'wifi', title: 'Das WLAN funktioniert nicht', steps: ['Wählen Sie das Netz aus der App und kopieren Sie das Passwort mit der Taste.', 'WLAN am Handy aus- und wieder einschalten.', 'Router 30 Sekunden vom Strom nehmen und wieder einstecken.'], msg: 'Das WLAN funktioniert nicht.' },
-      { id: 'door', title: 'Die Tür öffnet nicht', steps: ['Der Link funktioniert ab 15:00 Uhr am Anreisetag.', 'Sie brauchen mobile Daten: Stellen Sie sich vor die Tür und laden Sie den Link neu.', 'Tippen Sie einmal auf die Taste und warten Sie ein paar Sekunden.'], msg: 'Die Tür öffnet sich mit dem Link nicht.' },
+      { id: 'door', title: 'Die Tür öffnet nicht', steps: ['Der Link funktioniert ab 15:00 Uhr am Anreisetag.', 'Sie brauchen mobile Daten: Stellen Sie sich vor die Tür und laden Sie den Link neu.', 'Tippen Sie einmal auf die Taste und warten Sie ein paar Sekunden.', 'Öffnet sie immer noch nicht, starten Sie den Router neu (aus- und einschalten) und warten Sie ein paar Minuten.'], msg: 'Die Tür öffnet sich mit dem Link nicht.' },
       { id: 'power', title: 'Der Strom ist weg', steps: ['Ziehen Sie das zuletzt eingeschaltete Gerät aus der Steckdose.', 'Suchen Sie den Sicherungskasten und schalten Sie die ausgelöste Sicherung wieder ein.'], msg: 'In der Wohnung ist der Strom ausgefallen.' },
       { id: 'ac', title: 'Klimaanlage oder Warmwasser', steps: ['Klima: Prüfen Sie auf der Fernbedienung den Modus Kühlen oder Heizen (Anleitung unter WLAN & Wohnung).', 'Warmwasser: Lassen Sie das Wasser eine Minute laufen.'], msg: 'Ich habe ein Problem mit der Klimaanlage oder dem Warmwasser.' },
     ],
@@ -168,7 +168,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: 'Il check-out è alle 11:00. Prima di andare:',
     checkoutList: ['Spegni l’aria condizionata e le luci.', 'Chiudi le finestre.', 'Porta fuori la spazzatura.', 'Controlla caricabatterie, armadi e frigorifero.', 'Verifica che la porta sia ben chiusa.'],
     wasteTitle: 'Dove butto la spazzatura?', wasteText: 'Nei cassonetti interrati neri della foto, vicinissimi all’appartamento.', wasteMap: 'Vedi sulla mappa', wasteTextQuevedo: 'Nei cassonetti di strada di queste foto. Ci sono due punti vicino all’appartamento: usa quello che ti è di strada.',
-    lockTitle: 'La serratura della porta', lockButton: 'Pulsante: premilo per aprire la porta.', lockWheel: 'Rotella: girala per aprire a mano o per chiudere il chiavistello.',
+    lockTitle: 'La serratura della porta', lockButton: 'Pulsante: quello al centro della serratura. Premilo per aprire la porta.', lockWheel: 'Rotella: girala per aprire a mano o per chiudere il chiavistello.', lockRouter: 'Se il link del telefono non apre più la porta, riavvia il router: spegnilo o staccalo, aspetta qualche secondo e riaccendilo. Dopo qualche minuto il link torna a funzionare.',
     lateCheckout: 'Chiedi un check-out più tardi', lateCheckoutMsg: 'Sarebbe possibile lasciare l’appartamento dopo le 11:00?',
     extrasTitle: 'Ti serve altro?', extrasText: 'Chiedicelo su WhatsApp e ti diremo se è possibile.',
     extras: [
@@ -180,7 +180,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: 'Non funziona ancora: scrivici',
     issues: [
       { id: 'wifi', title: 'Il Wi-Fi non funziona', steps: ['Scegli la rete indicata nell’app e copia la password con il pulsante.', 'Disattiva e riattiva il Wi-Fi del telefono.', 'Stacca il router per 30 secondi e ricollegalo.'], msg: 'Il Wi-Fi non funziona.' },
-      { id: 'door', title: 'La porta non si apre', steps: ['Il link funziona dalle 15:00 del giorno di arrivo.', 'Servono i dati mobili: mettiti davanti alla porta e ricarica il link.', 'Premi il pulsante una sola volta e attendi qualche secondo.'], msg: 'La porta non si apre con il link.' },
+      { id: 'door', title: 'La porta non si apre', steps: ['Il link funziona dalle 15:00 del giorno di arrivo.', 'Servono i dati mobili: mettiti davanti alla porta e ricarica il link.', 'Premi il pulsante una sola volta e attendi qualche secondo.', 'Se ancora non si apre, riavvia il router (spegnilo e riaccendilo) e aspetta qualche minuto.'], msg: 'La porta non si apre con il link.' },
       { id: 'power', title: 'È andata via la luce', steps: ['Stacca l’ultimo apparecchio che hai acceso.', 'Trova il quadro elettrico e rialza l’interruttore scattato.'], msg: 'È andata via la luce nell’appartamento.' },
       { id: 'ac', title: 'Aria condizionata o acqua calda', steps: ['Aria: controlla sul telecomando la modalità freddo o caldo (guida in Wi-Fi e Appartamento).', 'Acqua calda: lascia scorrere l’acqua per un minuto.'], msg: 'Ho un problema con l’aria condizionata o l’acqua calda.' },
     ],
@@ -202,7 +202,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutIntro: '退房时间为 11:00。离开前请：',
     checkoutList: ['关闭空调和灯。', '关好窗户。', '把垃圾带出去。', '检查充电器、衣柜和冰箱。', '确认门已关好。'],
     wasteTitle: '垃圾扔在哪里？', wasteText: '扔到照片中的黑色地下垃圾桶，离公寓很近。', wasteMap: '在地图上查看', wasteTextQuevedo: '扔到照片中的街边垃圾桶。公寓附近有两个投放点，选顺路的即可。',
-    lockTitle: '门锁', lockButton: '按钮：按下即可开门。', lockWheel: '旋钮：转动可手动开门或反锁。',
+    lockTitle: '门锁', lockButton: '按钮：门锁中间的那个。按下即可开门。', lockWheel: '旋钮：转动可手动开门或反锁。', lockRouter: '如果手机链接无法开门，请重启路由器：关闭或拔下电源，等几秒再打开。几分钟后链接就会恢复正常。',
     lateCheckout: '申请延迟退房', lateCheckoutMsg: '请问可以在 11:00 之后退房吗？',
     extrasTitle: '还需要什么吗？', extrasText: '通过 WhatsApp 告诉我们，我们会回复是否可行。',
     extras: [
@@ -214,7 +214,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     stillWrong: '仍然不行：联系我们',
     issues: [
       { id: 'wifi', title: 'Wi-Fi 无法使用', steps: ['确认选择的是应用中显示的网络，并用按钮复制密码。', '关闭手机 Wi-Fi 再重新打开。', '拔下路由器电源 30 秒后再插上。'], msg: 'Wi-Fi 无法使用。' },
-      { id: 'door', title: '门打不开', steps: ['链接从入住当天 15:00 起可用。', '需要移动数据：站在门前并刷新链接。', '只按一次按钮，然后等几秒钟。'], msg: '用链接打不开门。' },
+      { id: 'door', title: '门打不开', steps: ['链接从入住当天 15:00 起可用。', '需要移动数据：站在门前并刷新链接。', '只按一次按钮，然后等几秒钟。', '如果仍打不开，请重启路由器（关掉再打开），等几分钟。'], msg: '用链接打不开门。' },
       { id: 'power', title: '停电了', steps: ['拔掉最后打开的电器。', '找到电闸箱，把跳闸的开关推回去。'], msg: '公寓停电了。' },
       { id: 'ac', title: '空调或热水', steps: ['空调：检查遥控器是否为制冷或制热模式（指南见 Wi-Fi 与公寓）。', '热水：让水流一分钟。'], msg: '空调或热水有问题。' },
     ],

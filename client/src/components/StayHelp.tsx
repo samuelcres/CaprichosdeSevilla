@@ -87,6 +87,7 @@ export function LockCard({ lang }: { lang: Language }) {
           <li className="flex gap-2"><span className={n}>2</span><span>{S.lockWheel}</span></li>
         </ol>
       </div>
+      <p className="text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3" data-testid="lock-router-tip">{S.lockRouter}</p>
     </section>
   );
 }
