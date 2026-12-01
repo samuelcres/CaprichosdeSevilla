@@ -22,11 +22,11 @@ import { PlayerState, closePlayer, seekPlayer, startGuide, togglePlayer, usePlay
 
 /* ───────────────────────── Tarjeta de lugar ───────────────────────── */
 
-function LanguagePicker({ guide, value, onChange, ui, idPrefix }: { guide: Guide; value: Language; onChange: (l: Language) => void; ui: AudioUI; idPrefix: string }) {
+function LanguagePicker({ guide, value, onChange, ui, idPrefix }: { guide?: Guide; value: Language; onChange: (l: Language) => void; ui: AudioUI; idPrefix: string }) {
   return (
     <div role="radiogroup" aria-label={ui.audioLanguage} className="flex flex-wrap gap-1.5" data-testid={`${idPrefix}-langs`}>
       {AUDIO_LANGS.map((l) => {
-        const available = !!guide.audio[l];
+        const available = guide ? !!guide.audio[l] : true;
         const selected = l === value;
         return (
           <button
@@ -72,7 +72,9 @@ interface CardProps {
   appLang: Language;
   ui: AudioUI;
   featured?: boolean;
+  compact?: boolean;
   highlight?: boolean;
+  preferLang: Language; // idioma elegido arriba para todas las audioguías
   activeLang: Language | null; // idioma que suena si esta guía está cargada en el reproductor
   playing: boolean;
   onListen: (lang: Language) => void;
@@ -80,23 +82,69 @@ interface CardProps {
   onRead: (lang: Language) => void;
 }
 
-function GuideCard({ guide, appLang, ui, featured = false, highlight = false, activeLang, playing, onListen, onToggle, onRead }: CardProps) {
-  const [lang, setLang] = useState<Language>(() => defaultAudioLang(guide, appLang));
-  // Si el huésped cambia el idioma de la app, la tarjeta lo sigue (si existe esa versión).
-  useEffect(() => { setLang(activeLang ?? defaultAudioLang(guide, appLang)); }, [appLang, guide]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Si la guía se ha empezado desde el buscador, la tarjeta muestra el idioma que suena.
-  useEffect(() => { if (activeLang) setLang(activeLang); }, [activeLang]);
-
+function GuideCard({ guide, appLang, ui, featured = false, compact = false, highlight = false, preferLang, activeLang, playing, onListen, onToggle, onRead }: CardProps) {
+  // Idioma: el que suena, o el elegido arriba si existe esa versión.
+  const lang: Language = activeLang ?? (guide.audio[preferLang] ? preferLang : defaultAudioLang(guide, appLang));
   const version = guide.audio[lang];
   const title = version?.title ?? guide.titles[appLang] ?? guide.titles.es;
   const isLoaded = activeLang !== null;
   const isThis = isLoaded && activeLang === lang;
   const idPrefix = `guide-${guide.id}`;
+  const minutes = version ? `${Math.max(1, Math.round(version.duration / 60))} min` : '';
 
-  const handleLang = (l: Language) => {
-    setLang(l);
-    if (isLoaded && l !== activeLang) onListen(l); // cambia el idioma de lo que está sonando
-  };
+  if (compact) {
+    return (
+      <article
+        id={idPrefix}
+        className={`rounded-2xl bg-card border shadow-sm p-3 scroll-mt-24 ${highlight ? 'border-primary ring-4 ring-primary/40' : isLoaded ? 'border-primary' : 'border-border'}`}
+        aria-labelledby={`${idPrefix}-title`}
+        data-testid={`card-${idPrefix}`}
+      >
+        <div className="flex gap-3">
+          <img
+            src={guide.photoSmall}
+            alt={guide.alt[appLang] ?? guide.alt.es}
+            loading="lazy"
+            decoding="async"
+            width={96}
+            height={96}
+            className="w-24 h-24 shrink-0 rounded-xl object-cover bg-muted"
+          />
+          <div className="min-w-0 flex-1 flex flex-col">
+            <h3 id={`${idPrefix}-title`} className="font-bold text-foreground leading-tight" lang={version ? lang : undefined}>{title}</h3>
+            <p className="mt-1 text-xs text-muted-foreground leading-snug line-clamp-2">{guide.description[appLang] ?? guide.description.es}</p>
+            <div className="mt-auto pt-2 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => (isThis ? onToggle() : onListen(lang))}
+                disabled={!version}
+                className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-primary text-primary-foreground text-sm font-semibold disabled:opacity-50"
+                data-testid={`${idPrefix}-listen`}
+              >
+                {isThis && playing ? <Pause className="w-4 h-4" aria-hidden="true" /> : <Headphones className="w-4 h-4" aria-hidden="true" />}
+                {isThis ? (playing ? ui.pause : ui.resume) : ui.listen}
+              </button>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground" title={ui.durationNote}>
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" />{minutes}
+              </span>
+              <button
+                type="button"
+                onClick={() => onRead(lang)}
+                disabled={!version}
+                className="ml-auto inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-white dark:bg-card"
+                aria-label={ui.read}
+                title={ui.read}
+                data-testid={`${idPrefix}-read`}
+              >
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="mt-2"><PhotoCredit guide={guide} ui={ui} /></div>
+      </article>
+    );
+  }
 
   return (
     <article
@@ -141,14 +189,12 @@ function GuideCard({ guide, appLang, ui, featured = false, highlight = false, ac
           {version && (
             <span className="inline-flex items-center gap-1 font-semibold text-foreground" title={ui.durationNote}>
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-              {formatTime(version.duration)}
+              {minutes}
               <span className="sr-only"> — {ui.durationNote}</span>
             </span>
           )}
           <span>{ui.audioLanguage}: <strong className="text-foreground">{LANG_LABEL[lang]}</strong></span>
         </div>
-
-        <LanguagePicker guide={guide} value={lang} onChange={handleLang} ui={ui} idPrefix={idPrefix} />
 
         <div className="mt-auto flex flex-wrap gap-2 pt-1">
           <button
@@ -342,6 +388,9 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
   // Al salir de la sección, la audioguía se detiene.
   useEffect(() => () => closePlayer(), []);
   const [reading, setReading] = useState<{ guide: Guide; lang: Language } | null>(null);
+  // Un solo selector de idioma para todas las audioguías (por defecto, el de la app).
+  const [audioLang, setAudioLang] = useState<Language>(lang);
+  useEffect(() => { setAudioLang(lang); }, [lang]);
   const [showMap, setShowMap] = useState(false);
 
   const featuredId = NEIGHBOURHOOD_GUIDE[apartment];
@@ -362,6 +411,7 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
   const cardProps = (g: Guide) => ({
     guide: g,
     appLang: lang,
+    preferLang: audioLang,
     highlight: g.id === highlightId,
     ui,
     activeLang: player.state.guideId === g.id ? player.state.lang : null,
@@ -409,6 +459,20 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
         )}
       </div>
 
+      <div className="space-y-1.5">
+        <p className="text-sm font-semibold text-foreground">{ui.audioLanguage}</p>
+        <LanguagePicker
+          value={audioLang}
+          onChange={(l) => {
+            setAudioLang(l);
+            const g = player.state.guideId ? guideById(player.state.guideId) : null;
+            if (g && g.audio[l] && l !== player.state.lang) listen(g)(l);
+          }}
+          ui={ui}
+          idPrefix="audioguides"
+        />
+      </div>
+
       <section aria-labelledby="audioguides-neighbourhood" className="space-y-3">
         <h2 id="audioguides-neighbourhood" className="text-lg font-bold text-foreground flex items-center gap-2">
           <MapPin className="w-5 h-5 text-primary" aria-hidden="true" /> {ui.neighbourhood}
@@ -424,8 +488,8 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
           </h2>
           <p className="text-sm text-muted-foreground">{ui.exploreIntro}</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {others.map((g) => <GuideCard key={g.id} {...cardProps(g)} />)}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {others.map((g) => <GuideCard key={g.id} compact {...cardProps(g)} />)}
         </div>
         <p className="text-xs text-muted-foreground text-center">{ui.durationNote}</p>
       </section>
