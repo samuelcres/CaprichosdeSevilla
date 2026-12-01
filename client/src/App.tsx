@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -6,19 +7,27 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppProvider, useApp } from "@/context/AppContext";
 import ApartmentPage from "@/pages/ApartmentPage";
 import MenuPage from "@/pages/MenuPage";
-import TransportPageWrapper from "@/pages/TransportPageWrapper";
-import CheckinPageWrapper from "@/pages/CheckinPageWrapper";
-import WifiPageWrapper from "@/pages/WifiPageWrapper";
-import TourismPageWrapper from "@/pages/TourismPageWrapper";
-import EventsPageWrapper from "@/pages/EventsPageWrapper";
-import ContactPageWrapper from "@/pages/ContactPageWrapper";
-import AudioguidesPageWrapper from "@/pages/AudioguidesPageWrapper";
+const TransportPageWrapper = lazy(() => import("@/pages/TransportPageWrapper"));
+const CheckinPageWrapper = lazy(() => import("@/pages/CheckinPageWrapper"));
+const WifiPageWrapper = lazy(() => import("@/pages/WifiPageWrapper"));
+const TourismPageWrapper = lazy(() => import("@/pages/TourismPageWrapper"));
+const EventsPageWrapper = lazy(() => import("@/pages/EventsPageWrapper"));
+const ContactPageWrapper = lazy(() => import("@/pages/ContactPageWrapper"));
+const AudioguidesPageWrapper = lazy(() => import("@/pages/AudioguidesPageWrapper"));
 import NotFound from "@/pages/not-found";
+
+// Precarga en segundo plano las secciones clave para que funcionen sin conexión.
+export const preloadSections = () => {
+  import("@/pages/CheckinPageWrapper"); import("@/pages/WifiPageWrapper");
+  import("@/pages/ContactPageWrapper"); import("@/pages/TransportPageWrapper");
+  import("@/pages/TourismPageWrapper");
+};
 
 function AppRoutes() {
   const { apartment } = useApp();
 
   return (
+    <Suspense fallback={<div className="min-h-[100dvh] flex items-center justify-center"><div className="w-8 h-8 rounded-full border-4 border-primary/30 border-t-primary animate-spin" /></div>}>
     <Switch>
       <Route path="/">
         {apartment ? <Redirect to="/menu" /> : <ApartmentPage />}
@@ -33,6 +42,7 @@ function AppRoutes() {
       <Route path="/audioguias" component={AudioguidesPageWrapper} />
       <Route component={NotFound} />
     </Switch>
+    </Suspense>
   );
 }
 

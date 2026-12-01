@@ -6,6 +6,7 @@ import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
 import HostTour, { hostTourSeen } from '@/components/HostTour';
+import InstallBanner from '@/components/InstallBanner';
 import { WeatherChip } from '@/components/Extras';
 import { TodayCard, requestScrollTo } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
@@ -239,6 +240,8 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
         onNavigate={(id) => onSelect(id)}
         onReplayHost={() => { setGuideOpen(false); window.setTimeout(() => setHostOpen(true), 250); }}
       />
+
+      <InstallBanner lang={currentLanguage} />
 
       <HostTour open={hostOpen} onClose={() => setHostOpen(false)} apartment={apartment} lang={currentLanguage} />
     </div>

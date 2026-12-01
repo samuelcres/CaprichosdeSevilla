@@ -4,7 +4,13 @@ import { Search, Sparkles, ArrowRight, Loader2, X, Headphones, Clock } from 'luc
 import { SiWhatsapp } from 'react-icons/si';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Language, Apartment } from '@/lib/i18n';
-import { search, SearchHit, SearchSection } from '@/lib/search';
+import type { SearchHit, SearchSection } from '@/lib/search';
+
+// El índice de búsqueda (todos los textos de la guía) se descarga al abrir el buscador.
+type SearchFn = typeof import('@/lib/search').search;
+let searchFn: SearchFn | null = null;
+let searchLoad: Promise<SearchFn> | null = null;
+const loadSearch = () => (searchLoad ??= import('@/lib/search').then((m) => (searchFn = m.search)));
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import { AUDIO_UI, LANG_LABEL, defaultAudioLang, formatTime, guideById } from '@/lib/audioguiasContent';
 import { startGuide } from '@/lib/audioguidePlayer';
@@ -78,13 +84,15 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
   const inputRef = useRef<HTMLInputElement>(null);
 
   // resultados de la guía mientras se escribe (instantáneo, sin conexión)
-  const hits = useMemo(() => search(query, lang, apartment, 8), [query, lang, apartment]);
+  const [ready, setReady] = useState(!!searchFn);
+  useEffect(() => { if (!ready) loadSearch().then(() => setReady(true)); }, [ready]);
+  const hits = useMemo(() => (searchFn ? searchFn(query, lang, apartment, 8) : []), [query, lang, apartment, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // respuesta redactada al enviar la pregunta
   useEffect(() => {
     if (!submitted) return;
     const ctrl = new AbortController();
-    const context = search(submitted, lang, apartment);
+    const context = searchFn ? searchFn(submitted, lang, apartment) : [];
     setAnswer(null);
     setThinking(true);
     askAI(submitted, lang, apartment, context, ctrl.signal).then((a) => {

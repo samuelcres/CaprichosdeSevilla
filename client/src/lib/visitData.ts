@@ -59,7 +59,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 7, 
     schedule: 'M-S 9:30-17:00, D cerrado', 
     price: 'Gratis', 
-    photo: '@assets/archivo_indias_1760287312876.jpg', 
+    photo: '@assets/archivo_indias_1760287312876-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Archivo+de+Indias+Sevilla', 
     phone: '+34 954 500 528' 
   },
@@ -83,7 +83,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 9, 
     schedule: 'M 15:00-20:00, X-S 9:00-20:00, D 9:00-15:00', 
     price: 'Gratis UE', 
-    photo: '@assets/museo_bellas_artes_1760287361564.jpg', 
+    photo: '@assets/museo_bellas_artes_1760287361564-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Museo+Bellas+Artes+Sevilla', 
     website: 'https://www.museosdeandalucia.es/web/museodebellasartesdesevilla', 
     phone: '+34 955 542 942' 
@@ -95,7 +95,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 4, 
     schedule: 'Diario 10:00-19:00', 
     price: '€10', 
-    photo: '@assets/museo_baile_flamenco_1760288572604.jpg', 
+    photo: '@assets/museo_baile_flamenco_1760288572604-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Museo+Baile+Flamenco+Sevilla', 
     website: 'https://www.museoflamenco.com', 
     phone: '+34 954 340 311' 
@@ -109,7 +109,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 20, 
     schedule: 'Diario 8:00-22:00', 
     price: 'Gratis', 
-    photo: '@assets/parque_maria_luisa_1760288454408.jpg', 
+    photo: '@assets/parque_maria_luisa_1760288454408-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Parque+Maria+Luisa+Sevilla', 
     phone: '+34 954 234 465' 
   },
@@ -122,7 +122,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 6, 
     schedule: 'Acceso libre 24h', 
     price: 'Gratis', 
-    photo: '@assets/stock_images/santa_cruz_neighborh_fd07e9ae.jpg', 
+    photo: '@assets/stock_images/santa_cruz_neighborh_fd07e9ae-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Barrio+Santa+Cruz+Sevilla', 
     phone: '+34 954 210 005' 
   },
@@ -133,7 +133,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 10, 
     schedule: 'Acceso libre 24h', 
     price: 'Gratis', 
-    photo: '@assets/stock_images/barrio_triana_sevill_22bf8537.jpg', 
+    photo: '@assets/stock_images/barrio_triana_sevill_22bf8537-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Triana+Sevilla', 
     phone: '+34 954 336 710' 
   },
@@ -146,7 +146,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 13, 
     schedule: 'Diario 9:00-14:00 y 17:00-21:00', 
     price: 'Gratis', 
-    photo: '@assets/basilica_macarena_1760287523847.jpg', 
+    photo: '@assets/basilica_macarena_1760287523847-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Basilica+Macarena+Sevilla', 
     phone: '+34 954 901 800' 
   },
@@ -159,7 +159,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 3, 
     schedule: 'Diario 10:00-23:00', 
     price: '€15', 
-    photo: '@assets/stock_images/metropol_parasol_set_8cd25218.jpg', 
+    photo: '@assets/stock_images/metropol_parasol_set_8cd25218-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Setas+Sevilla', 
     website: 'https://www.setasdesevilla.com', 
     phone: '+34 954 560 851' 
@@ -173,7 +173,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 6, 
     schedule: 'L-S 9:00-15:00', 
     price: 'Gratis entrada', 
-    photo: '@assets/stock_images/traditional_spanish__d3ec19eb.jpg', 
+    photo: '@assets/stock_images/traditional_spanish__d3ec19eb-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Mercado+Triana+Sevilla', 
     phone: '+34 954 334 690' 
   },
@@ -186,7 +186,7 @@ export const visitDetails: Visit[] = [
     distanceQuevedo: 4, 
     schedule: 'Variable, espectáculos nocturnos', 
     price: 'Desde €25', 
-    photo: '@assets/flamenco_tablao_1760287488007.jpg', 
+    photo: '@assets/flamenco_tablao_1760287488007-opt.webp', 
     mapsUrl: 'https://maps.google.com/?q=Tablaos+Flamencos+Sevilla', 
     phone: '+34 954 216 981' 
   },
