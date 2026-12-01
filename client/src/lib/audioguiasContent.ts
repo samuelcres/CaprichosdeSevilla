@@ -447,6 +447,14 @@ export interface AudioUI {
   mapTitle: string;
   yourApartment: string;
   viewCard: string;
+  locate: string;
+  locating: string;
+  youAreHere: string;
+  locationDenied: string;
+  locationError: string;
+  walkFromYou: string; // {n} = minutos, {d} = distancia
+  walkFromApartment: string;
+  directions: string;
 }
 
 export const AUDIO_UI: Record<Language, AudioUI> = {
@@ -487,6 +495,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: 'Mapa de las audioguías',
     yourApartment: 'Tu apartamento',
     viewCard: 'Ver ficha',
+    locate: 'Dónde estoy',
+    locating: 'Buscando tu ubicación…',
+    youAreHere: 'Estás aquí',
+    locationDenied: 'No tenemos permiso para ver tu ubicación. Puedes activarlo en los ajustes del navegador.',
+    locationError: 'No se ha podido obtener tu ubicación. Inténtalo de nuevo.',
+    walkFromYou: '≈ {d} · {n} min a pie desde donde estás',
+    walkFromApartment: '≈ {d} · {n} min a pie desde tu apartamento',
+    directions: 'Cómo llegar',
   },
   en: {
     sectionTitle: 'Discover Seville with Rocío',
@@ -525,6 +541,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: 'Audio guide map',
     yourApartment: 'Your apartment',
     viewCard: 'View card',
+    locate: 'Where am I',
+    locating: 'Finding your location…',
+    youAreHere: 'You are here',
+    locationDenied: 'We don’t have permission to see your location. You can allow it in your browser settings.',
+    locationError: 'Your location could not be found. Please try again.',
+    walkFromYou: '≈ {d} · {n} min walk from where you are',
+    walkFromApartment: '≈ {d} · {n} min walk from your apartment',
+    directions: 'Directions',
   },
   fr: {
     sectionTitle: 'Découvrez Séville avec Rocío',
@@ -563,6 +587,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: 'Carte des audioguides',
     yourApartment: 'Votre appartement',
     viewCard: 'Voir la fiche',
+    locate: 'Où suis-je',
+    locating: 'Recherche de votre position…',
+    youAreHere: 'Vous êtes ici',
+    locationDenied: 'Nous n’avons pas l’autorisation de voir votre position. Vous pouvez l’activer dans les réglages du navigateur.',
+    locationError: 'Impossible d’obtenir votre position. Réessayez.',
+    walkFromYou: '≈ {d} · {n} min à pied d’où vous êtes',
+    walkFromApartment: '≈ {d} · {n} min à pied de votre appartement',
+    directions: 'Itinéraire',
   },
   de: {
     sectionTitle: 'Entdecke Sevilla mit Rocío',
@@ -601,6 +633,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: 'Karte der Audioguides',
     yourApartment: 'Dein Apartment',
     viewCard: 'Details ansehen',
+    locate: 'Wo bin ich',
+    locating: 'Standort wird gesucht…',
+    youAreHere: 'Du bist hier',
+    locationDenied: 'Wir haben keine Berechtigung für deinen Standort. Du kannst sie in den Browser-Einstellungen erlauben.',
+    locationError: 'Dein Standort konnte nicht ermittelt werden. Bitte versuche es erneut.',
+    walkFromYou: '≈ {d} · {n} Min. zu Fuß von deinem Standort',
+    walkFromApartment: '≈ {d} · {n} Min. zu Fuß von deinem Apartment',
+    directions: 'Route',
   },
   it: {
     sectionTitle: 'Scopri Siviglia con Rocío',
@@ -639,6 +679,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: 'Mappa delle audioguide',
     yourApartment: 'Il tuo appartamento',
     viewCard: 'Vedi la scheda',
+    locate: 'Dove sono',
+    locating: 'Ricerca della tua posizione…',
+    youAreHere: 'Sei qui',
+    locationDenied: 'Non abbiamo il permesso di vedere la tua posizione. Puoi attivarlo nelle impostazioni del browser.',
+    locationError: 'Impossibile ottenere la tua posizione. Riprova.',
+    walkFromYou: '≈ {d} · {n} min a piedi da dove sei',
+    walkFromApartment: '≈ {d} · {n} min a piedi dal tuo appartamento',
+    directions: 'Indicazioni',
   },
   zh: {
     sectionTitle: '跟 Rocío 一起探索塞维利亚',
@@ -677,6 +725,14 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     mapTitle: '语音导览地图',
     yourApartment: '你的公寓',
     viewCard: '查看详情',
+    locate: '我在哪里',
+    locating: '正在获取你的位置…',
+    youAreHere: '你在这里',
+    locationDenied: '没有获得位置权限。你可以在浏览器设置中允许。',
+    locationError: '无法获取你的位置，请重试。',
+    walkFromYou: '距你约 {d} · 步行约 {n} 分钟',
+    walkFromApartment: '距公寓约 {d} · 步行约 {n} 分钟',
+    directions: '路线',
   },
 };
 
