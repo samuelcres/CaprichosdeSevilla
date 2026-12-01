@@ -1,6 +1,6 @@
 import type { Language } from '@/lib/i18n';
 
-export type HostStep = 'welcome' | 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'tools' | 'end';
+export type HostStep = 'welcome' | 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'tools' | 'audioguides' | 'end';
 
 export const HOST_STEPS: { id: HostStep; target: string | null }[] = [
   { id: 'welcome', target: null },
@@ -11,6 +11,7 @@ export const HOST_STEPS: { id: HostStep; target: string | null }[] = [
   { id: 'events', target: '[data-testid="card-menu-events"]' },
   { id: 'contact', target: '[data-testid="card-menu-contact"]' },
   { id: 'tools', target: '[data-tour="tools"]' },
+  { id: 'audioguides', target: '[data-testid="card-menu-audioguias"]' },
   { id: 'end', target: '[data-testid="button-guide"]' },
 ];
 
@@ -40,6 +41,7 @@ export const HOST: Record<Language, HostText> = {
       events: 'Conciertos, espectáculos y planes en Sevilla para los días que estés aquí.',
       contact: 'Cómo hablar con nosotros y, si lo necesitas, el hospital y la farmacia de guardia más cercanos.',
       tools: 'Aquí arriba puedes buscar cualquier cosa, ver el tiempo de tus días y abrir el mapa. Y con el icono verde nos escribes por WhatsApp. ¡Todo en tu idioma!',
+      audioguides: '¿Ves este botón con los auriculares? Ahí tienes audioguías de muchos lugares y monumentos de Sevilla: la Catedral, el Alcázar, la Plaza de España, Triana… y una especial de tu barrio. Te las cuento yo, en tu idioma.',
       end: '¿Quieres volver a verme? Pulsa este botón cuando quieras. ¡Que disfrutes de Sevilla!',
     },
     wifiIbarra: 'La clave del Wi-Fi a un toque y guías sencillas del aire acondicionado, la lavadora, la cocina y la tele.',
@@ -58,6 +60,7 @@ export const HOST: Record<Language, HostText> = {
       events: 'Concerts, shows and things to do in Seville during your stay.',
       contact: 'How to reach us and, if you need it, the nearest hospital and on-duty pharmacy.',
       tools: 'Up here you can search for anything, check the weather for your dates and open the map. And the green icon lets you message us on WhatsApp. All in your language!',
+      audioguides: 'See this button with the headphones? It has audio guides to many places and monuments in Seville: the Cathedral, the Alcázar, Plaza de España, Triana… and a special one about your neighbourhood. I narrate them myself, in your language.',
       end: 'Want to see me again? Tap this button any time. Enjoy Seville!',
     },
     wifiIbarra: 'The Wi-Fi password in one tap and simple guides for the air conditioning, washing machine, kitchen and TV.',
@@ -76,6 +79,7 @@ export const HOST: Record<Language, HostText> = {
       events: 'Concerts, spectacles et sorties à Séville pendant votre séjour.',
       contact: 'Comment nous joindre et, si besoin, l’hôpital et la pharmacie de garde les plus proches.',
       tools: 'Ici en haut, vous pouvez tout rechercher, voir la météo de vos dates et ouvrir la carte. L’icône verte vous permet de nous écrire sur WhatsApp. Le tout dans votre langue !',
+      audioguides: 'Vous voyez ce bouton avec les écouteurs ? Vous y trouverez des audioguides de nombreux lieux et monuments de Séville : la Cathédrale, l’Alcázar, la Plaza de España, Triana… et un spécial sur votre quartier. C’est moi qui vous les raconte, dans votre langue.',
       end: 'Envie de me revoir ? Appuyez sur ce bouton quand vous voulez. Profitez bien de Séville !',
     },
     wifiIbarra: 'Le code Wi-Fi en un geste et des guides simples pour la climatisation, le lave-linge, la cuisine et la télé.',
@@ -94,6 +98,7 @@ export const HOST: Record<Language, HostText> = {
       events: 'Konzerte, Shows und Unternehmungen in Sevilla während Ihres Aufenthalts.',
       contact: 'So erreichen Sie uns und, falls nötig, das nächste Krankenhaus und die Notdienst-Apotheke.',
       tools: 'Hier oben können Sie alles suchen, das Wetter für Ihre Tage sehen und die Karte öffnen. Über das grüne Symbol schreiben Sie uns per WhatsApp. Alles in Ihrer Sprache!',
+      audioguides: 'Sehen Sie diesen Knopf mit den Kopfhörern? Dort gibt es Audioguides zu vielen Orten und Monumenten Sevillas: die Kathedrale, den Alcázar, die Plaza de España, Triana … und einen besonderen über Ihr Viertel. Ich erzähle sie Ihnen selbst, in Ihrer Sprache.',
       end: 'Möchten Sie mich wiedersehen? Tippen Sie jederzeit auf diese Taste. Viel Freude in Sevilla!',
     },
     wifiIbarra: 'Das WLAN-Passwort mit einem Tipp und einfache Anleitungen für Klimaanlage, Waschmaschine, Küche und Fernseher.',
@@ -112,6 +117,7 @@ export const HOST: Record<Language, HostText> = {
       events: 'Concerti, spettacoli e cose da fare a Siviglia durante il tuo soggiorno.',
       contact: 'Come contattarci e, se serve, l’ospedale e la farmacia di turno più vicini.',
       tools: 'Qui in alto puoi cercare qualsiasi cosa, vedere il meteo dei tuoi giorni e aprire la mappa. Con l’icona verde ci scrivi su WhatsApp. Tutto nella tua lingua!',
+      audioguides: 'Vedi questo pulsante con le cuffie? Lì trovi audioguide di tanti luoghi e monumenti di Siviglia: la Cattedrale, l’Alcázar, Plaza de España, Triana… e una speciale sul tuo quartiere. Te le racconto io, nella tua lingua.',
       end: 'Vuoi rivedermi? Tocca questo pulsante quando vuoi. Goditi Siviglia!',
     },
     wifiIbarra: 'La password del Wi-Fi con un tocco e guide semplici per aria condizionata, lavatrice, cucina e TV.',
@@ -130,6 +136,7 @@ export const HOST: Record<Language, HostText> = {
       events: '你在塞维利亚期间的音乐会、演出和活动。',
       contact: '如何联系我们；如有需要，还有最近的医院和值班药店。',
       tools: '在上方可以搜索任何内容、查看你入住期间的天气并打开地图。点绿色图标即可通过 WhatsApp 联系我们。全部支持你的语言！',
+      audioguides: '看到这个带耳机的按钮了吗？这里有塞维利亚许多地方和古迹的语音导览：大教堂、王宫、西班牙广场、Triana……还有一段专门介绍你所在街区的导览。由我用你的语言为你讲述。',
       end: '想再看一遍？随时点这个按钮。祝你在塞维利亚玩得开心！',
     },
     wifiIbarra: '一键查看 Wi-Fi 密码，还有空调、洗衣机、厨房和电视的简明指南。',
