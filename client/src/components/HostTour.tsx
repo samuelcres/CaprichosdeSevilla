@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Volume2, VolumeX } from 'lucide-react';
 import HostCharacter from '@/components/HostCharacter';
@@ -50,6 +50,18 @@ function pickVoice(lang: Language): { voice?: SpeechSynthesisVoice; female: bool
   return { voice: notMale, female: false };
 }
 
+// Audios grabados de Rocío (public/audio/rocio). Si alguno falla, se usa la voz del móvil.
+const AUDIO_FILE: Record<string, string> = {
+  transport: '03-transporte', checkin: '04-checkin', tourism: '07-comer-y-visitar',
+  events: '08-eventos', contact: '09-contacto', tools: '10-herramientas', end: '11-despedida',
+};
+function audioUrl(step: string, lang: Language, apartment: Apartment): string {
+  const name = step === 'welcome' ? (apartment === 'ibarra' ? '01-bienvenida-ibarra' : '02-bienvenida-quevedo')
+    : step === 'wifi' ? (apartment === 'ibarra' ? '06-wifi-ibarra' : '05-wifi-quevedo')
+    : AUDIO_FILE[step];
+  return `/audio/rocio/${lang}-${name}.mp3`;
+}
+
 function readSound(): boolean {
   try { return localStorage.getItem(SOUND_KEY) === '1'; } catch { return false; }
 }
@@ -95,7 +107,27 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     return () => window.clearInterval(id);
   }, [open, i, text]);
 
-  const speak = useCallback((t: string) => {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const getAudio = () => {
+    if (!audioRef.current && typeof Audio !== 'undefined') {
+      const a = new Audio();
+      a.preload = 'auto';
+      a.onplaying = () => setVoiceTalking(true);
+      a.onended = () => setVoiceTalking(false);
+      a.onpause = () => setVoiceTalking(false);
+      audioRef.current = a;
+    }
+    return audioRef.current;
+  };
+  const stopAll = () => {
+    const a = audioRef.current;
+    if (a) { a.onerror = null; a.pause(); }
+    if (canSpeak()) window.speechSynthesis.cancel();
+    setVoiceTalking(false);
+  };
+
+  // Voz del móvil: solo si falta un audio grabado.
+  const speakSynth = useCallback((t: string) => {
     if (!canSpeak()) return;
     const synth = window.speechSynthesis;
     synth.cancel();
@@ -104,7 +136,6 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     const { voice, female } = pickVoice(lang);
     if (voice) u.voice = voice;
     u.rate = lang === 'zh' ? 0.95 : 1;
-    // Si no hay una voz de mujer reconocida, se sube el tono para que suene femenina.
     u.pitch = female ? 1.05 : 1.35;
     u.onstart = () => setVoiceTalking(true);
     u.onend = () => setVoiceTalking(false);
@@ -112,12 +143,39 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     synth.speak(u);
   }, [lang]);
 
+  const speak = useCallback((t: string) => {
+    const a = getAudio();
+    if (canSpeak()) window.speechSynthesis.cancel();
+    if (!a) { speakSynth(t); return; }
+    let fellBack = false;
+    const fallback = () => { if (!fellBack) { fellBack = true; speakSynth(t); } };
+    a.onerror = fallback;
+    a.pause();
+    a.src = audioUrl(step.id, lang, apartment);
+    a.currentTime = 0;
+    a.play().catch((e: unknown) => {
+      // NotAllowedError: el móvil aún no deja sonar; no se insiste con la voz sintética.
+      if ((e as { name?: string })?.name !== 'NotAllowedError') fallback();
+    });
+  }, [lang, apartment, step.id, speakSynth]);
+
+  // Precarga el audio del paso siguiente para que no haya espera.
+  useEffect(() => {
+    if (!open || !sound) return;
+    const nextStep = HOST_STEPS[i + 1];
+    if (!nextStep) return;
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.as = 'audio'; l.href = audioUrl(nextStep.id, lang, apartment);
+    document.head.appendChild(l);
+    return () => { l.remove(); };
+  }, [open, sound, i, lang, apartment]);
+
   // Lee en voz alta cada paso si el sonido está activado.
   useEffect(() => {
-    if (!open || !sound || !speechOk) return;
+    if (!open || !sound) return;
     const t = window.setTimeout(() => speak(text), 150);
     return () => window.clearTimeout(t);
-  }, [open, i, text, sound, speechOk, speak]);
+  }, [open, i, text, sound, speak]);
 
   // Algunas voces se cargan tarde: no hace falta esperar, pero se refrescan.
   useEffect(() => {
@@ -130,9 +188,10 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
   }, [speechOk]);
 
   useEffect(() => {
-    if (!open && speechOk) { window.speechSynthesis.cancel(); setVoiceTalking(false); }
-    return () => { if (speechOk) window.speechSynthesis.cancel(); };
-  }, [open, speechOk]);
+    if (!open) stopAll();
+    return () => stopAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const toggleSound = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -140,7 +199,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     setSound(on);
     try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch { /* */ }
     if (on) speak(text); // dentro del toque: así el móvil permite el audio
-    else { window.speechSynthesis.cancel(); setVoiceTalking(false); }
+    else stopAll();
   };
 
   const measure = useCallback(() => {
@@ -169,7 +228,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
     };
   }, [open, i, measure, step.target]);
 
-  const close = () => { if (speechOk) window.speechSynthesis.cancel(); markSeen(); onClose(); };
+  const close = () => { stopAll(); markSeen(); onClose(); };
   const next = () => {
     if (shown < text.length) { setShown(text.length); return; }
     if (isLast) close(); else setI(i + 1);
@@ -217,7 +276,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
             <span className="absolute -left-2 bottom-6 w-4 h-4 bg-white rotate-45" aria-hidden />
             <div className="flex items-center justify-between gap-2 mb-1">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">{H.name}</p>
-              {speechOk && (
+              {(
                 <button
                   type="button"
                   onClick={toggleSound}
