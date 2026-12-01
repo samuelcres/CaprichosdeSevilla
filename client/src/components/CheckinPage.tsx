@@ -1,6 +1,6 @@
 import PageHeader from './PageHeader';
 import { ReviewCard } from './Extras';
-import { ArrivalTimeCard, CheckoutCard, ExtrasCard, consumeScrollTarget } from './StayHelp';
+import { ArrivalTimeCard, LockCard, CheckoutCard, ExtrasCard, consumeScrollTarget } from './StayHelp';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -242,6 +242,8 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           </div>,
           document.body
         )}
+
+        <LockCard lang={currentLanguage} />
 
         <CheckoutCard apartment={apartment} lang={currentLanguage} />
 

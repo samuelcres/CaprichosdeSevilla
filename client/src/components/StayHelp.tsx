@@ -7,6 +7,7 @@ import { STAY_HELP } from '@/lib/stayHelpContent';
 import { HOST_WHATSAPP } from '@/lib/whatsapp';
 import { stayPhase } from '@/components/Extras';
 import wasteIbarra from '@assets/basura-ibarra.webp';
+import lockPhoto from '@assets/cerradura-apartamento.webp';
 
 // Contenedores de basura más cercanos (solo Ibarra por ahora).
 const WASTE: Partial<Record<Apartment, { photo: string; map: string }>> = {
@@ -61,6 +62,24 @@ export function ArrivalTimeCard({ apartment, lang }: { apartment: Apartment; lan
         <a href={waMessage(apartment, lang, S.arrivalMsg(time))} target="_blank" rel="noopener noreferrer" className={waBtn + ' flex-1'} data-testid="button-send-arrival">
           <SiWhatsapp className="w-4 h-4" />{S.arrivalSend}
         </a>
+      </div>
+    </section>
+  );
+}
+
+// Cerradura interior (igual en los dos apartamentos).
+export function LockCard({ lang }: { lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const n = 'shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center';
+  return (
+    <section className={card} data-testid="card-lock">
+      <h3 className="font-semibold">{S.lockTitle}</h3>
+      <div className="flex gap-3 items-center">
+        <img src={lockPhoto} alt={S.lockTitle} loading="lazy" className="w-32 shrink-0 rounded-xl" />
+        <ol className="space-y-3 text-sm">
+          <li className="flex gap-2"><span className={n}>1</span><span>{S.lockButton}</span></li>
+          <li className="flex gap-2"><span className={n}>2</span><span>{S.lockWheel}</span></li>
+        </ol>
       </div>
     </section>
   );
