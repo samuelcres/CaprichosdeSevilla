@@ -8,6 +8,7 @@ export interface StayHelpText {
   arrivalMsg: (t: string) => string;
   // Check-out
   checkoutTitle: string; checkoutIntro: string; checkoutList: string[];
+  wasteTitle: string; wasteText: string; wasteMap: string;
   lateCheckout: string; lateCheckoutMsg: string;
   // Extras
   extrasTitle: string; extrasText: string;
@@ -29,6 +30,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: 'Antes de salir',
     checkoutIntro: 'La salida es a las 11:00. Antes de irte:',
     checkoutList: ['Apaga el aire acondicionado y las luces.', 'Cierra las ventanas.', 'Saca la basura.', 'Revisa cargadores, armarios y la nevera.', 'Comprueba que la puerta queda bien cerrada.'],
+    wasteTitle: '¿Dónde tiro la basura?', wasteText: 'En los contenedores soterrados negros de la foto, muy cerca del apartamento.', wasteMap: 'Ver en el mapa',
     lateCheckout: 'Pedir salida más tarde', lateCheckoutMsg: '¿Sería posible salir más tarde de las 11:00?',
     extrasTitle: '¿Necesitas algo más?', extrasText: 'Pídenoslo por WhatsApp y te decimos si es posible.',
     extras: [
@@ -61,6 +63,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: 'Before you leave',
     checkoutIntro: 'Check-out is at 11:00. Before you go:',
     checkoutList: ['Turn off the air conditioning and the lights.', 'Close the windows.', 'Take out the rubbish.', 'Check chargers, wardrobes and the fridge.', 'Make sure the door is properly closed.'],
+    wasteTitle: 'Where do I take the rubbish?', wasteText: 'To the black underground bins in the photo, very close to the apartment.', wasteMap: 'See on the map',
     lateCheckout: 'Ask for a late check-out', lateCheckoutMsg: 'Would it be possible to check out later than 11:00?',
     extrasTitle: 'Need anything else?', extrasText: 'Ask us on WhatsApp and we’ll tell you if it’s possible.',
     extras: [
@@ -93,6 +96,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: 'Avant de partir',
     checkoutIntro: 'Le départ est à 11h00. Avant de partir :',
     checkoutList: ['Éteignez la climatisation et les lumières.', 'Fermez les fenêtres.', 'Sortez les poubelles.', 'Vérifiez chargeurs, placards et réfrigérateur.', 'Vérifiez que la porte est bien fermée.'],
+    wasteTitle: 'Où jeter les poubelles ?', wasteText: 'Dans les conteneurs enterrés noirs de la photo, tout près de l’appartement.', wasteMap: 'Voir sur la carte',
     lateCheckout: 'Demander un départ tardif', lateCheckoutMsg: 'Serait-il possible de partir après 11h00 ?',
     extrasTitle: 'Besoin d’autre chose ?', extrasText: 'Demandez-le-nous sur WhatsApp et nous vous dirons si c’est possible.',
     extras: [
@@ -125,6 +129,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: 'Vor der Abreise',
     checkoutIntro: 'Check-out ist um 11:00 Uhr. Bevor Sie gehen:',
     checkoutList: ['Klimaanlage und Licht ausschalten.', 'Fenster schließen.', 'Müll hinausbringen.', 'Ladegeräte, Schränke und Kühlschrank prüfen.', 'Prüfen, dass die Tür richtig geschlossen ist.'],
+    wasteTitle: 'Wohin mit dem Müll?', wasteText: 'In die schwarzen Unterflurcontainer auf dem Foto, ganz in der Nähe der Wohnung.', wasteMap: 'Auf der Karte ansehen',
     lateCheckout: 'Späten Check-out anfragen', lateCheckoutMsg: 'Wäre ein Check-out nach 11:00 Uhr möglich?',
     extrasTitle: 'Brauchen Sie noch etwas?', extrasText: 'Fragen Sie uns per WhatsApp, und wir sagen Ihnen, ob es möglich ist.',
     extras: [
@@ -157,6 +162,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: 'Prima di partire',
     checkoutIntro: 'Il check-out è alle 11:00. Prima di andare:',
     checkoutList: ['Spegni l’aria condizionata e le luci.', 'Chiudi le finestre.', 'Porta fuori la spazzatura.', 'Controlla caricabatterie, armadi e frigorifero.', 'Verifica che la porta sia ben chiusa.'],
+    wasteTitle: 'Dove butto la spazzatura?', wasteText: 'Nei cassonetti interrati neri della foto, vicinissimi all’appartamento.', wasteMap: 'Vedi sulla mappa',
     lateCheckout: 'Chiedi un check-out più tardi', lateCheckoutMsg: 'Sarebbe possibile lasciare l’appartamento dopo le 11:00?',
     extrasTitle: 'Ti serve altro?', extrasText: 'Chiedicelo su WhatsApp e ti diremo se è possibile.',
     extras: [
@@ -189,6 +195,7 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     checkoutTitle: '离开之前',
     checkoutIntro: '退房时间为 11:00。离开前请：',
     checkoutList: ['关闭空调和灯。', '关好窗户。', '把垃圾带出去。', '检查充电器、衣柜和冰箱。', '确认门已关好。'],
+    wasteTitle: '垃圾扔在哪里？', wasteText: '扔到照片中的黑色地下垃圾桶，离公寓很近。', wasteMap: '在地图上查看',
     lateCheckout: '申请延迟退房', lateCheckoutMsg: '请问可以在 11:00 之后退房吗？',
     extrasTitle: '还需要什么吗？', extrasText: '通过 WhatsApp 告诉我们，我们会回复是否可行。',
     extras: [
