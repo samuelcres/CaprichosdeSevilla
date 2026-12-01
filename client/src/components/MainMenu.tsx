@@ -7,6 +7,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
 import HostTour, { hostTourSeen } from '@/components/HostTour';
 import { WeatherChip } from '@/components/Extras';
+import { TodayCard, requestScrollTo } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
 import HostCharacter from '@/components/HostCharacter';
@@ -191,6 +192,11 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
             apartmentName={apartmentName}
             lang={currentLanguage}
             onAudioguides={() => onSelect('audioguias')}
+            onToday={(target) => {
+              if (target === 'checkout') { requestScrollTo('checkout'); onSelect('checkin'); }
+              else if (target === 'review') { requestScrollTo('review'); onSelect('contact'); }
+              else onSelect(target);
+            }}
           />
 
           <div className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
@@ -292,8 +298,9 @@ function MapChip({ apartment, lang, iconOnly = false }: { apartment: Apartment; 
   );
 }
 
-function HomeTop({ apartment, apartmentName, lang, onAudioguides }: {
+function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
+  onToday: (target: 'checkin' | 'tourism' | 'checkout' | 'review') => void;
 }) {
   const AU = AUDIO_UI[lang] || AUDIO_UI.en;
   const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览' };
@@ -308,6 +315,7 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides }: {
           <MapChip apartment={apartment} lang={lang} />
         </div>
       </div>
+      <TodayCard lang={lang} onGo={onToday} />
       <div className="flex items-center gap-2 max-w-2xl mx-auto w-full">
         <div className="flex-1 min-w-0 [&>button]:max-w-none"><SearchBox apartment={apartment} lang={lang} /></div>
         <button

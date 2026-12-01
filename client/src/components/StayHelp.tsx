@@ -1,0 +1,174 @@
+// Ayudas de la estancia: hora de llegada, salida, extras, «¿Algún problema?» y la tarjeta «Hoy» de la portada.
+import { useState } from 'react';
+import { Clock, LogOut, Sparkles, LifeBuoy, ChevronDown, ChevronRight, Check } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
+import type { Apartment, Language } from '@/lib/i18n';
+import { STAY_HELP } from '@/lib/stayHelpContent';
+import { HOST_WHATSAPP } from '@/lib/whatsapp';
+import { stayPhase } from '@/components/Extras';
+
+const APT_NAME: Record<Apartment, string> = { ibarra: 'Capricho de Ibarra', quevedo: 'Capricho de Quevedo' };
+const GREET: Record<Language, (a: string) => string> = {
+  es: (a) => `Hola, soy huésped de ${a}. `,
+  en: (a) => `Hello, I'm a guest at ${a}. `,
+  fr: (a) => `Bonjour, je suis client à ${a}. `,
+  de: (a) => `Hallo, ich bin Gast im ${a}. `,
+  it: (a) => `Ciao, sono ospite al ${a}. `,
+  zh: (a) => `您好，我是 ${a} 的住客。`,
+};
+
+export function waMessage(apartment: Apartment, lang: Language, msg: string) {
+  const text = (GREET[lang] || GREET.en)(APT_NAME[apartment]) + msg;
+  return `https://wa.me/${HOST_WHATSAPP}?text=${encodeURIComponent(text)}`;
+}
+
+// Nombre del huésped en el enlace (?nombre=Anna o ?name=Anna), guardado en el móvil.
+const NAME_KEY = 'cs_guest_name';
+(function captureName() {
+  if (typeof window === 'undefined') return;
+  const p = new URLSearchParams(window.location.search);
+  const n = (p.get('nombre') || p.get('name') || '').trim().slice(0, 40);
+  if (n) { try { localStorage.setItem(NAME_KEY, n); } catch { /* */ } }
+})();
+export function guestName(): string {
+  try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; }
+}
+
+const card = 'rounded-2xl bg-white dark:bg-card border border-border shadow-sm p-4 space-y-3';
+const waBtn = 'w-full inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm py-2.5';
+
+export function ArrivalTimeCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const phase = stayPhase();
+  const [time, setTime] = useState('16:00');
+  if (!(phase === 'unknown' || phase === 'before' || phase === 'arrival')) return null;
+  const hours = Array.from({ length: 19 }, (_, i) => `${String(15 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
+  return (
+    <section className={card} data-testid="card-arrival-time">
+      <h3 className="font-semibold flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />{S.arrivalTitle}</h3>
+      <p className="text-sm text-muted-foreground">{S.arrivalText}</p>
+      <div className="flex gap-2">
+        <label className="sr-only" htmlFor="arrival-time">{S.arrivalPick}</label>
+        <select id="arrival-time" value={time} onChange={(e) => setTime(e.target.value)} className="h-11 rounded-xl border border-border bg-white dark:bg-card px-3 font-semibold">
+          {hours.map((h) => <option key={h} value={h}>{h}</option>)}
+        </select>
+        <a href={waMessage(apartment, lang, S.arrivalMsg(time))} target="_blank" rel="noopener noreferrer" className={waBtn + ' flex-1'} data-testid="button-send-arrival">
+          <SiWhatsapp className="w-4 h-4" />{S.arrivalSend}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function CheckoutCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const [done, setDone] = useState<boolean[]>(() => S.checkoutList.map(() => false));
+  return (
+    <section id="checkout" className={card + ' scroll-mt-24'} data-testid="card-checkout">
+      <h3 className="font-semibold flex items-center gap-2"><LogOut className="w-5 h-5 text-primary" />{S.checkoutTitle}</h3>
+      <p className="text-sm text-muted-foreground">{S.checkoutIntro}</p>
+      <ul className="space-y-1.5">
+        {S.checkoutList.map((item, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              onClick={() => setDone((d) => d.map((v, k) => (k === i ? !v : v)))}
+              className="w-full flex items-start gap-2.5 text-left text-sm py-1"
+              aria-pressed={done[i]}
+            >
+              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border-2 flex items-center justify-center ${done[i] ? 'bg-primary border-primary text-white' : 'border-border'}`}>
+                {done[i] && <Check className="w-3.5 h-3.5" />}
+              </span>
+              <span className={done[i] ? 'line-through text-muted-foreground' : ''}>{item}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <a href={waMessage(apartment, lang, S.lateCheckoutMsg)} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-green-600 text-green-700 dark:text-green-400 font-semibold text-sm py-2.5" data-testid="button-late-checkout">
+        <SiWhatsapp className="w-4 h-4" />{S.lateCheckout}
+      </a>
+    </section>
+  );
+}
+
+export function ExtrasCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  return (
+    <section className={card} data-testid="card-extras">
+      <h3 className="font-semibold flex items-center gap-2"><Sparkles className="w-5 h-5 text-primary" />{S.extrasTitle}</h3>
+      <p className="text-sm text-muted-foreground">{S.extrasText}</p>
+      <div className="grid gap-2">
+        {S.extras.map((x) => (
+          <a key={x.id} href={waMessage(apartment, lang, x.msg)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 rounded-xl border border-border px-3 py-2.5 text-sm font-medium hover:border-primary" data-testid={`button-extra-${x.id}`}>
+            <span>{x.label}</span><SiWhatsapp className="w-4 h-4 text-green-600 shrink-0" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <section className={card} data-testid="card-issues">
+      <h3 className="font-semibold flex items-center gap-2"><LifeBuoy className="w-5 h-5 text-primary" />{S.issuesTitle}</h3>
+      <p className="text-sm text-muted-foreground">{S.issuesIntro}</p>
+      <div className="divide-y divide-border">
+        {S.issues.map((it) => {
+          const isOpen = open === it.id;
+          return (
+            <div key={it.id}>
+              <button type="button" onClick={() => setOpen(isOpen ? null : it.id)} className="w-full flex items-center justify-between py-3 text-left font-medium" aria-expanded={isOpen} data-testid={`issue-${it.id}`}>
+                {it.title}<ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isOpen && (
+                <div className="pb-3 space-y-3">
+                  <ol className="list-decimal pl-5 space-y-1 text-sm">{it.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
+                  <a href={waMessage(apartment, lang, it.msg)} target="_blank" rel="noopener noreferrer" className={waBtn}>
+                    <SiWhatsapp className="w-4 h-4" />{S.stillWrong}
+                  </a>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+// Tarjeta «Hoy» de la portada: solo si el enlace trae las fechas de la estancia.
+export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'checkin' | 'tourism' | 'checkout' | 'review') => void }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const phase = stayPhase();
+  if (phase === 'unknown') return null;
+  const T = S.today[phase];
+  const name = guestName();
+  const target = phase === 'before' || phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
+  return (
+    <button
+      type="button"
+      onClick={() => onGo(target)}
+      className="w-full max-w-2xl mx-auto flex items-center gap-3 rounded-2xl bg-primary text-primary-foreground px-3 py-2 text-left shadow-sm"
+      data-testid="card-today"
+    >
+      <span className="flex-1 min-w-0">
+        <span className="block text-sm font-bold leading-tight truncate">{name ? `${S.hello(name)} ` : ''}{T.title}</span>
+        <span className="block text-xs opacity-90 leading-tight truncate">{T.text}</span>
+      </span>
+      <span className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold bg-white/20 rounded-full px-2.5 py-1">{T.cta}<ChevronRight className="w-3.5 h-3.5" /></span>
+    </button>
+  );
+}
+
+// Desplazamiento a una tarjeta concreta al llegar desde la portada.
+const SCROLL_KEY = 'cs_scroll_to';
+export function requestScrollTo(id: string) { try { sessionStorage.setItem(SCROLL_KEY, id); } catch { /* */ } }
+export function consumeScrollTarget() {
+  let id: string | null = null;
+  try { id = sessionStorage.getItem(SCROLL_KEY); sessionStorage.removeItem(SCROLL_KEY); } catch { /* */ }
+  if (!id) return;
+  window.setTimeout(() => document.getElementById(id!)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+}

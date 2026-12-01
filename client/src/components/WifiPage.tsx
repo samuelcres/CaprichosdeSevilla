@@ -1,3 +1,4 @@
+import { IssuesCard } from './StayHelp';
 import { useState } from 'react';
 import PageHeader from './PageHeader';
 import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } from 'lucide-react';
@@ -136,6 +137,8 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
             )}
           </section>
         )}
+
+        {tab === 'wifi' && <IssuesCard apartment={apartment} lang={currentLanguage} />}
 
         {tab === 'ac' && <AcPanel g={AC[currentLanguage] || AC.en} />}
         {tab === 'washer' && <WasherPanel g={WASHER[currentLanguage] || WASHER.en} />}

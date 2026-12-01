@@ -1,5 +1,7 @@
 import PageHeader from './PageHeader';
 import { HealthSection, ReviewCard } from './Extras';
+import { IssuesCard, consumeScrollTarget } from './StayHelp';
+import { useEffect } from 'react';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -133,6 +135,8 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
           </CardContent>
         </Card>
 
+        <IssuesCard apartment={apartment} lang={currentLanguage} />
+
         <HealthSection apartment={apartment} lang={currentLanguage} />
 
         <div className="mt-8 space-y-4">
@@ -222,7 +226,7 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
           </Card>
         </div>
 
-        <ReviewCard lang={currentLanguage} apartment={apartment} />
+        <div id="review" className="scroll-mt-24"><ReviewCard lang={currentLanguage} apartment={apartment} /></div>
 
 
       </div>

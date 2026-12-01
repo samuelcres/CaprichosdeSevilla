@@ -1,5 +1,6 @@
 import PageHeader from './PageHeader';
 import { ReviewCard } from './Extras';
+import { ArrivalTimeCard, CheckoutCard, ExtrasCard, consumeScrollTarget } from './StayHelp';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,7 @@ interface CheckinPageProps {
 
 export default function CheckinPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: CheckinPageProps) {
   const steps = apartment === 'ibarra' ? t.checkin.ibarra : t.checkin.quevedo;
+  useEffect(() => { consumeScrollTarget(); }, []);
   const [zoom, setZoom] = useState<number | null>(null);
 
   // Cerrar la foto ampliada con Escape y bloquear el scroll de fondo
@@ -134,6 +136,8 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
             <div className="leading-tight"><p className="text-[11px] text-muted-foreground">Check-out</p><p className="font-bold">11:00 h</p></div>
           </div>
         </div>
+
+        <ArrivalTimeCard apartment={apartment} lang={currentLanguage} />
 
         {/* Pasos: foto a la izquierda y texto a la derecha, con línea de progreso */}
         <ol className="relative space-y-3" data-testid="checkin-steps">
@@ -239,6 +243,8 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           document.body
         )}
 
+        <CheckoutCard apartment={apartment} lang={currentLanguage} />
+
         <Accordion type="single" collapsible className="w-full">
           <AccordionItem value="luggage" className="border rounded-2xl bg-white shadow-sm">
             <AccordionTrigger className="px-4 py-3 hover:no-underline" data-testid="accordion-luggage">
@@ -331,6 +337,8 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
             </AccordionContent>
           </AccordionItem>
         </Accordion>
+
+        <ExtrasCard apartment={apartment} lang={currentLanguage} />
 
         <Card className="!rounded-2xl border-amber-500/50 bg-amber-50 dark:bg-amber-950/20">
           <CardContent className="p-4">
