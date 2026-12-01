@@ -54,7 +54,9 @@ function pickVoice(lang: Language): { voice?: SpeechSynthesisVoice; female: bool
 const AUDIO_FILE: Record<string, string> = {
   transport: '03-transporte', checkin: '04-checkin', tourism: '07-comer-y-visitar',
   events: '08-eventos', contact: '09-contacto', tools: '10-herramientas', end: '11-despedida',
+  audioguides: '12-audioguias', // si falta el MP3, lo lee la voz del móvil
 };
+const hasRecording = (step: string) => step === 'welcome' || step === 'wifi' || step in AUDIO_FILE;
 function audioUrl(step: string, lang: Language, apartment: Apartment): string {
   const name = step === 'welcome' ? (apartment === 'ibarra' ? '01-bienvenida-ibarra' : '02-bienvenida-quevedo')
     : step === 'wifi' ? (apartment === 'ibarra' ? '06-wifi-ibarra' : '05-wifi-quevedo')
@@ -144,6 +146,8 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
   }, [lang]);
 
   const speak = useCallback((t: string) => {
+    // Pasos sin audio grabado (p. ej. «audioguías»): voz del móvil directamente.
+    if (!hasRecording(step.id)) { const a0 = audioRef.current; if (a0) { a0.onerror = null; a0.pause(); } speakSynth(t); return; }
     const a = getAudio();
     if (canSpeak()) window.speechSynthesis.cancel();
     if (!a) { speakSynth(t); return; }
@@ -163,7 +167,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
   useEffect(() => {
     if (!open || !sound) return;
     const nextStep = HOST_STEPS[i + 1];
-    if (!nextStep) return;
+    if (!nextStep || !hasRecording(nextStep.id)) return;
     const l = document.createElement('link');
     l.rel = 'prefetch'; l.as = 'audio'; l.href = audioUrl(nextStep.id, lang, apartment);
     document.head.appendChild(l);
@@ -272,7 +276,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
       >
         <div className={`w-full max-w-md flex items-end gap-1 pointer-events-auto ${atTop ? 'flex-row' : 'flex-row'}`}>
           <HostCharacter speaking={speaking} waving={step.id === 'welcome' || step.id === 'end'} className="w-28 h-[140px] sm:w-36 sm:h-44 shrink-0 -mr-2 drop-shadow-xl" />
-          <div className="relative flex-1 mb-4 rounded-2xl bg-white text-[#2b1a12] shadow-2xl p-3.5" onClick={next}>
+          <div className="relative flex-1 min-w-0 mb-4 rounded-2xl bg-white text-[#2b1a12] shadow-2xl p-3.5" onClick={next}>
             <span className="absolute -left-2 bottom-6 w-4 h-4 bg-white rotate-45" aria-hidden />
             <div className="flex items-center justify-between gap-2 mb-1">
               <p className="text-xs font-bold uppercase tracking-wider text-primary">{H.name}</p>
@@ -294,14 +298,14 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
               <span className="invisible">{text.slice(shown)}</span>
             </p>
             <div className="mt-3 flex items-center justify-between gap-2">
-              <div className="flex gap-1" aria-hidden>
+              <div className="flex flex-wrap gap-1 min-w-0" aria-hidden>
                 {HOST_STEPS.map((s, k) => (
                   <span key={s.id} className={`h-1.5 rounded-full transition-all ${k === i ? 'w-4 bg-primary' : 'w-1.5 bg-primary/25'}`} />
                 ))}
               </div>
-              <div className="flex gap-1.5">
+              <div className="flex gap-1 shrink-0">
                 {i > 0 && (
-                  <button type="button" onClick={(e) => { e.stopPropagation(); setI(i - 1); }} className="rounded-lg px-3 py-2 text-sm font-semibold text-muted-foreground" data-testid="button-host-back">
+                  <button type="button" onClick={(e) => { e.stopPropagation(); setI(i - 1); }} className="rounded-lg px-2 py-2 text-sm font-semibold text-muted-foreground" data-testid="button-host-back">
                     {H.back}
                   </button>
                 )}

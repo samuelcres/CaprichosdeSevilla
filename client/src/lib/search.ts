@@ -10,6 +10,7 @@ import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
 import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
+import { ITINERARY_UI, DAYS } from '@/lib/itineraryData';
 
 export type SearchSection = 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'audioguias';
 
@@ -85,6 +86,7 @@ const CONCEPTS: string[][] = [
   ['resena', 'opinion', 'review', 'avis', 'bewertung', 'recensione', '评价'],
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
   ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
+  ['itinerario', 'itinerarios', 'ruta', 'rutas', 'plan', 'dias', 'itinerary', 'itineraries', 'days', 'itineraire', 'itineraires', 'jours', 'route', 'routen', 'tage', 'itinerari', 'giorni', '行程', '路线', '天'],
   ['barrio', 'vecindario', 'neighbourhood', 'neighborhood', 'quartier', 'viertel', 'quartiere', '街区'],
 ];
 const CONCEPT_TOKENS = CONCEPTS.map((group) => group.map((t) => normalize(t)));
@@ -245,6 +247,15 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
       text: `${info.description ?? ''} ${v.schedule}. ${v.price}.${minutes ? ` ${minutes} min.` : ''} ${v.phone}.`,
     });
   }
+
+  // Itinerarios de 1 a 6 días
+  const iu = ITINERARY_UI[lang] ?? ITINERARY_UI.es;
+  docs.push({
+    id: 'itinerary',
+    section: 'tourism',
+    title: iu.title,
+    text: `${iu.intro} ${iu.howMany} ${Object.values(DAYS).map((d) => d.title[lang] ?? d.title.es).join('. ')}.`,
+  });
 
   // Audioguías de Rocío (las 14; la del barrio del apartamento lo indica)
   const ownGuide = NEIGHBOURHOOD_GUIDE[apartment];

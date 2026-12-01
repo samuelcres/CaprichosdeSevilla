@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { Headphones } from 'lucide-react';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
+import Itineraries from './Itineraries';
+import { ITINERARY_UI } from '@/lib/itineraryData';
+import { Route } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -446,7 +449,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
   // ?tab=visits|barrio|restaurants|activities (enlaces desde el buscador)
   const [activeTab, setActiveTab] = useState(() => {
     const tab = new URLSearchParams(window.location.search).get('tab');
-    return tab && ['restaurants', 'visits', 'barrio', 'activities'].includes(tab) ? tab : 'restaurants';
+    return tab && ['restaurants', 'visits', 'barrio', 'activities', 'itinerary'].includes(tab) ? tab : 'restaurants';
   });
   const [, setLocation] = useLocation();
 
@@ -518,6 +521,15 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
             <Ticket className="!w-8 !h-8 sm:!w-6 sm:!h-6 shrink-0" />
             {t.tourism.activities}
           </Button>
+          <Button
+            variant={activeTab === 'itinerary' ? 'default' : 'ghost'}
+            className="col-span-2 sm:col-span-1 w-full sm:flex-1 h-auto min-h-12 flex-row gap-2 py-2.5 px-1 text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            onClick={() => setActiveTab('itinerary')}
+            data-testid="tab-itinerary"
+          >
+            <Route className="!w-6 !h-6 shrink-0" />
+            {(ITINERARY_UI[currentLanguage] || ITINERARY_UI.en).tab}
+          </Button>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
@@ -527,6 +539,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
               <TabsTrigger value="barrio">Barrio</TabsTrigger>
               <TabsTrigger value="restaurants">Restaurants</TabsTrigger>
               <TabsTrigger value="visits">Visits</TabsTrigger>
+              <TabsTrigger value="itinerary">Itinerary</TabsTrigger>
             </TabsList>
           </div>
 
@@ -547,6 +560,14 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="itinerary" className="mt-4">
+            <Itineraries
+              apartment={apartment}
+              lang={currentLanguage}
+              onSeeVisit={() => { setActiveTab('visits'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            />
           </TabsContent>
 
           <TabsContent value="barrio" className="mt-4">
