@@ -9,14 +9,16 @@ import { GUIDE } from '@/lib/guideContent';
 import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
+import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
 
-export type SearchSection = 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact';
+export type SearchSection = 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'audioguias';
 
 export interface SearchDoc {
   id: string;
   section: SearchSection;
   title: string;
   text: string;
+  guideId?: string; // audioguía de Rocío: el resultado ofrece «Escuchar»
 }
 
 export interface SearchHit extends SearchDoc {
@@ -82,6 +84,8 @@ const CONCEPTS: string[][] = [
   ['tiempo', 'clima', 'lluvia', 'calor', 'weather', 'rain', 'heat', 'meteo', 'pluie', 'wetter', 'regen', 'tempo', 'pioggia', '天气'],
   ['resena', 'opinion', 'review', 'avis', 'bewertung', 'recensione', '评价'],
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
+  ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
+  ['barrio', 'vecindario', 'neighbourhood', 'neighborhood', 'quartier', 'viertel', 'quartiere', '街区'],
 ];
 const CONCEPT_TOKENS = CONCEPTS.map((group) => group.map((t) => normalize(t)));
 
@@ -242,6 +246,24 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
     });
   }
 
+  // Audioguías de Rocío (las 14; la del barrio del apartamento lo indica)
+  const ownGuide = NEIGHBOURHOOD_GUIDE[apartment];
+  const aui = AUDIO_UI[lang] ?? AUDIO_UI.es;
+  for (const g of GUIDES) {
+    const version = g.audio[lang] ?? g.audio.es;
+    const chapters = (version?.chapters ?? []).map((c) => c.title).join('. ');
+    // también el nombre en español y los capítulos en español: «catedral» encuentra la guía en cualquier idioma
+    const es = g.audio.es;
+    const extra = lang === 'es' ? '' : ` ${g.titles.es}. ${(es?.chapters ?? []).map((c) => c.title).join('. ')}`;
+    docs.push({
+      id: `audio:${g.id}`,
+      section: 'audioguias',
+      title: g.titles[lang] ?? g.titles.es,
+      text: `${g.description[lang] ?? g.description.es} ${g.id === ownGuide ? `${aui.neighbourhood}.` : ''} ${aui.sectionTitle}: ${aui.listen}. ${chapters}.${extra}`,
+      guideId: g.id,
+    });
+  }
+
   return docs
     .map((d) => ({ ...d, text: d.text.replace(/\s+/g, ' ').trim() }))
     .filter((d) => d.text.length > 3);
@@ -331,6 +353,8 @@ export function search(query: string, lang: Language, apartment: Apartment, limi
     if (q.length >= 4 && d.normText.includes(q)) score += 4; // frase exacta
     // fichas preparadas a mano (Wi-Fi, salud, electrodomésticos…) van primero ante empate
     if (score > 0 && !d.doc.id.startsWith('t:')) score += 1.5;
+    // la audioguía del barrio del apartamento, por delante de las demás audioguías
+    if (score > 0 && d.doc.guideId && d.doc.guideId === NEIGHBOURHOOD_GUIDE[apartment]) score += 0.5;
     if (score > 0) {
       hits.push({ ...d.doc, score, snippet: bestSnippet(d.doc.text, qTokens.concat(Array.from(conceptTerms))) });
     }

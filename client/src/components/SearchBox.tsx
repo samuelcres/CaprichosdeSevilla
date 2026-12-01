@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Search, Sparkles, ArrowRight, Loader2, X } from 'lucide-react';
+import { Search, Sparkles, ArrowRight, Loader2, X, Headphones, Clock } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Language, Apartment } from '@/lib/i18n';
 import { search, SearchHit, SearchSection } from '@/lib/search';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
+import { AUDIO_UI, LANG_LABEL, defaultAudioLang, formatTime, guideById } from '@/lib/audioguiasContent';
+import { startGuide } from '@/lib/audioguidePlayer';
 
 const UI: Record<Language, {
   placeholder: string; title: string; hint: string; answer: string; results: string; open: string;
@@ -14,38 +16,38 @@ const UI: Record<Language, {
   es: {
     placeholder: '¿Qué necesitas saber?', title: 'Pregunta a la guía', hint: 'Escribe tu pregunta: Wi-Fi, check-out, farmacia, dónde cenar…',
     answer: 'Respuesta', results: 'En la guía', open: 'Abrir', none: 'No he encontrado nada sobre eso en la guía.', askHost: 'Pregúntanos por WhatsApp',
-    examples: ['Contraseña del Wi-Fi', '¿A qué hora es el check-out?', 'Farmacia abierta', 'Cómo llegar desde el aeropuerto', 'Dónde cenar tapas'],
-    sections: { transport: 'Transporte', checkin: 'Check-in', wifi: 'Wi-Fi y Apartamento', tourism: 'Comer y Visitar', events: 'Eventos', contact: 'Contacto' }, clear: 'Borrar',
+    examples: ['Audioguía de la Catedral', 'Contraseña del Wi-Fi', '¿A qué hora es el check-out?', 'Farmacia abierta', 'Cómo llegar desde el aeropuerto', 'Dónde cenar tapas'],
+    sections: { transport: 'Transporte', checkin: 'Check-in', wifi: 'Wi-Fi y Apartamento', tourism: 'Comer y Visitar', events: 'Eventos', contact: 'Contacto', audioguias: 'Audioguías' }, clear: 'Borrar',
   },
   en: {
     placeholder: 'What do you need to know?', title: 'Ask the guide', hint: 'Type your question: Wi-Fi, check-out, pharmacy, where to eat…',
     answer: 'Answer', results: 'In the guide', open: 'Open', none: "I couldn't find anything about that in the guide.", askHost: 'Ask us on WhatsApp',
-    examples: ['Wi-Fi password', 'What time is check-out?', 'Pharmacy open now', 'Getting here from the airport', 'Where to eat tapas'],
-    sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi & Apartment', tourism: 'Eat & Visit', events: 'Events', contact: 'Contact' }, clear: 'Clear',
+    examples: ['Cathedral audio guide', 'Wi-Fi password', 'What time is check-out?', 'Pharmacy open now', 'Getting here from the airport', 'Where to eat tapas'],
+    sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi & Apartment', tourism: 'Eat & Visit', events: 'Events', contact: 'Contact', audioguias: 'Audio guides' }, clear: 'Clear',
   },
   fr: {
     placeholder: 'Que voulez-vous savoir ?', title: 'Demandez au guide', hint: 'Écrivez votre question : Wi-Fi, départ, pharmacie, où dîner…',
     answer: 'Réponse', results: 'Dans le guide', open: 'Ouvrir', none: "Je n'ai rien trouvé à ce sujet dans le guide.", askHost: 'Écrivez-nous sur WhatsApp',
-    examples: ['Mot de passe Wi-Fi', 'À quelle heure est le départ ?', 'Pharmacie ouverte', "Venir depuis l'aéroport", 'Où manger des tapas'],
-    sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi et Appartement', tourism: 'Manger et Visiter', events: 'Événements', contact: 'Contact' }, clear: 'Effacer',
+    examples: ['Audioguide de la Cathédrale', 'Mot de passe Wi-Fi', 'À quelle heure est le départ ?', 'Pharmacie ouverte', "Venir depuis l'aéroport", 'Où manger des tapas'],
+    sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi et Appartement', tourism: 'Manger et Visiter', events: 'Événements', contact: 'Contact', audioguias: 'Audioguides' }, clear: 'Effacer',
   },
   de: {
     placeholder: 'Was möchten Sie wissen?', title: 'Fragen Sie den Guide', hint: 'Ihre Frage: WLAN, Check-out, Apotheke, wo essen…',
     answer: 'Antwort', results: 'Im Guide', open: 'Öffnen', none: 'Dazu habe ich im Guide nichts gefunden.', askHost: 'Fragen Sie uns per WhatsApp',
-    examples: ['WLAN-Passwort', 'Wann ist Check-out?', 'Apotheke geöffnet', 'Anreise vom Flughafen', 'Wo Tapas essen'],
-    sections: { transport: 'Verkehr', checkin: 'Check-in', wifi: 'WLAN & Apartment', tourism: 'Essen & Besuchen', events: 'Veranstaltungen', contact: 'Kontakt' }, clear: 'Löschen',
+    examples: ['Audioguide Kathedrale', 'WLAN-Passwort', 'Wann ist Check-out?', 'Apotheke geöffnet', 'Anreise vom Flughafen', 'Wo Tapas essen'],
+    sections: { transport: 'Verkehr', checkin: 'Check-in', wifi: 'WLAN & Apartment', tourism: 'Essen & Besuchen', events: 'Veranstaltungen', contact: 'Kontakt', audioguias: 'Audioguides' }, clear: 'Löschen',
   },
   it: {
     placeholder: 'Cosa ti serve sapere?', title: 'Chiedi alla guida', hint: 'Scrivi la tua domanda: Wi-Fi, check-out, farmacia, dove cenare…',
     answer: 'Risposta', results: 'Nella guida', open: 'Apri', none: 'Non ho trovato nulla su questo nella guida.', askHost: 'Scrivici su WhatsApp',
-    examples: ['Password del Wi-Fi', 'A che ora è il check-out?', 'Farmacia aperta', "Arrivare dall'aeroporto", 'Dove mangiare tapas'],
-    sections: { transport: 'Trasporti', checkin: 'Check-in', wifi: 'Wi-Fi e Appartamento', tourism: 'Mangiare e Visitare', events: 'Eventi', contact: 'Contatti' }, clear: 'Cancella',
+    examples: ['Audioguida della Cattedrale', 'Password del Wi-Fi', 'A che ora è il check-out?', 'Farmacia aperta', "Arrivare dall'aeroporto", 'Dove mangiare tapas'],
+    sections: { transport: 'Trasporti', checkin: 'Check-in', wifi: 'Wi-Fi e Appartamento', tourism: 'Mangiare e Visitare', events: 'Eventi', contact: 'Contatti', audioguias: 'Audioguide' }, clear: 'Cancella',
   },
   zh: {
     placeholder: '您想了解什么？', title: '向指南提问', hint: '输入您的问题：Wi-Fi、退房、药店、在哪里吃饭…',
     answer: '回答', results: '指南中的内容', open: '打开', none: '指南中没有找到相关信息。', askHost: '通过WhatsApp联系我们',
-    examples: ['Wi-Fi密码', '几点退房？', '药店', '从机场怎么来', '在哪里吃tapas'],
-    sections: { transport: '交通', checkin: '入住', wifi: 'Wi-Fi和公寓', tourism: '美食与游览', events: '活动', contact: '联系' }, clear: '清除',
+    examples: ['大教堂语音导览', 'Wi-Fi密码', '几点退房？', '药店', '从机场怎么来', '在哪里吃tapas'],
+    sections: { transport: '交通', checkin: '入住', wifi: 'Wi-Fi和公寓', tourism: '美食与游览', events: '活动', contact: '联系', audioguias: '语音导览' }, clear: '清除',
   },
 };
 
@@ -76,7 +78,7 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
   const inputRef = useRef<HTMLInputElement>(null);
 
   // resultados de la guía mientras se escribe (instantáneo, sin conexión)
-  const hits = useMemo(() => search(query, lang, apartment), [query, lang, apartment]);
+  const hits = useMemo(() => search(query, lang, apartment, 8), [query, lang, apartment]);
 
   // respuesta redactada al enviar la pregunta
   useEffect(() => {
@@ -106,10 +108,24 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
     if (q.trim().length >= 2) setSubmitted(q.trim());
   };
 
-  const goTo = (section: SearchSection) => {
+  // Lleva a la sección y, cuando se puede, a la pestaña o la tarjeta concreta.
+  const goTo = (hit: SearchHit) => {
     setOpen(false);
-    setLocation(`/${section}`);
+    if (hit.guideId) return setLocation(`/audioguias?guia=${hit.guideId}`);
+    if (hit.section === 'tourism') {
+      const tab = /^(rest|fast):/.test(hit.id) ? 'restaurants' : /^(visit|route):|^tickets$/.test(hit.id) ? 'visits' : /^barrio:/.test(hit.id) ? 'barrio' : null;
+      if (tab) return setLocation(`/tourism?tab=${tab}`);
+    }
+    setLocation(`/${hit.section}`);
   };
+
+  // «Escuchar»: empieza a sonar dentro del propio toque (necesario en iPhone) y abre la sección.
+  const listen = (guideId: string) => {
+    startGuide(guideId, defaultAudioLang(guideById(guideId), lang));
+    setOpen(false);
+    setLocation(`/audioguias?guia=${guideId}`);
+  };
+  const AU = AUDIO_UI[lang] ?? AUDIO_UI.es;
 
   return (
     <>
@@ -195,23 +211,53 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
           {query.trim().length >= 2 && hits.length > 0 && (
             <div className="space-y-2">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{T.results}</p>
-              {hits.map((h) => (
-                <button
-                  key={h.id}
-                  type="button"
-                  onClick={() => goTo(h.section)}
-                  className="w-full text-left rounded-xl border border-border bg-card p-3 hover:border-primary transition-colors"
-                  data-testid={`search-hit-${h.id}`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="font-semibold text-sm leading-snug">{h.title}</p>
-                    <span className="shrink-0 text-[11px] font-semibold text-primary flex items-center gap-0.5">
-                      {T.sections[h.section]}<ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1 leading-snug">{h.snippet}</p>
-                </button>
-              ))}
+              {hits.map((h) => {
+                if (h.guideId) {
+                  const g = guideById(h.guideId);
+                  const audioLang = defaultAudioLang(g, lang);
+                  const v = g.audio[audioLang];
+                  return (
+                    <div key={h.id} className="rounded-xl border border-primary/40 bg-primary/5 p-2.5 flex gap-3" data-testid={`search-hit-${h.id}`}>
+                      <img src={g.photoSmall} alt="" loading="lazy" className="w-16 h-16 rounded-lg object-cover shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <button type="button" onClick={() => goTo(h)} className="block w-full text-left">
+                          <span className="flex items-start justify-between gap-2">
+                            <span className="font-semibold text-sm leading-snug">{h.title}</span>
+                            <span className="shrink-0 text-[11px] font-semibold text-primary flex items-center gap-0.5">{T.sections.audioguias}<ArrowRight className="w-3 h-3" /></span>
+                          </span>
+                          <span className="block text-xs text-muted-foreground mt-0.5 leading-snug line-clamp-2">{g.description[lang] ?? g.description.es}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => listen(g.id)}
+                          className="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-primary text-primary-foreground px-3 py-1.5 text-xs font-semibold hover:bg-primary/90"
+                          data-testid={`search-listen-${g.id}`}
+                        >
+                          <Headphones className="w-3.5 h-3.5" aria-hidden="true" />{AU.listen}
+                          {v && <span className="opacity-90 font-normal inline-flex items-center gap-0.5"><Clock className="w-3 h-3" aria-hidden="true" />{formatTime(v.duration)} · {LANG_LABEL[audioLang]}</span>}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                }
+                return (
+                  <button
+                    key={h.id}
+                    type="button"
+                    onClick={() => goTo(h)}
+                    className="w-full text-left rounded-xl border border-border bg-card p-3 hover:border-primary transition-colors"
+                    data-testid={`search-hit-${h.id}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-sm leading-snug">{h.title}</p>
+                      <span className="shrink-0 text-[11px] font-semibold text-primary flex items-center gap-0.5">
+                        {T.sections[h.section]}<ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1 leading-snug">{h.snippet}</p>
+                  </button>
+                );
+              })}
             </div>
           )}
 

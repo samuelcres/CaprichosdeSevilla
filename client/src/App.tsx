@@ -12,6 +12,7 @@ import WifiPageWrapper from "@/pages/WifiPageWrapper";
 import TourismPageWrapper from "@/pages/TourismPageWrapper";
 import EventsPageWrapper from "@/pages/EventsPageWrapper";
 import ContactPageWrapper from "@/pages/ContactPageWrapper";
+import AudioguidesPageWrapper from "@/pages/AudioguidesPageWrapper";
 import NotFound from "@/pages/not-found";
 
 function AppRoutes() {
@@ -29,6 +30,7 @@ function AppRoutes() {
       <Route path="/tourism" component={TourismPageWrapper} />
       <Route path="/events" component={EventsPageWrapper} />
       <Route path="/contact" component={ContactPageWrapper} />
+      <Route path="/audioguias" component={AudioguidesPageWrapper} />
       <Route component={NotFound} />
     </Switch>
   );
