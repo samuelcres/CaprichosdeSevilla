@@ -363,6 +363,30 @@ export const GUIDES: Guide[] = Object.values(catalog.guides).map((g) => ({
 
 export const guideById = (id: string) => GUIDES.find((g) => g.id === id)!;
 
+// Situación de cada audioguía (punto de referencia del lugar, comprobado con OpenStreetMap/Nominatim).
+export const GUIDE_COORDS: Record<string, [number, number]> = {
+  '01': [37.38621, -5.99256], // La Giralda
+  '02': [37.38321, -5.99018], // Real Alcázar (Patio de Banderas)
+  '03': [37.37690, -5.98565], // Plaza de España
+  '04': [37.39024, -5.98725], // Casa de Pilatos
+  '05': [37.39538, -5.98941], // Palacio de las Dueñas
+  '06': [37.39007, -5.99269], // Iglesia del Salvador
+  '07': [37.39242, -6.00001], // Museo de Bellas Artes
+  '08': [37.38484, -5.99059], // Plaza de Doña Elvira (Santa Cruz)
+  '09': [37.38540, -6.00307], // Plaza del Altozano (Triana)
+  '10': [37.38240, -5.99632], // Torre del Oro
+  '11': [37.40277, -5.98923], // Puerta de la Macarena
+  '12': [37.39888, -5.99374], // Alameda de Hércules
+  '13': [37.39312, -5.99185], // Las Setas (plaza de la Encarnación)
+  '14': [37.38758, -5.98654], // Parroquia de San Bartolomé
+};
+
+// Mismas coordenadas que usa el resto de la app para cada apartamento.
+export const APARTMENT_COORDS: Record<Apartment, [number, number]> = {
+  ibarra: [37.3889, -5.9885],
+  quevedo: [37.3954, -5.9930],
+};
+
 // Guía de barrio de cada apartamento. No intercambiar: 13 = Quevedo, 14 = Ibarra.
 export const NEIGHBOURHOOD_GUIDE: Record<Apartment, string> = { quevedo: '13', ibarra: '14' };
 
@@ -418,6 +442,11 @@ export interface AudioUI {
   featured: string;
   nowPlaying: string;
   aboutAudio: string;
+  mapShow: string;
+  mapHide: string;
+  mapTitle: string;
+  yourApartment: string;
+  viewCard: string;
 }
 
 export const AUDIO_UI: Record<Language, AudioUI> = {
@@ -453,6 +482,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: 'Tu barrio',
     nowPlaying: 'Sonando',
     aboutAudio: 'Narración con voz sintética y música original. Se distinguen los hechos de las leyendas.',
+    mapShow: 'Ver mapa de las audioguías',
+    mapHide: 'Ocultar mapa',
+    mapTitle: 'Mapa de las audioguías',
+    yourApartment: 'Tu apartamento',
+    viewCard: 'Ver ficha',
   },
   en: {
     sectionTitle: 'Discover Seville with Rocío',
@@ -486,6 +520,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: 'Your neighbourhood',
     nowPlaying: 'Now playing',
     aboutAudio: 'Synthetic voice narration with original music. Facts and legends are clearly told apart.',
+    mapShow: 'Show the audio guide map',
+    mapHide: 'Hide map',
+    mapTitle: 'Audio guide map',
+    yourApartment: 'Your apartment',
+    viewCard: 'View card',
   },
   fr: {
     sectionTitle: 'Découvrez Séville avec Rocío',
@@ -519,6 +558,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: 'Votre quartier',
     nowPlaying: 'En cours',
     aboutAudio: 'Narration en voix de synthèse et musique originale. Les faits et les légendes sont distingués.',
+    mapShow: 'Voir la carte des audioguides',
+    mapHide: 'Masquer la carte',
+    mapTitle: 'Carte des audioguides',
+    yourApartment: 'Votre appartement',
+    viewCard: 'Voir la fiche',
   },
   de: {
     sectionTitle: 'Entdecke Sevilla mit Rocío',
@@ -552,6 +596,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: 'Dein Viertel',
     nowPlaying: 'Läuft gerade',
     aboutAudio: 'Erzählung mit synthetischer Stimme und Originalmusik. Fakten und Legenden werden klar unterschieden.',
+    mapShow: 'Karte der Audioguides anzeigen',
+    mapHide: 'Karte ausblenden',
+    mapTitle: 'Karte der Audioguides',
+    yourApartment: 'Dein Apartment',
+    viewCard: 'Details ansehen',
   },
   it: {
     sectionTitle: 'Scopri Siviglia con Rocío',
@@ -585,6 +634,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: 'Il tuo quartiere',
     nowPlaying: 'In riproduzione',
     aboutAudio: 'Narrazione con voce sintetica e musica originale. Fatti e leggende sono ben distinti.',
+    mapShow: 'Mostra la mappa delle audioguide',
+    mapHide: 'Nascondi mappa',
+    mapTitle: 'Mappa delle audioguide',
+    yourApartment: 'Il tuo appartamento',
+    viewCard: 'Vedi la scheda',
   },
   zh: {
     sectionTitle: '跟 Rocío 一起探索塞维利亚',
@@ -618,6 +672,11 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     featured: '你的街区',
     nowPlaying: '正在播放',
     aboutAudio: '合成语音讲述，配以原创音乐。史实与传说分开讲述。',
+    mapShow: '查看语音导览地图',
+    mapHide: '隐藏地图',
+    mapTitle: '语音导览地图',
+    yourApartment: '你的公寓',
+    viewCard: '查看详情',
   },
 };
 

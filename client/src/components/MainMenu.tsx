@@ -185,44 +185,12 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
       <div className="relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4 md:p-6">
         <div className="max-w-4xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3 sm:block sm:space-y-6">
-          <div className="text-center sm:space-y-2 shrink-0" data-tour="tools">
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">
-              {apartmentName}
-            </h1>
-            <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
-              <WeatherChip apartment={apartment} lang={currentLanguage} />
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APARTMENT_ADDRESS[apartment])}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full bg-white/90 border border-border shadow-sm px-3 py-1 text-xs sm:text-sm font-semibold text-primary"
-                data-testid="button-apartment-map"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                {MAP_LABEL[currentLanguage] || MAP_LABEL.en}
-              </a>
-            </div>
-            <div className="pt-2 px-1">
-              <SearchBox apartment={apartment} lang={currentLanguage} />
-            </div>
-          </div>
-
-          {/* Audioguías culturales «Descubre Sevilla con Rocío» */}
-          <button
-            type="button"
-            onClick={() => onSelect('audioguias')}
-            className="shrink-0 w-full max-w-6xl mx-auto flex items-center gap-3 rounded-2xl bg-white/95 dark:bg-card border border-primary/30 shadow-md px-3 py-2 sm:py-3 text-left hover:shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
-            data-testid="card-menu-audioguias"
-          >
-            <HostCharacter className="w-9 h-11 sm:w-12 sm:h-14 shrink-0" />
-            <span className="min-w-0 flex-1">
-              <span className="block font-bold text-[15px] sm:text-lg leading-tight text-foreground">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuTitle}</span>
-              <span className="block text-[11px] sm:text-sm text-muted-foreground line-clamp-1">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuDesc}</span>
-            </span>
-            <span className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0" aria-hidden="true">
-              <Headphones className="w-5 h-5" />
-            </span>
-          </button>
+          <HomeTop
+            apartment={apartment}
+            apartmentName={apartmentName}
+            lang={currentLanguage}
+            onAudioguides={() => onSelect('audioguias')}
+          />
 
           <div className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
             {options.map((option) => (
@@ -299,5 +267,62 @@ function NightToggle({ lang }: { lang: string }) {
     >
       {night ? <Sun className="h-[18px] w-[18px] text-amber-400" /> : <Moon className="h-[18px] w-[18px]" />}
     </Button>
+  );
+}
+
+
+/* ───────── Portada: nombre, tiempo y mapa; buscador a la izquierda y Rocío (audioguías) a la derecha ───────── */
+
+function MapChip({ apartment, lang, iconOnly = false }: { apartment: Apartment; lang: Language; iconOnly?: boolean }) {
+  const label = MAP_LABEL[lang] || MAP_LABEL.en;
+  return (
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APARTMENT_ADDRESS[apartment])}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+      className="inline-flex items-center gap-1 rounded-full bg-white/90 border border-border shadow-sm px-2.5 py-1 text-xs sm:text-sm font-semibold text-primary shrink-0"
+      data-testid="button-apartment-map"
+    >
+      <MapPin className="w-3.5 h-3.5" />
+      {!iconOnly && label}
+    </a>
+  );
+}
+
+function HomeTop({ apartment, apartmentName, lang, onAudioguides }: {
+  apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
+}) {
+  const AU = AUDIO_UI[lang] || AUDIO_UI.en;
+  const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览' };
+
+  // A · Fila compacta: buscador + tarjeta pequeña de Rocío
+  return (
+    <div className="shrink-0 space-y-2" data-tour="tools">
+      <div className="text-center">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
+        <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
+          <WeatherChip apartment={apartment} lang={lang} />
+          <MapChip apartment={apartment} lang={lang} />
+        </div>
+      </div>
+      <div className="flex items-center gap-2 max-w-2xl mx-auto w-full">
+        <div className="flex-1 min-w-0 [&>button]:max-w-none"><SearchBox apartment={apartment} lang={lang} /></div>
+        <button
+          type="button"
+          onClick={onAudioguides}
+          className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-card border border-primary/40 shadow-sm pl-1 pr-3 py-0.5 hover:border-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+          aria-label={AU.menuTitle}
+          title={AU.menuTitle}
+          data-testid="card-menu-audioguias"
+        >
+          <HostCharacter className="w-8 h-9" />
+          <span className="text-xs font-bold text-primary leading-tight text-left">
+            <Headphones className="inline w-3.5 h-3.5 -mt-0.5 mr-0.5" aria-hidden="true" />{shortLabel[lang]}
+          </span>
+        </button>
+      </div>
+    </div>
   );
 }

@@ -3,8 +3,11 @@
 // - Una sola tarjeta por lugar con sus versiones de idioma.
 // - Un único <audio> compartido: nunca suenan dos audioguías a la vez.
 // - preload="none" y sin reproducción automática: solo se descarga el MP3 que se escucha.
-import { useEffect, useMemo, useState } from 'react';
-import { Play, Pause, RotateCcw, RotateCw, X, Clock, BookOpen, Headphones, Loader2, ListOrdered, MapPin } from 'lucide-react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Play, Pause, RotateCcw, RotateCw, X, Clock, BookOpen, Headphones, Loader2, ListOrdered, MapPin, Map as MapIcon } from 'lucide-react';
+
+// El mapa (Leaflet + OpenStreetMap) solo se descarga si el huésped lo abre.
+const AudioguideMap = lazy(() => import('@/components/AudioguideMap'));
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import HostCharacter from '@/components/HostCharacter';
 import type { Apartment, Language } from '@/lib/i18n';
@@ -339,6 +342,7 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
   // Al salir de la sección, la audioguía se detiene.
   useEffect(() => () => closePlayer(), []);
   const [reading, setReading] = useState<{ guide: Guide; lang: Language } | null>(null);
+  const [showMap, setShowMap] = useState(false);
 
   const featuredId = NEIGHBOURHOOD_GUIDE[apartment];
   const featured = guideById(featuredId);
@@ -376,6 +380,33 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
           <p className="mt-1 text-sm text-muted-foreground">{ui.sectionIntro}</p>
           <p className="mt-1 text-xs text-muted-foreground">{ui.aboutAudio}</p>
         </div>
+      </div>
+
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowMap((v) => !v)}
+          aria-expanded={showMap}
+          aria-controls="audioguides-map"
+          className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-xl border border-primary/40 bg-white dark:bg-card text-primary font-semibold shadow-sm hover:border-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
+          data-testid="button-audioguide-map"
+        >
+          <MapIcon className="w-5 h-5" aria-hidden="true" /> {showMap ? ui.mapHide : ui.mapShow}
+        </button>
+        {showMap && (
+          <div id="audioguides-map" className="mt-3 space-y-1.5">
+            <Suspense fallback={<div className="h-[340px] rounded-2xl bg-muted flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary" aria-hidden="true" /></div>}>
+              <AudioguideMap
+                apartment={apartment}
+                lang={lang}
+                activeGuideId={player.state.guideId}
+                onListen={(g) => listen(g)(defaultAudioLang(g, lang))}
+                onShowCard={(id) => document.getElementById(`guide-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              />
+            </Suspense>
+            <p className="text-xs text-muted-foreground">🏠 {ui.yourApartment} · <span className="inline-block w-3 h-3 rounded-full bg-[#c2410c] align-middle" aria-hidden="true" /> {ui.neighbourhood} · <span className="inline-block w-3 h-3 rounded-full bg-[#ea7a3b] align-middle" aria-hidden="true" /> {ui.explore}</p>
+          </div>
+        )}
       </div>
 
       <section aria-labelledby="audioguides-neighbourhood" className="space-y-3">
