@@ -54,6 +54,7 @@ function pickVoice(lang: Language): { voice?: SpeechSynthesisVoice; female: bool
 const AUDIO_FILE: Record<string, string> = {
   transport: '03-transporte', checkin: '04-checkin', tourism: '07-comer-y-visitar',
   events: '08-eventos', contact: '09-contacto', tools: '10-herramientas', end: '11-despedida',
+  audioguides: '12-audioguias', // si falta el MP3, lo lee la voz del móvil
 };
 const hasRecording = (step: string) => step === 'welcome' || step === 'wifi' || step in AUDIO_FILE;
 function audioUrl(step: string, lang: Language, apartment: Apartment): string {
