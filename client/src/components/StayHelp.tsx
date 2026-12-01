@@ -8,10 +8,16 @@ import { HOST_WHATSAPP } from '@/lib/whatsapp';
 import { stayPhase } from '@/components/Extras';
 import wasteIbarra from '@assets/basura-ibarra.webp';
 import lockPhoto from '@assets/cerradura-apartamento.webp';
+import wasteQuevedo1 from '@assets/basura-quevedo-1.webp';
+import wasteQuevedo2 from '@assets/basura-quevedo-2.webp';
 
-// Contenedores de basura más cercanos (solo Ibarra por ahora).
-const WASTE: Partial<Record<Apartment, { photo: string; map: string }>> = {
-  ibarra: { photo: wasteIbarra, map: 'https://maps.app.goo.gl/77wLxu2YX8mJqU4Y7' },
+// Contenedores de basura más cercanos a cada apartamento.
+const WASTE: Record<Apartment, { photo: string; map: string }[]> = {
+  ibarra: [{ photo: wasteIbarra, map: 'https://maps.app.goo.gl/77wLxu2YX8mJqU4Y7' }],
+  quevedo: [
+    { photo: wasteQuevedo1, map: 'https://maps.google.com/?q=37.396019,-5.991125' },
+    { photo: wasteQuevedo2, map: 'https://maps.google.com/?q=37.394508,-5.992567' },
+  ],
 };
 
 const APT_NAME: Record<Apartment, string> = { ibarra: 'Capricho de Ibarra', quevedo: 'Capricho de Quevedo' };
@@ -109,14 +115,20 @@ export function CheckoutCard({ apartment, lang }: { apartment: Apartment; lang: 
           </li>
         ))}
       </ul>
-      {WASTE[apartment] && (
+      {WASTE[apartment]?.length > 0 && (
         <div className="rounded-xl bg-muted/60 p-3 space-y-2" data-testid="waste-info">
           <p className="text-sm font-semibold">{S.wasteTitle}</p>
-          <img src={WASTE[apartment]!.photo} alt={S.wasteText} loading="lazy" className="w-full rounded-lg aspect-[3/2] object-cover" />
-          <p className="text-sm text-muted-foreground">{S.wasteText}</p>
-          <a href={WASTE[apartment]!.map} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-primary" data-testid="link-waste-map">
-            <MapPin className="w-4 h-4" />{S.wasteMap}
-          </a>
+          <p className="text-sm text-muted-foreground">{apartment === 'quevedo' ? S.wasteTextQuevedo : S.wasteText}</p>
+          <div className={WASTE[apartment].length > 1 ? 'grid grid-cols-2 gap-2' : ''}>
+            {WASTE[apartment].map((w, i) => (
+              <div key={i} className="space-y-1">
+                <img src={w.photo} alt={S.wasteTitle} loading="lazy" className="w-full rounded-lg aspect-[3/2] object-cover" />
+                <a href={w.map} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-primary" data-testid={`link-waste-map-${i}`}>
+                  <MapPin className="w-4 h-4" />{S.wasteMap}{WASTE[apartment].length > 1 ? ` ${i + 1}` : ''}
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       )}
       <a href={waMessage(apartment, lang, S.lateCheckoutMsg)} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-green-600 text-green-700 dark:text-green-400 font-semibold text-sm py-2.5" data-testid="button-late-checkout">
