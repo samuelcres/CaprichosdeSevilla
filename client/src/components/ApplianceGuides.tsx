@@ -3,6 +3,7 @@ import { AcGuide, AcButton, WasherGuide } from '@/lib/applianceGuides';
 import { KitchenGuide, SimpleGuide, TvGuide } from '@/lib/kitchenTvGuides';
 import acPhoto from '@assets/mando_aire_ibarra.webp';
 import washerPhoto from '@assets/lavadora_ibarra.webp';
+import washerPanelPhoto from '@assets/lavadora_botonera_ibarra.webp';
 import hobPhoto from '@assets/vitro_ibarra.webp';
 import microwavePhoto from '@assets/microondas_ibarra.webp';
 import fridgePhoto from '@assets/nevera_ibarra.webp';
@@ -166,6 +167,18 @@ export function WasherPanel({ g }: { g: WasherGuide }) {
   return (
     <div className="space-y-3" data-testid="panel-washer">
       <Photo src={washerPhoto} caption={g.model} />
+
+      <Box title={g.buttonsTitle}>
+        <img src={washerPanelPhoto} alt={g.buttonsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />
+        <ul className="space-y-2">
+          {g.buttons.map((b, i) => (
+            <li key={i} className="flex gap-3 text-sm">
+              <span className="shrink-0 w-6 h-6 rounded-full bg-[#d66e14] text-white text-xs font-bold flex items-center justify-center">{i + 1}</span>
+              <span className="leading-snug pt-0.5">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </Box>
 
       <Box title={g.stepsTitle}>
         <ol className="space-y-2">

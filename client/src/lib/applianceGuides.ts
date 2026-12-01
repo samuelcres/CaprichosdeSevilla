@@ -32,6 +32,8 @@ export interface WasherGuide {
   tab: string;
   title: string;
   model: string;
+  buttonsTitle: string;
+  buttons: string[];
   stepsTitle: string;
   steps: string[];
   drawerTitle: string;
@@ -223,6 +225,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: 'Lavadora',
     title: 'Lavadora',
     model: 'Beko WRV 6611 BWR · carga máxima 6 kg · 1200 rpm',
+    buttonsTitle: 'Botones de la foto',
+    buttons: [
+      'Centrifugado: baja las revoluciones.',
+      'Inicio diferido: retrasa el comienzo del lavado.',
+      'Inicio / Pausa.',
+      'Bloqueo infantil: mantén 1 y 2 pulsados a la vez durante 3 segundos para activarlo o quitarlo.',
+    ],
     stepsTitle: 'Lavar en 6 pasos',
     steps: [
       'Mete la ropa (máx. 6 kg) y cierra la puerta hasta oír el clic.',
@@ -261,6 +270,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: 'Washing machine',
     title: 'Washing machine',
     model: 'Beko WRV 6611 BWR · max. load 6 kg · 1200 rpm',
+    buttonsTitle: 'Buttons in the photo',
+    buttons: [
+      'Spin: lowers the spin speed.',
+      'Delayed start: postpones the start of the wash.',
+      'Start / Pause.',
+      'Child lock: hold 1 and 2 together for 3 seconds to turn it on or off.',
+    ],
     stepsTitle: 'Washing in 6 steps',
     steps: [
       'Load the laundry (max. 6 kg) and close the door until it clicks.',
@@ -299,6 +315,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: 'Lave-linge',
     title: 'Lave-linge',
     model: 'Beko WRV 6611 BWR · charge max. 6 kg · 1200 tr/min',
+    buttonsTitle: 'Touches de la photo',
+    buttons: [
+      'Essorage : réduit la vitesse d’essorage.',
+      'Départ différé : retarde le début du lavage.',
+      'Départ / Pause.',
+      'Sécurité enfants : maintenez 1 et 2 appuyées ensemble 3 secondes pour l’activer ou la désactiver.',
+    ],
     stepsTitle: 'Laver en 6 étapes',
     steps: [
       'Chargez le linge (6 kg max.) et fermez la porte jusqu’au clic.',
@@ -337,6 +360,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: 'Waschmaschine',
     title: 'Waschmaschine',
     model: 'Beko WRV 6611 BWR · max. 6 kg · 1200 U/min',
+    buttonsTitle: 'Tasten auf dem Foto',
+    buttons: [
+      'Schleudern: senkt die Schleuderdrehzahl.',
+      'Startzeitvorwahl: verschiebt den Waschbeginn.',
+      'Start / Pause.',
+      'Kindersicherung: 1 und 2 gleichzeitig 3 Sekunden gedrückt halten, um sie ein- oder auszuschalten.',
+    ],
     stepsTitle: 'Waschen in 6 Schritten',
     steps: [
       'Wäsche einfüllen (max. 6 kg) und Tür schließen, bis sie einrastet.',
@@ -375,6 +405,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: 'Lavatrice',
     title: 'Lavatrice',
     model: 'Beko WRV 6611 BWR · carico max. 6 kg · 1200 giri',
+    buttonsTitle: 'Tasti della foto',
+    buttons: [
+      'Centrifuga: riduce i giri.',
+      'Partenza ritardata: posticipa l’inizio del lavaggio.',
+      'Avvio / Pausa.',
+      'Blocco bambini: tieni premuti insieme 1 e 2 per 3 secondi per attivarlo o disattivarlo.',
+    ],
     stepsTitle: 'Lavare in 6 passi',
     steps: [
       'Carica il bucato (max. 6 kg) e chiudi l’oblò fino al clic.',
@@ -413,6 +450,13 @@ export const WASHER: Record<Language, WasherGuide> = {
     tab: '洗衣机',
     title: '洗衣机',
     model: 'Beko WRV 6611 BWR · 最大洗涤量 6 公斤 · 1200 转/分',
+    buttonsTitle: '照片中的按键',
+    buttons: [
+      '脱水：降低脱水转速。',
+      '预约启动：推迟洗涤开始时间。',
+      '启动 / 暂停。',
+      '童锁：同时按住 1 和 2 三秒，即可开启或解除。',
+    ],
     stepsTitle: '六步完成洗衣',
     steps: [
       '放入衣物（最多 6 公斤），关门直到听到“咔哒”声。',
