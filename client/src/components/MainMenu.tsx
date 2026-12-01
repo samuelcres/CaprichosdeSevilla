@@ -121,7 +121,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
           <Button
             variant="outline"
             size="default"
-            className="gap-2 px-2 sm:px-4"
+            className="gap-2 px-2 sm:px-4 h-11 min-w-11"
             onClick={() => setGuideOpen(true)}
             data-testid="button-guide"
             aria-label={t.common.guide}
@@ -138,7 +138,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
               <Button 
                 variant="outline" 
                 size="default"
-                className="gap-1 sm:gap-2 px-2 sm:px-4"
+                className="gap-1 sm:gap-2 px-2 sm:px-4 h-11"
                 data-testid="button-language-selector"
                 aria-label={t.common.changeLanguage}
                 title={t.common.changeLanguage}
@@ -167,6 +167,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
           <Button
             variant="ghost"
             size="icon"
+            className="h-11 w-11"
             asChild
           >
             <a 
@@ -258,7 +259,7 @@ function NightToggle({ lang }: { lang: string }) {
     <Button
       variant="outline"
       size="icon"
-      className="h-9 w-9 shrink-0"
+      className="h-11 w-11 shrink-0"
       onClick={toggle}
       aria-label={label}
       title={label}

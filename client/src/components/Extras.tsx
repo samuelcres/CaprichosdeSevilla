@@ -295,7 +295,11 @@ export function TicketsAndWalks({ apartment, lang }: { apartment: Apartment; lan
 }
 
 /* ============ Reseña (final del check-in) ============ */
-export function ReviewCard({ lang, apartment }: { lang: Language; apartment: Apartment }) {
+export function ReviewCard({ lang, apartment, when = 'endOrUnknown' }: { lang: Language; apartment: Apartment; when?: 'end' | 'endOrUnknown' }) {
+  // La reseña se pide al final de la estancia, no antes de llegar.
+  const phase = stayPhase();
+  const atEnd = phase === 'lastDay' || phase === 'after';
+  if (!(atEnd || (when === 'endOrUnknown' && phase === 'unknown'))) return null;
   const R = REVIEW[lang] || REVIEW.en;
   return (
     <section className="rounded-2xl bg-gradient-to-br from-primary/10 to-amber-50 border border-primary/20 p-4 space-y-3 text-center" data-testid="review-card">
@@ -350,6 +354,22 @@ const validDate = (s: string | null | undefined) => !!s && isValid(parseISO(s));
     try { localStorage.setItem(STAY_KEY, JSON.stringify({ from: qFrom, to: qTo })); } catch { /* */ }
   }
 })();
+
+// Fase de la estancia según las fechas del enlace (?llegada=&salida=).
+export type StayPhase = 'unknown' | 'before' | 'arrival' | 'during' | 'lastDay' | 'after';
+export function stayPhase(today: Date = new Date()): StayPhase {
+  try {
+    const s = JSON.parse(localStorage.getItem(STAY_KEY) || 'null');
+    if (!s || !validDate(s.from) || !validDate(s.to)) return 'unknown';
+    const toArr = differenceInCalendarDays(parseISO(s.from), today);
+    const toDep = differenceInCalendarDays(parseISO(s.to), today);
+    if (toArr > 0) return 'before';
+    if (toArr === 0) return 'arrival';
+    if (toDep > 0) return 'during';
+    if (toDep === 0) return 'lastDay';
+    return toDep >= -14 ? 'after' : 'unknown';
+  } catch { return 'unknown'; }
+}
 
 function initialStay(): { from: string; to: string } {
   const ok = validDate;

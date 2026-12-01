@@ -64,7 +64,7 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
           <Card className="hover-elevate active-elevate-2 cursor-pointer overflow-visible" onClick={openWhatsApp}>
             <CardHeader>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
                   <MessageCircle className="w-6 h-6 text-green-600" />
                 </div>
                 <div className="flex-1">
@@ -122,6 +122,19 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
           </Card>
         </div>
 
+        <Card className="bg-muted/50">
+          <CardContent className="p-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              {t.common.contactHours}
+            </p>
+            <p className="text-xs text-muted-foreground mt-2">
+              {t.common.contactReply}
+            </p>
+          </CardContent>
+        </Card>
+
+        <HealthSection apartment={apartment} lang={currentLanguage} />
+
         <div className="mt-8 space-y-4">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 mx-auto mb-4">
@@ -150,12 +163,12 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
             <Card data-testid="card-national-police">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+                    <Shield className="w-5 h-5 text-muted-foreground" />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground">{t.contact.nationalPolice}</h3>
-                    <a href={`tel:${t.contact.nationalPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-blue-600 mt-1 underline-offset-4 hover:underline" data-testid="link-call-nationalPoliceNumber">{t.contact.nationalPoliceNumber}</a>
+                    <a href={`tel:${t.contact.nationalPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-foreground mt-1 underline-offset-4 hover:underline" data-testid="link-call-nationalPoliceNumber">{t.contact.nationalPoliceNumber}</a>
                     <p className="text-sm text-muted-foreground mt-1">{t.contact.nationalPoliceDesc}</p>
                   </div>
                 </div>
@@ -165,12 +178,12 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
             <Card data-testid="card-local-police">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-5 h-5 text-blue-600" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+                    <Shield className="w-5 h-5 text-muted-foreground" />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground">{t.contact.localPolice}</h3>
-                    <a href={`tel:${t.contact.localPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-blue-600 mt-1 underline-offset-4 hover:underline" data-testid="link-call-localPoliceNumber">{t.contact.localPoliceNumber}</a>
+                    <a href={`tel:${t.contact.localPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-foreground mt-1 underline-offset-4 hover:underline" data-testid="link-call-localPoliceNumber">{t.contact.localPoliceNumber}</a>
                     <p className="text-sm text-muted-foreground mt-1">{t.contact.localPoliceDesc}</p>
                   </div>
                 </div>
@@ -180,12 +193,12 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
             <Card data-testid="card-civil-guard">
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-5 h-5 text-green-600" />
+                  <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+                    <Shield className="w-5 h-5 text-muted-foreground" />
                   </div>
                   <div className="flex-1">
                     <h3 className="font-semibold text-foreground">{t.contact.civilGuard}</h3>
-                    <a href={`tel:${t.contact.civilGuardNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-green-600 mt-1 underline-offset-4 hover:underline" data-testid="link-call-civilGuardNumber">{t.contact.civilGuardNumber}</a>
+                    <a href={`tel:${t.contact.civilGuardNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-foreground mt-1 underline-offset-4 hover:underline" data-testid="link-call-civilGuardNumber">{t.contact.civilGuardNumber}</a>
                     <p className="text-sm text-muted-foreground mt-1">{t.contact.civilGuardDesc}</p>
                   </div>
                 </div>
@@ -193,15 +206,15 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
             </Card>
           </div>
 
-          <Card className="bg-amber-50 dark:bg-amber-950/20 border-amber-500/50" data-testid="card-tourist-police">
+          <Card data-testid="card-tourist-police">
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-5 h-5 text-amber-600" />
+                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+                  <Phone className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-foreground">{t.contact.touristPolice}</h3>
-                  <a href={`tel:${t.contact.touristPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-amber-600 mt-1 underline-offset-4 hover:underline" data-testid="link-call-touristPoliceNumber">{t.contact.touristPoliceNumber}</a>
+                  <a href={`tel:${t.contact.touristPoliceNumber.replace(/\s/g, '')}`} className="block text-2xl font-bold text-foreground mt-1 underline-offset-4 hover:underline" data-testid="link-call-touristPoliceNumber">{t.contact.touristPoliceNumber}</a>
                   <p className="text-sm text-muted-foreground mt-1">{t.contact.touristPoliceDesc}</p>
                 </div>
               </div>
@@ -211,18 +224,7 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
 
         <ReviewCard lang={currentLanguage} apartment={apartment} />
 
-        <HealthSection apartment={apartment} lang={currentLanguage} />
 
-        <Card className="bg-muted/50">
-          <CardContent className="p-6 text-center">
-            <p className="text-sm text-muted-foreground">
-              {t.common.contactHours}
-            </p>
-            <p className="text-xs text-muted-foreground mt-2">
-              {t.common.contactReply}
-            </p>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );

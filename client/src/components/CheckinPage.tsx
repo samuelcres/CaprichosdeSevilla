@@ -12,15 +12,15 @@ import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 import ibarraStep1 from '@assets/1puerta_1760088503543.webp';
 import ibarraStep2 from '@assets/2enlace_1760088503553.webp';
-import ibarraStep3 from '@assets/3puerta_1760088503553.png';
+import ibarraStep3 from '@assets/3puerta-recorte.webp';
 import ibarraStep4 from '@assets/4apartamento_1760088503552.webp';
-import ibarraStep5 from '@assets/6apertura_1760088503551.png';
+import ibarraStep5 from '@assets/6apertura-recorte.webp';
 import ibarraStep6 from '@assets/7aperturainterior_1760088503550.webp';
 import quevedoStep1 from '@assets/1puerta_1760093251206.webp';
 import quevedoStep2 from '@assets/3enlace_1760093251206.webp';
-import quevedoStep3 from '@assets/4botonportal_1760093251206.png';
+import quevedoStep3 from '@assets/4botonportal-recorte.webp';
 import quevedoStep4 from '@assets/6puertabajo_1760093251205.webp';
-import quevedoStep5 from '@assets/7enlaceapartamento_1760093251205.png';
+import quevedoStep5 from '@assets/7enlaceapartamento-recorte.webp';
 import quevedoStep6 from '@assets/8salida_1760093251204.webp';
 import ibarraLocker1 from '@assets/1-Pincklocker_1760271769125.webp';
 import ibarraLocker2 from '@assets/2-Lockandenjoy_1760271589870.webp';
@@ -159,7 +159,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
                         <img
                           src={stepImages[index]}
                           alt={`${t.checkin.step} ${index + 1}`}
-                          className="w-full h-full object-cover"
+                          className={`w-full h-full ${index === 2 || index === 4 ? 'object-cover object-right bg-[#efefef]' : 'object-cover'}`}
                           loading={index > 1 ? 'lazy' : undefined}
                         />
                         <span className="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center">
@@ -366,7 +366,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           </Card>
         )}
 
-        <ReviewCard lang={currentLanguage} apartment={apartment} />
+        <ReviewCard lang={currentLanguage} apartment={apartment} when="end" />
       </div>
     </div>
   );

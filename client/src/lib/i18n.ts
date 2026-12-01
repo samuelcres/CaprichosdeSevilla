@@ -235,32 +235,32 @@ export const translations = {
         },
         step2: {
           title: 'Acceder al enlace de apertura',
-          description: 'Una vez físicamente allí, acceda al enlace que deberá tener en su E-mail, mensajería de Booking o WhatsApp.',
+          description: 'Cuando estés allí, abre el enlace de apertura que te hemos enviado por email, Booking o WhatsApp.',
         },
         step3: {
           title: 'Abrir portal principal',
-          description: 'Tras acceder al enlace, verá la interfaz de control. Pulse en "Portal Calle" para abrir la entrada principal del edificio.',
+          description: 'En el enlace verás los botones de control. Pulsa «Portal Calle» para abrir la entrada del edificio.',
         },
         step4: {
           title: 'Localizar el apartamento',
-          description: 'Una vez dentro, simplemente gire a su derecha. Por favor, cierre la puerta principal del edificio que quedará a su derecha. El apartamento está en la misma planta baja, en la puerta derecha.',
+          description: 'Al entrar, gira a la derecha y cierra la puerta del edificio. El apartamento está en la misma planta baja, en la puerta de la derecha.',
         },
         step5: {
           title: 'Abrir puerta del apartamento',
-          description: 'Una vez aquí, presione el botón indicado "Home door Low R" (puerta bajo derecha) en el enlace de control.',
+          description: 'Delante de la puerta, pulsa «Home door Low R» (puerta bajo derecha) en el enlace.',
         },
         step6: {
           title: 'Para salir del apartamento',
-          description: 'Eso es todo. Una vez dentro, si quisiera abrir la puerta para salir, sólo tendría que pulsar el botón de salida que encontrará junto a la puerta.',
+          description: 'Ya estás dentro. Para salir, pulsa el botón de salida que hay junto a la puerta.',
         },
       },
       warning: {
-        title: 'Importante - Lea atentamente',
-        description: 'Durante su estancia le aconsejamos no presionar la apertura de la puerta del apartamento si no se encuentra físicamente allí, ya que una vez abierta sólo se podrá cerrar manualmente.',
+        title: 'Importante',
+        description: 'Abre la puerta del apartamento con el enlace solo cuando estés delante. Si la abres a distancia, se queda abierta y solo se puede cerrar a mano.',
       },
       schedule: {
         title: 'Horarios y disponibilidad',
-        description: 'Recuerde que el enlace de apertura y cierre automático en su WhatsApp estará disponible desde el check-in del día de su llegada (15:00h) hasta el día de su salida hasta las 11:00h. ¡Muchas gracias por todo y que disfrute del apartamento!',
+        description: 'El enlace de apertura funciona desde las 15:00 del día de llegada hasta las 11:00 del día de salida. ¡Gracias y que disfrutes del apartamento!',
       },
     },
     wifi: {
@@ -711,12 +711,12 @@ export const translations = {
         },
       },
       warning: {
-        title: 'Important - Please read carefully',
-        description: 'During your stay we advise you not to press the apartment door opening if you are not physically there, as once opened it can only be closed manually.',
+        title: 'Important',
+        description: 'Only open the apartment door with the link when you are standing in front of it. If you open it remotely, it stays open and can only be closed by hand.',
       },
       schedule: {
         title: 'Schedule and availability',
-        description: 'Remember that the automatic opening and closing link on your WhatsApp will be available from check-in on your arrival day (3:00 PM) until your departure day until 11:00 AM. Thank you very much and enjoy the apartment!',
+        description: 'The door link works from 3:00 PM on your arrival day until 11:00 AM on your departure day. Thank you and enjoy the apartment!',
       },
     },
     wifi: {
@@ -1167,12 +1167,12 @@ export const translations = {
         },
       },
       warning: {
-        title: 'Important - Veuillez lire attentivement',
-        description: 'Pendant votre séjour, nous vous conseillons de ne pas appuyer sur l\'ouverture de la porte de l\'appartement si vous n\'êtes pas physiquement sur place, car une fois ouverte, elle ne peut être fermée que manuellement.',
+        title: 'Important',
+        description: 'N\'ouvrez la porte de l\'appartement avec le lien que lorsque vous êtes devant. Si vous l\'ouvrez à distance, elle reste ouverte et ne se ferme qu\'à la main.',
       },
       schedule: {
         title: 'Horaires et disponibilité',
-        description: 'N\'oubliez pas que le lien d\'ouverture et de fermeture automatique sur votre WhatsApp sera disponible à partir du check-in le jour de votre arrivée (15h00) jusqu\'au jour de votre départ à 11h00. Merci beaucoup et profitez de l\'appartement !',
+        description: 'Le lien d\'ouverture fonctionne de 15h00 le jour de votre arrivée jusqu\'à 11h00 le jour de votre départ. Merci et profitez bien de l\'appartement !',
       },
     },
     wifi: {
@@ -1623,12 +1623,12 @@ export const translations = {
         },
       },
       warning: {
-        title: 'Wichtig - Bitte sorgfältig lesen',
-        description: 'Während Ihres Aufenthalts raten wir Ihnen, die Wohnungstür nicht zu öffnen, wenn Sie nicht physisch dort sind, da sie nach dem Öffnen nur manuell geschlossen werden kann.',
+        title: 'Wichtig',
+        description: 'Öffnen Sie die Wohnungstür mit dem Link nur, wenn Sie davor stehen. Aus der Ferne geöffnet, bleibt sie offen und lässt sich nur von Hand schließen.',
       },
       schedule: {
         title: 'Zeiten und Verfügbarkeit',
-        description: 'Denken Sie daran, dass der automatische Öffnungs- und Schließungslink auf Ihrem WhatsApp vom Check-in am Tag Ihrer Ankunft (15:00 Uhr) bis zum Tag Ihrer Abreise bis 11:00 Uhr verfügbar ist. Vielen Dank und genießen Sie die Wohnung!',
+        description: 'Der Türöffnungs-Link funktioniert ab 15:00 Uhr am Anreisetag bis 11:00 Uhr am Abreisetag. Vielen Dank und genießen Sie die Wohnung!',
       },
     },
     wifi: {
@@ -2021,7 +2021,7 @@ export const translations = {
         },
         step3: {
           title: 'Aprire il portone',
-          description: "Premere 'Portal calle' nel link. Disponibile dalle 15:00 del giorno di arrivo.",
+          description: "Premi 'Portal calle' nel link. Si attiva alle 15:00 del giorno di arrivo.",
         },
         step4: {
           title: 'Trovare l\'appartamento',
@@ -2029,7 +2029,7 @@ export const translations = {
         },
         step5: {
           title: 'Aprire l\'appartamento',
-          description: "Davanti alla porta, premere 'Home door nº 14' nel link.",
+          description: "Davanti alla porta, premi 'Home door nº 14' nel link.",
         },
         step6: {
           title: 'Uscita',
@@ -2055,36 +2055,36 @@ export const translations = {
         ],
         step1: {
           title: 'Ingresso nell\'appartamento',
-          description: 'Arrivare all\'appartamento situato in C/ Quevedo, 11 (Siviglia)',
+          description: 'Arriva all\'appartamento in C/ Quevedo, 11 (Siviglia)',
         },
         step2: {
           title: 'Accedere al link di apertura',
-          description: 'Una volta fisicamente lì, accedere al link che dovreste avere nella vostra email, messaggistica di Booking o WhatsApp.',
+          description: 'Quando sei lì, apri il link di apertura che ti abbiamo inviato per email, Booking o WhatsApp.',
         },
         step3: {
           title: 'Aprire l\'ingresso principale',
-          description: 'Dopo aver acceduto al link, vedrete l\'interfaccia di controllo. Premere "Portal Calle" per aprire l\'ingresso principale dell\'edificio.',
+          description: 'Nel link vedrai i pulsanti di controllo. Premi «Portal Calle» per aprire l\'ingresso dell\'edificio.',
         },
         step4: {
           title: 'Localizzare l\'appartamento',
-          description: 'Una volta dentro, semplicemente girare a destra. Per favore, chiudere la porta principale dell\'edificio dietro di voi (sarà alla vostra destra). L\'appartamento è sullo stesso piano terra, porta destra.',
+          description: 'Entrando, gira a destra e chiudi la porta dell\'edificio. L\'appartamento è allo stesso piano terra, porta a destra.',
         },
         step5: {
           title: 'Aprire la porta dell\'appartamento',
-          description: 'Una volta qui, premere il pulsante indicato "Home door Low R" (porta bassa destra) nel link di controllo.',
+          description: 'Davanti alla porta, premi «Home door Low R» (porta bassa destra) nel link.',
         },
         step6: {
           title: 'Per uscire dall\'appartamento',
-          description: 'È tutto. Una volta dentro, se voleste aprire la porta per uscire, dovrete solo premere il pulsante di uscita che troverete accanto alla porta.',
+          description: 'Sei dentro. Per uscire, premi il pulsante di uscita accanto alla porta.',
         },
       },
       warning: {
-        title: 'Importante - Leggere attentamente',
-        description: 'Durante il vostro soggiorno vi consigliamo di non premere l\'apertura della porta dell\'appartamento se non siete fisicamente lì, poiché una volta aperta può essere chiusa solo manualmente.',
+        title: 'Importante',
+        description: 'Apri la porta dell\'appartamento con il link solo quando sei davanti. Se la apri a distanza, resta aperta e si può chiudere solo a mano.',
       },
       schedule: {
         title: 'Orari e disponibilità',
-        description: 'Ricordate che il link di apertura e chiusura automatica sul vostro WhatsApp sarà disponibile dal check-in del giorno del vostro arrivo (15:00) fino al giorno della vostra partenza alle 11:00. Grazie mille e godetevi l\'appartamento!',
+        description: 'Il link di apertura funziona dalle 15:00 del giorno di arrivo fino alle 11:00 del giorno di partenza. Grazie e goditi l\'appartamento!',
       },
     },
     wifi: {
@@ -2535,12 +2535,12 @@ export const translations = {
         },
       },
       warning: {
-        title: '重要提示 - 请仔细阅读',
-        description: '在您入住期间，我们建议您不在现场时不要按公寓门开启按钮，因为一旦打开只能手动关闭。',
+        title: '重要提示',
+        description: '请只在站在公寓门前时用链接开门。远程打开后门会一直开着，只能手动关上。',
       },
       schedule: {
         title: '时间和可用性',
-        description: '请记住，您WhatsApp上的自动开关链接将从入住当天（15:00）开始到退房当天上午11:00可用。非常感谢，祝您享受公寓！',
+        description: '开门链接从入住当天 15:00 起可用，至退房当天 11:00 止。谢谢，祝您入住愉快！',
       },
     },
     wifi: {

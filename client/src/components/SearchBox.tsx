@@ -14,31 +14,31 @@ const UI: Record<Language, {
   none: string; askHost: string; examples: string[]; sections: Record<SearchSection, string>; clear: string;
 }> = {
   es: {
-    placeholder: '¿Qué necesitas saber?', title: 'Pregunta a la guía', hint: 'Escribe tu pregunta: Wi-Fi, check-out, farmacia, dónde cenar…',
+    placeholder: '¿Qué necesitas?', title: 'Pregunta a la guía', hint: 'Escribe tu pregunta: Wi-Fi, check-out, farmacia, dónde cenar…',
     answer: 'Respuesta', results: 'En la guía', open: 'Abrir', none: 'No he encontrado nada sobre eso en la guía.', askHost: 'Pregúntanos por WhatsApp',
     examples: ['Audioguía de la Catedral', 'Contraseña del Wi-Fi', '¿A qué hora es el check-out?', 'Farmacia abierta', 'Cómo llegar desde el aeropuerto', 'Dónde cenar tapas'],
     sections: { transport: 'Transporte', checkin: 'Check-in', wifi: 'Wi-Fi y Apartamento', tourism: 'Comer y Visitar', events: 'Eventos', contact: 'Contacto', audioguias: 'Audioguías' }, clear: 'Borrar',
   },
   en: {
-    placeholder: 'What do you need to know?', title: 'Ask the guide', hint: 'Type your question: Wi-Fi, check-out, pharmacy, where to eat…',
+    placeholder: 'Ask anything', title: 'Ask the guide', hint: 'Type your question: Wi-Fi, check-out, pharmacy, where to eat…',
     answer: 'Answer', results: 'In the guide', open: 'Open', none: "I couldn't find anything about that in the guide.", askHost: 'Ask us on WhatsApp',
     examples: ['Cathedral audio guide', 'Wi-Fi password', 'What time is check-out?', 'Pharmacy open now', 'Getting here from the airport', 'Where to eat tapas'],
     sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi & Apartment', tourism: 'Eat & Visit', events: 'Events', contact: 'Contact', audioguias: 'Audio guides' }, clear: 'Clear',
   },
   fr: {
-    placeholder: 'Que voulez-vous savoir ?', title: 'Demandez au guide', hint: 'Écrivez votre question : Wi-Fi, départ, pharmacie, où dîner…',
+    placeholder: 'Une question ?', title: 'Demandez au guide', hint: 'Écrivez votre question : Wi-Fi, départ, pharmacie, où dîner…',
     answer: 'Réponse', results: 'Dans le guide', open: 'Ouvrir', none: "Je n'ai rien trouvé à ce sujet dans le guide.", askHost: 'Écrivez-nous sur WhatsApp',
     examples: ['Audioguide de la Cathédrale', 'Mot de passe Wi-Fi', 'À quelle heure est le départ ?', 'Pharmacie ouverte', "Venir depuis l'aéroport", 'Où manger des tapas'],
     sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi et Appartement', tourism: 'Manger et Visiter', events: 'Événements', contact: 'Contact', audioguias: 'Audioguides' }, clear: 'Effacer',
   },
   de: {
-    placeholder: 'Was möchten Sie wissen?', title: 'Fragen Sie den Guide', hint: 'Ihre Frage: WLAN, Check-out, Apotheke, wo essen…',
+    placeholder: 'Ihre Frage?', title: 'Fragen Sie den Guide', hint: 'Ihre Frage: WLAN, Check-out, Apotheke, wo essen…',
     answer: 'Antwort', results: 'Im Guide', open: 'Öffnen', none: 'Dazu habe ich im Guide nichts gefunden.', askHost: 'Fragen Sie uns per WhatsApp',
     examples: ['Audioguide Kathedrale', 'WLAN-Passwort', 'Wann ist Check-out?', 'Apotheke geöffnet', 'Anreise vom Flughafen', 'Wo Tapas essen'],
     sections: { transport: 'Verkehr', checkin: 'Check-in', wifi: 'WLAN & Apartment', tourism: 'Essen & Besuchen', events: 'Veranstaltungen', contact: 'Kontakt', audioguias: 'Audioguides' }, clear: 'Löschen',
   },
   it: {
-    placeholder: 'Cosa ti serve sapere?', title: 'Chiedi alla guida', hint: 'Scrivi la tua domanda: Wi-Fi, check-out, farmacia, dove cenare…',
+    placeholder: 'Cosa ti serve?', title: 'Chiedi alla guida', hint: 'Scrivi la tua domanda: Wi-Fi, check-out, farmacia, dove cenare…',
     answer: 'Risposta', results: 'Nella guida', open: 'Apri', none: 'Non ho trovato nulla su questo nella guida.', askHost: 'Scrivici su WhatsApp',
     examples: ['Audioguida della Cattedrale', 'Password del Wi-Fi', 'A che ora è il check-out?', 'Farmacia aperta', "Arrivare dall'aeroporto", 'Dove mangiare tapas'],
     sections: { transport: 'Trasporti', checkin: 'Check-in', wifi: 'Wi-Fi e Appartamento', tourism: 'Mangiare e Visitare', events: 'Eventi', contact: 'Contatti', audioguias: 'Audioguide' }, clear: 'Cancella',

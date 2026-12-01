@@ -5,6 +5,16 @@ import { useApp } from '@/context/AppContext';
 import { useTranslation } from '@/lib/i18n';
 
 // Barra inferior fija (solo móvil) para saltar entre secciones sin volver al menú
+// Etiquetas cortas para que quepan en una línea en la barra inferior.
+const NAV_SHORT: Record<string, { wifi: string; tourism: string; events?: string }> = {
+  es: { wifi: 'Wi-Fi', tourism: 'Comer y ver' },
+  en: { wifi: 'Wi-Fi', tourism: 'Eat & see' },
+  fr: { wifi: 'Wi-Fi', tourism: 'Sortir', events: 'Agenda' },
+  de: { wifi: 'WLAN', tourism: 'Entdecken', events: 'Events' },
+  it: { wifi: 'Wi-Fi', tourism: 'Scopri' },
+  zh: { wifi: 'Wi-Fi', tourism: '吃喝玩' },
+};
+
 export default function BottomNav() {
   const { language } = useApp();
   const t = useTranslation(language);
@@ -19,9 +29,9 @@ export default function BottomNav() {
   const items = [
     { id: 'transport', icon: Bus, label: t.menu.transport },
     { id: 'checkin', icon: Key, label: t.menu.checkin },
-    { id: 'wifi', icon: Wifi, label: t.menu.wifi },
-    { id: 'tourism', icon: UtensilsCrossed, label: t.menu.tourism },
-    { id: 'events', icon: PartyPopper, label: t.menu.events },
+    { id: 'wifi', icon: Wifi, label: (NAV_SHORT[language] || NAV_SHORT.en).wifi },
+    { id: 'tourism', icon: UtensilsCrossed, label: (NAV_SHORT[language] || NAV_SHORT.en).tourism },
+    { id: 'events', icon: PartyPopper, label: (NAV_SHORT[language] || NAV_SHORT.en).events || t.menu.events },
     { id: 'contact', icon: Phone, label: t.menu.contact },
   ];
 
@@ -49,7 +59,7 @@ export default function BottomNav() {
                 <span className={`flex items-center justify-center w-11 h-7 rounded-full transition-colors ${active ? 'bg-primary/15' : ''}`}>
                   <Icon className="w-5 h-5" strokeWidth={active ? 2.5 : 2} />
                 </span>
-                <span className={`text-[10px] leading-tight max-w-full px-0.5 text-center line-clamp-2 break-words ${active ? 'font-bold' : 'font-medium'}`}>
+                <span className={`text-[10px] leading-tight max-w-full px-0.5 text-center line-clamp-1 whitespace-nowrap ${active ? 'font-bold' : 'font-medium'}`}>
                   {label}
                 </span>
               </button>
