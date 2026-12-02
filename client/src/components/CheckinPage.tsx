@@ -1,6 +1,6 @@
 import PageHeader from './PageHeader';
 import { ReviewCard } from './Extras';
-import { ArrivalTimeCard, LockCard, CheckoutCard, ExtrasCard, consumeScrollTarget } from './StayHelp';
+import { ArrivalTimeCard, LockCard, CheckoutCard, consumeScrollTarget } from './StayHelp';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -339,8 +339,6 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-
-        <ExtrasCard apartment={apartment} lang={currentLanguage} />
 
         <Card className="!rounded-2xl border-amber-500/50 bg-amber-50 dark:bg-amber-950/20">
           <CardContent className="p-4">
