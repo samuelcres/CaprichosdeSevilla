@@ -148,9 +148,6 @@ export function CheckoutCard({ apartment, lang }: { apartment: Apartment; lang: 
           </div>
         </div>
       )}
-      <a href={waMessage(apartment, lang, S.lateCheckoutMsg)} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-green-600 text-green-700 dark:text-green-400 font-semibold text-sm py-2.5" data-testid="button-late-checkout">
-        <SiWhatsapp className="w-4 h-4" />{S.lateCheckout}
-      </a>
     </section>
   );
 }
