@@ -1,6 +1,7 @@
 // Ayudas de la estancia: hora de llegada, salida, extras, «¿Algún problema?» y la tarjeta «Hoy» de la portada.
 import { useState } from 'react';
-import { Clock, LogOut, Sparkles, LifeBuoy, ChevronDown, ChevronRight, Check, MapPin } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { Clock, LogOut, Sparkles, LifeBuoy, ChevronDown, ChevronRight, Check, MapPin, Router as RouterIcon, RotateCcw } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import type { Apartment, Language } from '@/lib/i18n';
 import { STAY_HELP } from '@/lib/stayHelpContent';
@@ -80,9 +81,39 @@ function RouterWhere({ apartment, lang }: { apartment: Apartment; lang: Language
   const S = STAY_HELP[lang] || STAY_HELP.en;
   return (
     <div className="space-y-2" data-testid="router-where">
-      <p className="font-medium">{S.routerWhereIbarra}</p>
+      <p className="text-sm font-medium">{S.routerWhereIbarra}</p>
       <img src={routerIbarra} alt={S.routerWhereIbarra} loading="lazy" className="w-full rounded-lg" />
     </div>
+  );
+}
+
+// Pestaña «Router» de Wi-Fi y Apartamento.
+export const ROUTER_TAB_KEY = 'cs_wifi_tab';
+export function RouterPanel({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  return (
+    <section className={card} data-testid="panel-router">
+      <h3 className="font-semibold flex items-center gap-2"><RouterIcon className="w-5 h-5 text-primary" />{S.routerTab}</h3>
+      <p className="text-sm">{S.routerWhen}</p>
+      <ol className="list-decimal pl-5 space-y-1 text-sm">{S.routerHow.map((h, i) => <li key={i}>{h}</li>)}</ol>
+      <RouterWhere apartment={apartment} lang={lang} />
+    </section>
+  );
+}
+
+// Enlace que lleva a la pestaña Router.
+function RouterLink({ lang }: { lang: Language }) {
+  const S = STAY_HELP[lang] || STAY_HELP.en;
+  const [, setLocation] = useLocation();
+  return (
+    <button
+      type="button"
+      onClick={() => { try { sessionStorage.setItem(ROUTER_TAB_KEY, 'router'); } catch { /* */ } setLocation('/wifi'); }}
+      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+      data-testid="link-router"
+    >
+      <RotateCcw className="w-4 h-4" />{S.routerLink}
+    </button>
   );
 }
 
@@ -100,9 +131,9 @@ export function LockCard({ lang, apartment }: { lang: Language; apartment: Apart
           <li className="flex gap-2"><span className={n}>2</span><span>{S.lockWheel}</span></li>
         </ol>
       </div>
-      <div className="text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3 space-y-2" data-testid="lock-router-tip">
+      <div className="text-sm rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3 space-y-1.5" data-testid="lock-router-tip">
         <p>{S.lockRouter}</p>
-        <RouterWhere apartment={apartment} lang={lang} />
+        <RouterLink lang={lang} />
       </div>
     </section>
   );
@@ -187,7 +218,7 @@ export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: La
               {isOpen && (
                 <div className="pb-3 space-y-3">
                   <ol className="list-decimal pl-5 space-y-1 text-sm">{it.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
-                  {(it.id === 'wifi' || it.id === 'door') && <div className="text-sm"><RouterWhere apartment={apartment} lang={lang} /></div>}
+                  {(it.id === 'wifi' || it.id === 'door') && <RouterLink lang={lang} />}
                   <a href={waMessage(apartment, lang, it.msg)} target="_blank" rel="noopener noreferrer" className={waBtn}>
                     <SiWhatsapp className="w-4 h-4" />{S.stillWrong}
                   </a>

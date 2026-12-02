@@ -1,4 +1,6 @@
-import { IssuesCard } from './StayHelp';
+import { Router as RouterIcon } from 'lucide-react';
+import { IssuesCard, RouterPanel, ROUTER_TAB_KEY } from './StayHelp';
+import { STAY_HELP } from '@/lib/stayHelpContent';
 import { useState } from 'react';
 import PageHeader from './PageHeader';
 import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } from 'lucide-react';
@@ -24,7 +26,9 @@ interface WifiPageProps {
 export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: WifiPageProps) {
   const [copied, setCopied] = useState<'ssid' | 'password' | null>(null);
   const [showQr, setShowQr] = useState(false);
-  const [tab, setTab] = useState<'wifi' | 'ac' | 'washer' | 'kitchen' | 'tv'>('wifi');
+  const [tab, setTab] = useState<'wifi' | 'ac' | 'washer' | 'kitchen' | 'tv' | 'router'>(() => {
+    try { const t = sessionStorage.getItem(ROUTER_TAB_KEY); sessionStorage.removeItem(ROUTER_TAB_KEY); return t === 'router' ? 'router' : 'wifi'; } catch { return 'wifi'; }
+  });
   const { toast } = useToast();
   const U = UI[currentLanguage] || UI.en;
   const has = APARTMENT_APPLIANCES[apartment];
@@ -34,6 +38,7 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
     ...(has.washer ? [{ id: 'washer' as const, label: (WASHER[currentLanguage] || WASHER.en).tab, icon: WashingMachine }] : []),
     ...(has.kitchen ? [{ id: 'kitchen' as const, label: (KITCHEN[currentLanguage] || KITCHEN.en).tab, icon: CookingPot }] : []),
     ...(has.tv ? [{ id: 'tv' as const, label: (TV[currentLanguage] || TV.en).tab, icon: Tv }] : []),
+    { id: 'router' as const, label: (STAY_HELP[currentLanguage] || STAY_HELP.en).routerTab, icon: RouterIcon },
   ];
 
   const wifiData = apartment === 'ibarra' ? t.wifi.ibarra : t.wifi.quevedo;
@@ -144,6 +149,7 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
         {tab === 'washer' && <WasherPanel g={WASHER[currentLanguage] || WASHER.en} />}
         {tab === 'kitchen' && <KitchenPanel g={KITCHEN[currentLanguage] || KITCHEN.en} />}
         {tab === 'tv' && <TvPanel g={TV[currentLanguage] || TV.en} />}
+        {tab === 'router' && <RouterPanel apartment={apartment} lang={currentLanguage} />}
       </div>
     </div>
   );
