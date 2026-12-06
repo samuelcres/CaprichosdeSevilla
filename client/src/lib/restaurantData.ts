@@ -42,6 +42,17 @@ export interface Restaurant extends Place {
 }
 
 const P: Record<string, Place> = {
+  // ───────────── Triana (recomendado en los dos apartamentos) ─────────────
+  tipico: {
+    id: 'tipico', name: 'Bar Típico', lat: 37.3837199, lng: -6.0052419, placeId: 'ChIJq6omOWtsEg0RhH4Jd6WTZ-A', priceLevel: 'low', phone: '+34 955 70 49 41',
+    desc: T('El bar de tapas típico de Triana, en la calle Pagés del Corro: raciones generosas a muy buen precio y ambiente de barrio. Se pide en barra. Entre semana, de 13:00 a 16:30 y de 20:00 a 0:00; fines de semana, de 13:00 a 0:00. Se llena: mejor llegar pronto.',
+      'The classic Triana tapas bar, on Calle Pagés del Corro: generous portions at great prices and a real neighbourhood feel. Order at the bar. Weekdays 13:00–16:30 and 20:00–24:00; weekends 13:00–24:00. It fills up: best to arrive early.',
+      'Le bar à tapas typique de Triana, rue Pagés del Corro : portions généreuses à très bon prix et ambiance de quartier. On commande au comptoir. En semaine 13h–16h30 et 20h–minuit ; le week-end 13h–minuit. Très fréquenté : mieux vaut arriver tôt.',
+      'Die typische Tapas-Bar in Triana, in der Calle Pagés del Corro: großzügige Portionen zu sehr guten Preisen und echte Viertel-Atmosphäre. Bestellung an der Theke. Werktags 13–16:30 und 20–24 Uhr; am Wochenende 13–24 Uhr. Oft voll: am besten früh kommen.',
+      'Il bar di tapas tipico di Triana, in calle Pagés del Corro: porzioni abbondanti a ottimo prezzo e atmosfera di quartiere. Si ordina al bancone. In settimana 13:00–16:30 e 20:00–24:00; nel weekend 13:00–24:00. Si riempie: meglio arrivare presto.',
+      'Triana 区地道的 tapas 酒吧，位于 Pagés del Corro 街：份量足、价格实惠，充满街区氛围。在吧台点餐。工作日 13:00–16:30、20:00–24:00；周末 13:00–24:00。人很多，最好早点去。'),
+    dishes: T('Solomillo al foie, tartar de atún', 'Sirloin with foie gras, tuna tartare', 'Filet mignon au foie gras, tartare de thon', 'Schweinefilet mit Foie gras, Thunfischtatar', 'Filetto con foie gras, tartare di tonno', '鹅肝里脊、金枪鱼鞑靼'),
+  },
   // ───────────── Cerca de Ibarra ─────────────
   baralfalfa: {
     id: 'baralfalfa', name: 'Bar Alfalfa', lat: 37.3899841, lng: -5.9901075, placeId: 'ChIJB5y8PRtsEg0Rn6L45ueUgPI', priceLevel: 'low', phone: '+34 954 22 23 44',
@@ -581,6 +592,7 @@ const LOCAL_PHOTOS: Record<string, string> = {
   nini: '', // foto aportada por Samuel (Ibarra)
   columnas: 'Foto: CarlosVdeHabsburgo · CC BY-SA 4.0',
   rinconcillo: '', // foto aportada por Samuel
+  tipico: '', // foto aportada por Samuel (Triana)
   romero: 'Foto: Rubén Vique · CC BY 2.0',
 };
 
@@ -588,13 +600,13 @@ const LOCAL_PHOTOS: Record<string, string> = {
 const LISTS: Record<'ibarra' | 'quevedo', Record<Category, string[]>> = {
   ibarra: {
     breakfast: ['nini', 'baralfalfa', 'moya', 'lamala', 'mokambo', 'casamoreno'],
-    lunch: ['labartola', 'elpasaje', 'casamikva', 'pesciolino', 'columnas', 'ovejas', 'romero'],
+    lunch: ['tipico', 'labartola', 'elpasaje', 'casamikva', 'pesciolino', 'columnas', 'ovejas', 'romero'],
     cafeterias: ['syra', 'bocafloja', 'comissura'],
     dinner: ['abantal', 'mamarracha', 'santelmo', 'malquerer', 'bendala', 'becerrita', 'donaire'],
   },
   quevedo: {
     breakfast: ['cacharreria', 'creme', 'mamaines', 'brunchit', 'muy', 'otto', 'parceria'],
-    lunch: ['alameda', 'sanlorenzo', 'andalusi', 'abaceria', 'rinconcillo', 'contenedor'],
+    lunch: ['tipico', 'alameda', 'sanlorenzo', 'andalusi', 'abaceria', 'rinconcillo', 'contenedor'],
     cafeterias: ['virgen', 'viajero', 'recoveco', 'comissura', 'chia'],
     dinner: ['canabota', 'azzait', 'eslava', 'anarubia', 'templo', 'catalina', 'duo'],
   },

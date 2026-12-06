@@ -98,3 +98,4 @@ Fotos representativas (tipo de sitio o plato), de Unsplash con licencia libre (u
 - sanlorenzo-local.webp — foto aportada por Samuel (Caprichos de Sevilla)
 - baralfalfa-local.webp — foto aportada por Samuel (Caprichos de Sevilla)
 - viajero-local.webp — foto aportada por Samuel (Caprichos de Sevilla)
+- tipico-local.webp — foto aportada por Samuel (Caprichos de Sevilla)
