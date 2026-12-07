@@ -52,6 +52,7 @@ const UI = {
   walk: T('min a pie', 'min walk', 'min à pied', 'Min. zu Fuß', 'min a piedi', '分钟步行'),
   free: T('Gratis', 'Free', 'Gratuit', 'Gratis', 'Gratis', '免费'),
   paid: T('Con entrada', 'Ticket needed', 'Entrée payante', 'Mit Eintritt', 'A pagamento', '需门票'),
+  donation: T('Donativo', 'By donation', 'Sur donation', 'Gegen Spende', 'Offerta libera', '自愿捐款'),
   drinkOnly: T('Consumición', 'Buy a drink', 'Consommation', 'Mit Getränk', 'Consumazione', '需消费'),
 };
 
@@ -104,7 +105,7 @@ const CUSTOMS: { icon: string; text: L }[] = [
 ];
 
 // ───────── Azoteas y miradores ─────────
-type Access = 'free' | 'paid' | 'drink';
+type Access = 'free' | 'paid' | 'drink' | 'donation';
 interface Viewpoint { id: string; name: string; lat: number; lng: number; placeId?: string; access: Access; photo: string; text: L }
 const VIEWS: Viewpoint[] = [
   { id: 'setas', name: 'Setas de Sevilla', lat: 37.3929799, lng: -5.9921608, placeId: 'ChIJH1SaEAVsEg0RxNL-4W2upL0', access: 'paid', photo: setasImg,
@@ -115,7 +116,7 @@ const VIEWS: Viewpoint[] = [
     text: T('Azotea de hotel frente a la Catedral, con la Giralda casi al alcance de la mano. Copas más caras de lo normal.', 'A hotel rooftop facing the Cathedral, with the Giralda almost within reach. Drinks pricier than usual.', 'Rooftop d’hôtel face à la cathédrale, la Giralda presque à portée de main. Verres plus chers.', 'Hoteldachterrasse gegenüber der Kathedrale, die Giralda zum Greifen nah. Getränke teurer als üblich.', 'Terrazza d’hotel di fronte alla Cattedrale, con la Giralda a portata di mano. Drink più cari del solito.', '大教堂对面的酒店天台，吉拉尔达塔近在眼前，饮品比一般贵。') },
   { id: 'donamaria', name: 'Terraza Doña María', lat: 37.3865152, lng: -5.9915447, placeId: 'ChIJoQucHNBtEg0RyoT5ftrslUQ', access: 'drink', photo: giraldaImg,
     text: T('Otra azotea junto a la Giralda; muy buena para ver la puesta de sol tras la torre.', 'Another rooftop next to the Giralda; great for watching the sun set behind the tower.', 'Un autre rooftop près de la Giralda ; idéal pour le coucher du soleil derrière la tour.', 'Noch eine Dachterrasse an der Giralda; ideal für den Sonnenuntergang hinter dem Turm.', 'Un’altra terrazza accanto alla Giralda; ottima per il tramonto dietro la torre.', '吉拉尔达塔旁的另一处天台，看塔后日落很棒。') },
-  { id: 'torreoro', name: 'Torre del Oro', lat: 37.3824529, lng: -5.9963128, placeId: 'ChIJZdsRrxZsEg0R5U_Sd56ZBHU', access: 'paid', photo: torreoroImg,
+  { id: 'torreoro', name: 'Torre del Oro', lat: 37.3824529, lng: -5.9963128, placeId: 'ChIJZdsRrxZsEg0R5U_Sd56ZBHU', access: 'donation', photo: torreoroImg,
     text: T('Torre junto al río con un pequeño museo naval; arriba, vistas al Guadalquivir y Triana. Entrada con donativo.', 'Riverside tower with a small naval museum; views of the river and Triana from the top. Entry by donation.', 'Tour au bord du fleuve avec un petit musée naval ; vue sur le Guadalquivir et Triana. Entrée sur donation.', 'Turm am Fluss mit kleinem Marinemuseum; oben Blick auf Fluss und Triana. Eintritt gegen Spende.', 'Torre sul fiume con un piccolo museo navale; dall’alto vista sul Guadalquivir e Triana. Ingresso a offerta.', '河边的塔，内有小型海事博物馆，顶上可看河景和 Triana，自愿捐款入内。') },
   { id: 'triana', name: 'Puente de Triana', lat: 37.3864171, lng: -6.0022761, placeId: 'ChIJpZArbhNsEg0REyn_TVfMC0w', access: 'free', photo: trianaImg,
     text: T('Al atardecer, el río, la Torre del Oro y la Giralda a contraluz. Luego, a tapear a Triana.', 'At sunset: the river, Torre del Oro and the Giralda against the light. Then tapas in Triana.', 'Au coucher du soleil : le fleuve, la Torre del Oro et la Giralda à contre-jour. Ensuite, tapas à Triana.', 'Bei Sonnenuntergang: Fluss, Torre del Oro und Giralda im Gegenlicht. Danach Tapas in Triana.', 'Al tramonto: il fiume, la Torre del Oro e la Giralda in controluce. Poi tapas a Triana.', '日落时可看河景及逆光中的黄金塔和吉拉尔达塔，之后去 Triana 吃 tapas。') },
@@ -152,7 +153,7 @@ export default function LocalTips({ apartment, lang }: { apartment: Apartment; l
   const asPlaces = views.map((v) => ({ id: v.id, name: v.name, lat: v.lat, lng: v.lng, placeId: v.placeId, distance: v.distance, photo: v.photo } as unknown as Restaurant));
   const q = (v: Viewpoint) => `${encodeURIComponent(v.name + ', Sevilla')}${v.placeId ? `&query_place_id=${v.placeId}` : ''}`;
   const goTo = (k: number) => document.getElementById(`mirador-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const accessLabel = (a: Access) => tr(a === 'free' ? UI.free : a === 'paid' ? UI.paid : UI.drinkOnly, lang);
+  const accessLabel = (a: Access) => tr(a === 'free' ? UI.free : a === 'paid' ? UI.paid : a === 'donation' ? UI.donation : UI.drinkOnly, lang);
 
   return (
     <div className="space-y-4" data-testid="local-tips">
@@ -197,7 +198,7 @@ export default function LocalTips({ apartment, lang }: { apartment: Apartment; l
                   <span>{v.name}</span>
                 </h4>
                 <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className={`rounded-full px-2 py-0.5 font-medium ${v.access === 'free' ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}`}>{accessLabel(v.access)}</span>
+                  <span className={`rounded-full px-2 py-0.5 font-medium ${v.access === 'free' || v.access === 'donation' ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}`}>{accessLabel(v.access)}</span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5"><Footprints className="w-3 h-3" aria-hidden="true" />{v.distance} {tr(UI.walk, lang)}</span>
                 </div>
                 <p className="text-sm text-muted-foreground leading-snug">{tr(v.text, lang)}</p>
