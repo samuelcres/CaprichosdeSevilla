@@ -343,13 +343,22 @@ const iso = (d: Date) => format(d, 'yyyy-MM-dd');
 
 const validDate = (s: string | null | undefined) => !!s && isValid(parseISO(s));
 
-// Fechas de la estancia en el enlace (?llegada=AAAA-MM-DD&salida=AAAA-MM-DD):
+// Kross Booking manda las fechas como DD/MM/AAAA; el resto de la app trabaja con AAAA-MM-DD.
+export function normalizeDate(s: string | null): string | null {
+  if (!s) return null;
+  const v = s.trim();
+  const m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return v;
+}
+
+// Fechas de la estancia en el enlace (?checkin=DD/MM/AAAA&checkout=DD/MM/AAAA, o AAAA-MM-DD):
 // se guardan al cargar la app, antes de que la navegación quite los parámetros.
 (function captureStayFromUrl() {
   if (typeof window === 'undefined') return;
   const p = new URLSearchParams(window.location.search);
-  const qFrom = p.get('llegada') || p.get('checkin');
-  const qTo = p.get('salida') || p.get('checkout');
+  const qFrom = normalizeDate(p.get('llegada') || p.get('checkin'));
+  const qTo = normalizeDate(p.get('salida') || p.get('checkout'));
   if (validDate(qFrom) && validDate(qTo)) {
     try { localStorage.setItem(STAY_KEY, JSON.stringify({ from: qFrom, to: qTo })); } catch { /* */ }
   }
@@ -369,6 +378,17 @@ export function stayPhase(today: Date = new Date()): StayPhase {
     if (toDep === 0) return 'lastDay';
     return toDep >= -14 ? 'after' : 'unknown';
   } catch { return 'unknown'; }
+}
+
+// Fechas de la estancia para mostrar (p. ej. «30 ene – 2 feb»), o null si el enlace no las traía.
+export function stayRangeLabel(lang: Language): string | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(STAY_KEY) || 'null');
+    if (!s || !validDate(s.from) || !validDate(s.to)) return null;
+    const locale = LOCALES[lang] || enUS;
+    const f = (d: string) => format(parseISO(d), 'd MMM', { locale });
+    return `${f(s.from)} – ${f(s.to)}`;
+  } catch { return null; }
 }
 
 function initialStay(): { from: string; to: string } {

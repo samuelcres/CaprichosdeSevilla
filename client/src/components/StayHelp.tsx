@@ -6,7 +6,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import type { Apartment, Language } from '@/lib/i18n';
 import { STAY_HELP } from '@/lib/stayHelpContent';
 import { HOST_WHATSAPP } from '@/lib/whatsapp';
-import { stayPhase } from '@/components/Extras';
+import { stayPhase, stayRangeLabel } from '@/components/Extras';
 import wasteIbarra from '@assets/basura-ibarra.webp';
 import lockPhoto from '@assets/cerradura-apartamento.webp';
 import wasteQuevedo1 from '@assets/basura-quevedo-1.webp';
@@ -239,6 +239,7 @@ export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'lleg
   if (phase === 'unknown') return null;
   const T = S.today[phase];
   const name = guestName();
+  const range = stayRangeLabel(lang);
   const target = phase === 'before' ? 'llegada' : phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
   return (
     <button
@@ -249,7 +250,7 @@ export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'lleg
     >
       <span className="flex-1 min-w-0">
         <span className="block text-sm font-bold leading-tight truncate">{name ? `${S.hello(name)} ` : ''}{T.title}</span>
-        <span className="block text-xs opacity-90 leading-tight truncate">{T.text}</span>
+        <span className="block text-xs opacity-90 leading-tight truncate">{phase === 'before' && range ? `${range} · ` : ''}{T.text}</span>
       </span>
       <span className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold bg-white/20 rounded-full px-2.5 py-1">{T.cta}<ChevronRight className="w-3.5 h-3.5" /></span>
     </button>

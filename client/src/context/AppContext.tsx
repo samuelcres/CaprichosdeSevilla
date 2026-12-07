@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { Language, Apartment } from '@/lib/i18n';
+// Guarda la reserva (?tag=) en cuanto carga la app, antes de cualquier redirección.
+import '@/lib/reservation';
 
 interface AppContextType {
   language: Language;

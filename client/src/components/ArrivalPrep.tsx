@@ -8,6 +8,7 @@ import PageHeader from './PageHeader';
 import { ArrivalTimeCard, requestScrollTo, waMessage } from './StayHelp';
 import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, writeDone } from '@/lib/arrivalContent';
 import type { Apartment, Language } from '@/lib/i18n';
+import { onlineCheckinUrl } from '@/lib/reservation';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -56,6 +57,9 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
   const bg = apartment === 'ibarra' ? ibarraImageUrl : quevedoImageUrl;
   const linkBtn = 'w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm py-2.5 px-3';
 
+  // Enlace personal de Kross (si el enlace de la guía traía ?tag=) o, si no, el genérico.
+  const registrationUrl = onlineCheckinUrl(lang) || REGISTRATION_URL;
+
   const body = (id: PrepItemId) => {
     const I = A.items[id];
     switch (id) {
@@ -66,8 +70,8 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
             <ul className="text-sm text-muted-foreground list-disc pl-5 space-y-0.5">
               {A.registrationList.map((x) => <li key={x}>{x}</li>)}
             </ul>
-            {REGISTRATION_URL ? (
-              <a href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="button-registration">
+            {registrationUrl ? (
+              <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="button-registration">
                 {A.registrationCta}<ExternalLink className="w-4 h-4" />
               </a>
             ) : (
