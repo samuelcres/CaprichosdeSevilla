@@ -87,6 +87,7 @@ const CONCEPTS: string[][] = [
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
   ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
   ['itinerario', 'itinerarios', 'ruta', 'rutas', 'plan', 'dias', 'itinerary', 'itineraries', 'days', 'itineraire', 'itineraires', 'jours', 'route', 'routen', 'tage', 'itinerari', 'giorni', '行程', '路线', '天'],
+  ['flamenco', 'tablao', 'tablaos', 'baile', 'espectaculo', 'show', 'dance', 'danse', 'tanz', 'danza', 'spettacolo', '弗拉门戈'],
   ['barrio', 'vecindario', 'neighbourhood', 'neighborhood', 'quartier', 'viertel', 'quartiere', '街区'],
 ];
 const CONCEPT_TOKENS = CONCEPTS.map((group) => group.map((t) => normalize(t)));
@@ -255,6 +256,14 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
     section: 'tourism',
     title: iu.title,
     text: `${iu.intro} ${iu.howMany} ${Object.values(DAYS).map((d) => d.title[lang] ?? d.title.es).join('. ')}.`,
+  });
+
+  // Flamenco: tablaos, teatros y bar con flamenco (pestaña propia en Comer y Visitar)
+  docs.push({
+    id: 'flamenco',
+    section: 'tourism',
+    title: 'Flamenco',
+    text: 'Flamenco tablao tablaos espectáculo show spectacle Casa de la Memoria Museo del Baile Flamenco La Casa del Flamenco Los Gallos Casa de la Guitarra Álvarez Quintero El Arenal Palacio Andaluz Teatro Flamenco Triana La Carbonería 弗拉门戈.',
   });
 
   // Audioguías de Rocío (las 14; la del barrio del apartamento lo indica)
