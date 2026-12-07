@@ -336,7 +336,7 @@ export async function onRequestGet(context: { request: Request; env: Env; waitUn
 
   // Caché del borde: misma fecha + idioma + apartamento
   const cache = (caches as any).default as Cache;
-  const cacheKey = new Request(`https://cache.local/events/v2/${date}/${lang}/${apartment}`);
+  const cacheKey = new Request(`https://cache.local/events/v3/${date}/${lang}/${apartment}`);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
