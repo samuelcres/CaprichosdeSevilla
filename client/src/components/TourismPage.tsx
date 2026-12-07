@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState, type ReactNode } from 'react';
 import { useLocation } from 'wouter';
 import { Headphones } from 'lucide-react';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
@@ -13,7 +13,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Badge } from '@/components/ui/badge';
 import { Star, MapPin, ExternalLink, Navigation, Phone, Coffee, UtensilsCrossed, CupSoda, Moon, Clock, Euro, Landmark, Map as MapIcon, Ticket, Sandwich, BookOpen, Store } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
-import { ibarraRestaurants, quevedoRestaurants, restaurantText } from '@/lib/restaurantData';
+import { ibarraRestaurants, quevedoRestaurants, restaurantText, sevillaRestaurants, type Restaurant } from '@/lib/restaurantData';
+import { SEVILLA_LISTS, ZONE_LABEL, type SevillaZone } from '@/lib/sevillaRecs';
+import { Home, Loader2, MapPinned, Sunrise, Building2 } from 'lucide-react';
+const PlacesMap = lazy(() => import('./PlacesMap'));
 import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
 import FastFoodCard, { fastFoodLabels } from './FastFoodCard';
 import { TicketsAndWalks, BarrioPanel } from './Extras';
@@ -23,7 +26,6 @@ import { LiveBadges, GoogleCredit } from './PlaceLive';
 import { visitCategoryIds, visitDetails, Visit } from '@/lib/visitData';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
-import mapsRecommendationsImage from '@assets/Captura de pantalla 2025-10-12 a las 14.42.30_1760272979443.webp';
 
 // Import stock images for restaurants
 import img1 from '@assets/stock_images/traditional_spanish__a8531ed5.webp';
@@ -298,6 +300,8 @@ function VisitCard({ visitData, visitInfo, index, categoryId, apartment, lang, t
 }
 
 interface RestaurantCardProps {
+  number?: number;
+  anchor?: string;
   restaurant: any;
   index: number;
   category: string;
@@ -319,7 +323,7 @@ const RECOMMEND_LABEL: Record<string, string> = {
   zh: '推荐：',
 };
 
-function RestaurantCard({ restaurant, index, category, t, apartment, lang }: RestaurantCardProps) {
+function RestaurantCard({ restaurant, index, category, t, apartment, lang, number, anchor }: RestaurantCardProps) {
   const live = usePlaceInfo(placeQuery(restaurant.name, restaurant.mapsUrl), apartment);
   // Dos fotos: el local y su plato típico. La foto propia (aportada o de Wikimedia) manda; si no hay, la de Google en vivo.
   const local = restaurant.localPhoto ?? (live?.photo ? { src: live.photo, credit: '' } : undefined);
@@ -331,7 +335,7 @@ function RestaurantCard({ restaurant, index, category, t, apartment, lang }: Res
   const { description, dishes } = restaurantText(restaurant, lang);
 
   return (
-    <Card data-testid={`card-restaurant-${category}-${index}`} className={`overflow-hidden ${closedForever ? 'opacity-60' : ''}`}>
+    <Card id={anchor} data-testid={`card-restaurant-${category}-${index}`} className={`overflow-hidden scroll-mt-24 ${closedForever ? 'opacity-60' : ''}`}>
       <div className="flex flex-col sm:flex-row">
         {(local || dishPhoto) && (
           <div className={`w-full h-44 sm:w-40 sm:h-auto flex-shrink-0 grid gap-0.5 ${local && dishPhoto ? 'grid-cols-2 sm:grid-cols-1 sm:grid-rows-2' : ''}`}>
@@ -358,7 +362,7 @@ function RestaurantCard({ restaurant, index, category, t, apartment, lang }: Res
         )}
         <div className="flex-1 p-4 space-y-3">
           <div className="flex items-start justify-between gap-2">
-            <h4 className="font-semibold text-base text-foreground leading-tight">{restaurant.name}</h4>
+            <h4 className="font-semibold text-base text-foreground leading-tight flex items-start gap-2">{number !== undefined && <span className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-bold">{number}</span>}<span>{restaurant.name}</span></h4>
             <div className="flex flex-col gap-1 items-end flex-shrink-0">
               {restaurant.priceLevel && (
                 <span className="text-sm font-semibold text-emerald-700" data-testid={`price-${category}-${index}`}>
@@ -436,6 +440,57 @@ function RestaurantCard({ restaurant, index, category, t, apartment, lang }: Res
   );
 }
 
+
+const REC_UI: Record<string, { near: string; all: string; map: string; hideMap: string; intro: string; allIntro: string; list: string }> = {
+  es: { near: 'Cerca del apartamento', all: 'Toda Sevilla', map: 'Ver en el mapa', hideMap: 'Ocultar mapa', intro: 'Nuestros sitios favoritos a pocos minutos a pie.', allIntro: 'Nuestros favoritos en toda la ciudad, por zonas. Los minutos son a pie desde tu apartamento.', list: 'Abrir la lista en Google Maps' },
+  en: { near: 'Near the apartment', all: 'All of Seville', map: 'Show on map', hideMap: 'Hide map', intro: 'Our favourite places a few minutes’ walk away.', allIntro: 'Our favourites across the city, by area. Minutes are walking time from your apartment.', list: 'Open the list in Google Maps' },
+  fr: { near: 'Près de l’appartement', all: 'Tout Séville', map: 'Voir sur la carte', hideMap: 'Masquer la carte', intro: 'Nos adresses préférées à quelques minutes à pied.', allIntro: 'Nos favoris dans toute la ville, par quartier. Les minutes sont à pied depuis l’appartement.', list: 'Ouvrir la liste dans Google Maps' },
+  de: { near: 'In der Nähe', all: 'Ganz Sevilla', map: 'Auf der Karte', hideMap: 'Karte ausblenden', intro: 'Unsere Lieblingsorte, wenige Gehminuten entfernt.', allIntro: 'Unsere Favoriten in der ganzen Stadt, nach Vierteln. Minuten zu Fuß ab deiner Wohnung.', list: 'Liste in Google Maps öffnen' },
+  it: { near: 'Vicino all’appartamento', all: 'Tutta Siviglia', map: 'Vedi sulla mappa', hideMap: 'Nascondi mappa', intro: 'I nostri posti preferiti a pochi minuti a piedi.', allIntro: 'I nostri preferiti in tutta la città, per zone. I minuti sono a piedi dal tuo appartamento.', list: 'Apri la lista in Google Maps' },
+  zh: { near: '公寓附近', all: '整个塞维利亚', map: '在地图上查看', hideMap: '隐藏地图', intro: '步行几分钟可到的我们的最爱。', allIntro: '我们在全城的最爱，按区域划分。时间为从公寓步行的分钟数。', list: '在 Google 地图中打开列表' },
+};
+
+function RecSection({ value, icon, title, places, category, t, apartment, lang }: {
+  value: string; icon: ReactNode; title: string; places: Restaurant[]; category: string; t: any; apartment: Apartment; lang: Language;
+}) {
+  const ui = REC_UI[lang] ?? REC_UI.en;
+  const [showMap, setShowMap] = useState(false);
+  const goTo = (k: number) => document.getElementById(`rec-${value}-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return (
+    <AccordionItem value={value} className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
+      <AccordionTrigger className="hover:no-underline" data-testid={`accordion-${value}`}>
+        <div className="flex items-center gap-2 text-left">
+          {icon}
+          <h3 className="text-xl font-semibold text-foreground">{title}</h3>
+          <Badge variant="secondary">{places.length}</Badge>
+        </div>
+      </AccordionTrigger>
+      <AccordionContent className="space-y-4 pt-4">
+        <Button type="button" variant={showMap ? 'secondary' : 'outline'} className="w-full" onClick={() => setShowMap((v) => !v)} aria-expanded={showMap} data-testid={`button-map-${value}`}>
+          <MapPinned className="w-4 h-4 mr-2" aria-hidden="true" />{showMap ? ui.hideMap : ui.map}
+        </Button>
+        {showMap && (
+          <Suspense fallback={<div className="h-[300px] rounded-2xl bg-muted flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-primary" aria-hidden="true" /></div>}>
+            <PlacesMap places={places} apartment={apartment} lang={lang} onSelect={goTo} />
+          </Suspense>
+        )}
+        {places.map((restaurant, index) => (
+          <RestaurantCard key={`${value}-${restaurant.id}`} anchor={`rec-${value}-${index}`} number={index + 1} restaurant={restaurant} index={index} category={category} t={t} apartment={apartment} lang={lang} />
+        ))}
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
+
+const ZONE_ICON: Record<SevillaZone, ReactNode> = {
+  breakfast: <Sunrise className="w-5 h-5 text-primary" />,
+  triana: <MapPin className="w-5 h-5 text-primary" />,
+  alameda: <MapPin className="w-5 h-5 text-primary" />,
+  centro: <MapPin className="w-5 h-5 text-primary" />,
+  arenal: <MapPin className="w-5 h-5 text-primary" />,
+  santacruz: <MapPin className="w-5 h-5 text-primary" />,
+};
+
 interface TourismPageProps {
   onBack: () => void;
   onHome: () => void;
@@ -452,6 +507,8 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
     return tab && ['restaurants', 'visits', 'barrio', 'activities', 'itinerary'].includes(tab) ? tab : 'restaurants';
   });
   const [, setLocation] = useLocation();
+  const [recScope, setRecScope] = useState<'near' | 'all'>(() => (new URLSearchParams(window.location.search).get('zona') === 'sevilla' ? 'all' : 'near'));
+  const recUi = REC_UI[currentLanguage] ?? REC_UI.en;
 
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
   const fastFood = apartment === 'ibarra' ? ibarraFastFood : quevedoFastFood;
@@ -575,71 +632,24 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
           </TabsContent>
 
           <TabsContent value="restaurants" className="mt-4 space-y-4">
+            <div className="rounded-xl bg-white/95 dark:bg-card border border-border p-1.5 grid grid-cols-2 gap-1.5 shadow-sm" role="radiogroup" aria-label={t.tourism.restaurants}>
+              <button type="button" role="radio" aria-checked={recScope === 'near'} onClick={() => setRecScope('near')} data-testid="rec-scope-near"
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-sm font-semibold ${recScope === 'near' ? 'bg-primary text-primary-foreground shadow' : 'text-foreground'}`}>
+                <Home className="w-4 h-4 shrink-0" aria-hidden="true" />{recUi.near}
+              </button>
+              <button type="button" role="radio" aria-checked={recScope === 'all'} onClick={() => setRecScope('all')} data-testid="rec-scope-all"
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-sm font-semibold ${recScope === 'all' ? 'bg-primary text-primary-foreground shadow' : 'text-foreground'}`}>
+                <Building2 className="w-4 h-4 shrink-0" aria-hidden="true" />{recUi.all}
+              </button>
+            </div>
+            <p className="text-sm text-muted-foreground px-1">{recScope === 'near' ? recUi.intro : recUi.allIntro}</p>
 
-            <Accordion type="multiple" className="space-y-4">
-              {/* Desayunos */}
-              <AccordionItem value="breakfast" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-breakfast">
-                  <div className="flex items-center gap-2">
-                    <Coffee className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">{t.tourism.breakfast}</h3>
-                    <Badge variant="secondary">{restaurants.filter(r => r.category === 'breakfast').length}</Badge>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
-                  {restaurants.filter(r => r.category === 'breakfast').map((restaurant, index) => (
-                    <RestaurantCard key={`breakfast-${index}`} restaurant={restaurant} index={index} category="breakfast" t={t} apartment={apartment} lang={currentLanguage} />
-                  ))}
-                </AccordionContent>
-              </AccordionItem>
-
-              {/* Almuerzos / Comidas */}
-              <AccordionItem value="lunch" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-lunch">
-                  <div className="flex items-center gap-2">
-                    <UtensilsCrossed className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">{t.tourism.lunch}</h3>
-                    <Badge variant="secondary">{restaurants.filter(r => r.category === 'lunch').length}</Badge>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
-                  {restaurants.filter(r => r.category === 'lunch').map((restaurant, index) => (
-                    <RestaurantCard key={`lunch-${index}`} restaurant={restaurant} index={index} category="lunch" t={t} apartment={apartment} lang={currentLanguage} />
-                  ))}
-                </AccordionContent>
-              </AccordionItem>
-
-              {/* Cafeterías */}
-              <AccordionItem value="cafeterias" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-cafeterias">
-                  <div className="flex items-center gap-2">
-                    <CupSoda className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">{t.tourism.cafeterias}</h3>
-                    <Badge variant="secondary">{restaurants.filter(r => r.category === 'cafeterias').length}</Badge>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
-                  {restaurants.filter(r => r.category === 'cafeterias').map((restaurant, index) => (
-                    <RestaurantCard key={`cafes-${index}`} restaurant={restaurant} index={index} category="cafes" t={t} apartment={apartment} lang={currentLanguage} />
-                  ))}
-                </AccordionContent>
-              </AccordionItem>
-
-              {/* Cenas */}
-              <AccordionItem value="dinner" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-dinner">
-                  <div className="flex items-center gap-2">
-                    <Moon className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">{t.tourism.dinner}</h3>
-                    <Badge variant="secondary">{restaurants.filter(r => r.category === 'dinner').length}</Badge>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
-                  {restaurants.filter(r => r.category === 'dinner').map((restaurant, index) => (
-                    <RestaurantCard key={`dinner-${index}`} restaurant={restaurant} index={index} category="dinner" t={t} apartment={apartment} lang={currentLanguage} />
-                  ))}
-                </AccordionContent>
-              </AccordionItem>
+            {recScope === 'near' ? (
+            <Accordion type="multiple" className="space-y-4" key="near">
+              <RecSection value="breakfast" icon={<Coffee className="w-5 h-5 text-primary" />} title={t.tourism.breakfast} places={restaurants.filter(r => r.category === 'breakfast')} category="breakfast" t={t} apartment={apartment} lang={currentLanguage} />
+              <RecSection value="lunch" icon={<UtensilsCrossed className="w-5 h-5 text-primary" />} title={t.tourism.lunch} places={restaurants.filter(r => r.category === 'lunch')} category="lunch" t={t} apartment={apartment} lang={currentLanguage} />
+              <RecSection value="cafeterias" icon={<CupSoda className="w-5 h-5 text-primary" />} title={t.tourism.cafeterias} places={restaurants.filter(r => r.category === 'cafeterias')} category="cafes" t={t} apartment={apartment} lang={currentLanguage} />
+              <RecSection value="dinner" icon={<Moon className="w-5 h-5 text-primary" />} title={t.tourism.dinner} places={restaurants.filter(r => r.category === 'dinner')} category="dinner" t={t} apartment={apartment} lang={currentLanguage} />
 
               {/* Comida rápida cerca del apartamento */}
               <AccordionItem value="fastfood" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
@@ -658,36 +668,17 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
                   <p className="text-[11px] text-muted-foreground text-center">{fastFoodLabels(currentLanguage).prices}</p>
                 </AccordionContent>
               </AccordionItem>
-
-              {/* Más recomendaciones (mapa de Google con nuestros favoritos) */}
-              <AccordionItem value="more" className="border rounded-xl px-4 sm:px-6 bg-card shadow-sm">
-                <AccordionTrigger className="hover:no-underline" data-testid="accordion-more">
-                  <div className="flex items-center gap-2">
-                    <MapIcon className="w-5 h-5 text-primary" />
-                    <h3 className="text-xl font-semibold text-foreground">{t.tourism.map}</h3>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="pt-4 pb-6">
-                  <div className="space-y-4">
-                  <p className="text-muted-foreground" data-testid="text-map-intro">{t.tourism.mapIntro}</p>
-                  <img 
-                    src={mapsRecommendationsImage} 
-                    alt="Mapa de recomendaciones"
-                    className="w-full rounded-lg shadow-lg"
-                    data-testid="img-recommendations-map"
-                  />
-                  <Button
-                    className="w-full"
-                    onClick={() => window.open('https://maps.app.goo.gl/vLTVmja9G4RWvX1i8', '_blank', 'noopener,noreferrer')}
-                    data-testid="button-experience-recommendations"
-                  >
-                    <MapPin className="w-4 h-4 mr-2" />
-                    {t.tourism.experienceRecommendations}
-                  </Button>
-                </div>
-                </AccordionContent>
-              </AccordionItem>
             </Accordion>
+            ) : (
+            <Accordion type="multiple" className="space-y-4" key="all">
+              {(Object.keys(SEVILLA_LISTS) as SevillaZone[]).map((zone) => (
+                <RecSection key={zone} value={`sev-${zone}`} icon={ZONE_ICON[zone]} title={ZONE_LABEL[zone][currentLanguage] ?? ZONE_LABEL[zone].es} places={sevillaRestaurants[apartment][zone]} category={`sev-${zone}`} t={t} apartment={apartment} lang={currentLanguage} />
+              ))}
+              <Button variant="outline" className="w-full" onClick={() => window.open('https://maps.app.goo.gl/NQBkc5KAE75QbwPi8', '_blank', 'noopener,noreferrer')} data-testid="button-google-list">
+                <MapIcon className="w-4 h-4 mr-2" aria-hidden="true" />{recUi.list}
+              </Button>
+            </Accordion>
+            )}
           </TabsContent>
 
           <TabsContent value="visits" className="mt-4 space-y-4">

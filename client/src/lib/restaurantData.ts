@@ -1,4 +1,5 @@
 import type { Language } from '@/lib/i18n';
+import { NEW_PLACES, SEVILLA_LISTS, type SevillaZone } from '@/lib/sevillaRecs';
 
 // Recomendaciones gastronómicas revisadas el 24/11/2026 con Google Maps
 // (solo sitios con 4,3 o más y a pocos minutos a pie del apartamento).
@@ -650,3 +651,29 @@ export const restaurantText = (r: Restaurant, lang: string) => ({
   description: (r.desc as any)[lang] ?? r.desc.es,
   dishes: r.dishes ? ((r.dishes as any)[lang] ?? r.dishes.es) : undefined,
 });
+
+// ───────────── «Toda Sevilla» (lista de Google Maps de Samuel) ─────────────
+
+function buildSevilla(apt: 'ibarra' | 'quevedo'): Record<SevillaZone, Restaurant[]> {
+  const [alat, alng] = APT[apt];
+  const out = {} as Record<SevillaZone, Restaurant[]>;
+  (Object.keys(SEVILLA_LISTS) as SevillaZone[]).forEach((zone) => {
+    out[zone] = SEVILLA_LISTS[zone].map((id) => {
+      const fresh = NEW_PLACES[id];
+      const p: Place = fresh ?? P[id];
+      return {
+        ...p,
+        category: zone === 'breakfast' ? 'breakfast' : 'lunch',
+        distance: walkMinutes(alat, alng, p.lat, p.lng),
+        mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ', Sevilla')}${p.placeId ? `&query_place_id=${p.placeId}` : ''}`,
+        photo: fresh ? photo(fresh.photoFrom ?? '') : (ONLY_LOCAL.has(id) ? undefined : photo(id)),
+        menuUrl: MENU_URLS[id] ?? p.menuUrl,
+        localPhoto: !fresh && id in LOCAL_PHOTOS ? { src: photo(`${id}-local`), credit: LOCAL_PHOTOS[id] } : undefined,
+        description: p.desc.es,
+      } as Restaurant;
+    });
+  });
+  return out;
+}
+
+export const sevillaRestaurants = { ibarra: buildSevilla('ibarra'), quevedo: buildSevilla('quevedo') };
