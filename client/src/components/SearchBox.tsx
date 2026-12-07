@@ -120,8 +120,9 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
   const goTo = (hit: SearchHit) => {
     setOpen(false);
     if (hit.guideId) return setLocation(`/audioguias?guia=${hit.guideId}`);
+    if (hit.id === 'flamenco') return setLocation('/events?tab=flamenco');
     if (hit.section === 'tourism') {
-      const tab = /^(rest|fast):/.test(hit.id) ? 'restaurants' : /^(visit|route):|^tickets$/.test(hit.id) ? 'visits' : /^barrio:/.test(hit.id) ? 'barrio' : hit.id === 'itinerary' ? 'itinerary' : hit.id === 'flamenco' ? 'flamenco' : null;
+      const tab = /^(rest|fast):/.test(hit.id) ? 'restaurants' : /^(visit|route):|^tickets$/.test(hit.id) ? 'visits' : /^barrio:/.test(hit.id) ? 'barrio' : hit.id === 'itinerary' ? 'itinerary' : null;
       if (tab) return setLocation(`/tourism?tab=${tab}`);
     }
     setLocation(`/${hit.section}`);

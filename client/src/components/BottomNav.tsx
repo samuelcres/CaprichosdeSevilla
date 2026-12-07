@@ -7,12 +7,12 @@ import { useTranslation } from '@/lib/i18n';
 // Barra inferior fija (solo móvil) para saltar entre secciones sin volver al menú
 // Etiquetas cortas para que quepan en una línea en la barra inferior.
 const NAV_SHORT: Record<string, { wifi: string; tourism: string; events?: string }> = {
-  es: { wifi: 'Wi-Fi', tourism: 'Comer y ver' },
-  en: { wifi: 'Wi-Fi', tourism: 'Eat & see' },
+  es: { wifi: 'Wi-Fi', tourism: 'Comer y ver', events: 'Eventos' },
+  en: { wifi: 'Wi-Fi', tourism: 'Eat & see', events: 'Events' },
   fr: { wifi: 'Wi-Fi', tourism: 'Sortir', events: 'Agenda' },
   de: { wifi: 'WLAN', tourism: 'Entdecken', events: 'Events' },
-  it: { wifi: 'Wi-Fi', tourism: 'Scopri' },
-  zh: { wifi: 'Wi-Fi', tourism: '吃喝玩' },
+  it: { wifi: 'Wi-Fi', tourism: 'Scopri', events: 'Eventi' },
+  zh: { wifi: 'Wi-Fi', tourism: '吃喝玩', events: '活动' },
 };
 
 export default function BottomNav() {

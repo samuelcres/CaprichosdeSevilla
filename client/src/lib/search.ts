@@ -258,10 +258,10 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
     text: `${iu.intro} ${iu.howMany} ${Object.values(DAYS).map((d) => d.title[lang] ?? d.title.es).join('. ')}.`,
   });
 
-  // Flamenco: tablaos, teatros y bar con flamenco (pestaña propia en Comer y Visitar)
+  // Flamenco: tablaos, teatros y bar con flamenco (en «Eventos y flamenco»)
   docs.push({
     id: 'flamenco',
-    section: 'tourism',
+    section: 'events',
     title: 'Flamenco',
     text: 'Flamenco tablao tablaos espectáculo show spectacle Casa de la Memoria Museo del Baile Flamenco La Casa del Flamenco Los Gallos Casa de la Guitarra Álvarez Quintero El Arenal Palacio Andaluz Teatro Flamenco Triana La Carbonería 弗拉门戈.',
   });

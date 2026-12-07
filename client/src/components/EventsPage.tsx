@@ -5,7 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Calendar } from '@/components/ui/calendar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { CalendarIcon, MapPin, ExternalLink, PartyPopper } from 'lucide-react';
+import { CalendarIcon, MapPin, ExternalLink, PartyPopper, Music, CalendarDays } from 'lucide-react';
+import Flamenco from './Flamenco';
 import LiveEventCard, { LiveEvent, TEXTS } from './LiveEventCard';
 import EventLinks from './EventLinks';
 import { getEventsForDate, getEventsForMonth, categoryColors } from '@/lib/eventsData';
@@ -36,7 +37,17 @@ interface EventsPageProps {
   onLanguageChange: (lang: Language) => void;
 }
 
+const VIEW_LABEL: Record<Language, { agenda: string; flamenco: string }> = {
+  es: { agenda: 'Agenda de eventos', flamenco: 'Flamenco y tablaos' },
+  en: { agenda: 'What’s on', flamenco: 'Flamenco & tablaos' },
+  fr: { agenda: 'Agenda', flamenco: 'Flamenco et tablaos' },
+  de: { agenda: 'Veranstaltungen', flamenco: 'Flamenco & Tablaos' },
+  it: { agenda: 'Agenda eventi', flamenco: 'Flamenco e tablaos' },
+  zh: { agenda: '活动日程', flamenco: '弗拉门戈与小剧场' },
+};
+
 export default function EventsPage({ apartment, onBack, onHome, t, currentLanguage, onLanguageChange }: EventsPageProps) {
+  const [view, setView] = useState<'agenda' | 'flamenco'>(() => (new URLSearchParams(window.location.search).get('tab') === 'flamenco' ? 'flamenco' : 'agenda'));
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [showCalendar, setShowCalendar] = useState(false);
@@ -128,6 +139,22 @@ export default function EventsPage({ apartment, onBack, onHome, t, currentLangua
           apartment={apartment}
           apartmentLabel={apartment === 'ibarra' ? t.apartment.ibarra : t.apartment.quevedo}
         />
+        <div className="container mx-auto px-4 pt-4 sm:pt-8 max-w-3xl">
+          <div className="rounded-2xl bg-white/95 border border-border p-1.5 grid grid-cols-2 gap-1.5 shadow-sm" role="tablist" aria-label={t.events.title}>
+            {([['agenda', CalendarDays, VIEW_LABEL[currentLanguage]?.agenda ?? VIEW_LABEL.en.agenda], ['flamenco', Music, VIEW_LABEL[currentLanguage]?.flamenco ?? VIEW_LABEL.en.flamenco]] as const).map(([key, Icon, label]) => (
+              <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)} data-testid={`events-view-${key}`}
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-3 text-sm font-semibold leading-tight text-center ${view === key ? 'bg-primary text-primary-foreground shadow' : 'text-foreground hover:bg-muted'}`}>
+                <Icon className="w-7 h-7" aria-hidden="true" />{label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {view === 'flamenco' ? (
+          <div className="container mx-auto px-4 py-4 max-w-3xl mb-8">
+            <Flamenco apartment={apartment} lang={currentLanguage} onEvents={() => { setView('agenda'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
+          </div>
+        ) : (<>
         <div className="container mx-auto px-4 py-4 sm:py-8 max-w-3xl space-y-4">
           {/* Selector de día: tira deslizable con los próximos 14 días */}
           <div className="bg-white/95 rounded-2xl border border-border shadow-sm p-2">
@@ -275,6 +302,7 @@ export default function EventsPage({ apartment, onBack, onHome, t, currentLangua
             <EventLinks lang={currentLanguage} date={selectedDate || new Date()} />
           </div>
         </div>
+        </>)}
       </div>
     </div>
   );

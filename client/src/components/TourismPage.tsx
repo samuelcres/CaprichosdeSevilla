@@ -3,7 +3,6 @@ import { useLocation } from 'wouter';
 import { Headphones } from 'lucide-react';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import Itineraries from './Itineraries';
-import Flamenco from './Flamenco';
 import { ITINERARY_UI } from '@/lib/itineraryData';
 import { Route } from 'lucide-react';
 import PageHeader from './PageHeader';
@@ -16,7 +15,7 @@ import { Star, MapPin, ExternalLink, Navigation, Phone, Coffee, UtensilsCrossed,
 import { Apartment, Language } from '@/lib/i18n';
 import { ibarraRestaurants, quevedoRestaurants, restaurantText, sevillaRestaurants, type Restaurant } from '@/lib/restaurantData';
 import { SEVILLA_LISTS, ZONE_LABEL, type SevillaZone } from '@/lib/sevillaRecs';
-import { Home, Loader2, MapPinned, Sunrise, Building2, Music } from 'lucide-react';
+import { Home, Loader2, MapPinned, Sunrise, Building2 } from 'lucide-react';
 const PlacesMap = lazy(() => import('./PlacesMap'));
 import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
 import FastFoodCard, { fastFoodLabels } from './FastFoodCard';
@@ -505,7 +504,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
   // ?tab=visits|barrio|restaurants|activities (enlaces desde el buscador)
   const [activeTab, setActiveTab] = useState(() => {
     const tab = new URLSearchParams(window.location.search).get('tab');
-    return tab && ['restaurants', 'visits', 'barrio', 'activities', 'itinerary', 'flamenco'].includes(tab) ? tab : 'restaurants';
+    return tab && ['restaurants', 'visits', 'barrio', 'activities', 'itinerary'].includes(tab) ? tab : 'restaurants';
   });
   const [, setLocation] = useLocation();
   const [recScope, setRecScope] = useState<'near' | 'all'>(() => (new URLSearchParams(window.location.search).get('zona') === 'sevilla' ? 'all' : 'near'));
@@ -545,7 +544,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
         <div className="grid grid-cols-6 sm:flex gap-1.5 sm:gap-2 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl">
           <Button
             variant={activeTab === 'restaurants' ? 'default' : 'ghost'}
-            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-3 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('restaurants')}
             data-testid="tab-restaurants"
           >
@@ -554,21 +553,12 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
           </Button>
           <Button
             variant={activeTab === 'visits' ? 'default' : 'ghost'}
-            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-3 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('visits')}
             data-testid="tab-visits"
           >
             <Landmark className="!w-8 !h-8 sm:!w-6 sm:!h-6 shrink-0" />
             {t.tourism.visits}
-          </Button>
-          <Button
-            variant={activeTab === 'flamenco' ? 'default' : 'ghost'}
-            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
-            onClick={() => setActiveTab('flamenco')}
-            data-testid="tab-flamenco"
-          >
-            <Music className="!w-8 !h-8 sm:!w-6 sm:!h-6 shrink-0" />
-            Flamenco
           </Button>
           <Button
             variant={activeTab === 'barrio' ? 'default' : 'ghost'}
@@ -607,7 +597,6 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
               <TabsTrigger value="restaurants">Restaurants</TabsTrigger>
               <TabsTrigger value="visits">Visits</TabsTrigger>
               <TabsTrigger value="itinerary">Itinerary</TabsTrigger>
-              <TabsTrigger value="flamenco">Flamenco</TabsTrigger>
             </TabsList>
           </div>
 
@@ -636,10 +625,6 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
               lang={currentLanguage}
               onSeeVisit={() => { setActiveTab('visits'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             />
-          </TabsContent>
-
-          <TabsContent value="flamenco" className="mt-4">
-            <Flamenco apartment={apartment} lang={currentLanguage} onEvents={() => setLocation('/events')} />
           </TabsContent>
 
           <TabsContent value="barrio" className="mt-4">
