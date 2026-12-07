@@ -13,7 +13,9 @@ import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
-import { Headphones } from 'lucide-react';
+import { Headphones, ClipboardCheck } from 'lucide-react';
+import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
+import { stayPhase } from '@/components/Extras';
 
 const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
@@ -301,9 +303,28 @@ function MapChip({ apartment, lang, iconOnly = false }: { apartment: Apartment; 
   );
 }
 
+// Acceso a «Prepara tu llegada» (sin fechas en el enlace o el día de llegada), hasta completar la lista.
+function ArrivalChip({ lang, onGo }: { lang: Language; onGo: () => void }) {
+  const phase = stayPhase();
+  // Con fechas, la tarjeta «Hoy» ya lleva a esta página antes de la llegada.
+  if (!(phase === 'unknown' || phase === 'arrival') || arrivalPrepComplete()) return null;
+  const label = (ARRIVAL[lang] || ARRIVAL.en).menuChip;
+  return (
+    <button
+      type="button"
+      onClick={onGo}
+      className="inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground shadow-sm px-2.5 py-1 text-xs sm:text-sm font-semibold shrink-0"
+      data-testid="button-arrival-prep"
+    >
+      <ClipboardCheck className="w-3.5 h-3.5" />
+      {label}
+    </button>
+  );
+}
+
 function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
-  onToday: (target: 'checkin' | 'tourism' | 'checkout' | 'review') => void;
+  onToday: (target: 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review') => void;
 }) {
   const AU = AUDIO_UI[lang] || AUDIO_UI.en;
   const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览' };
@@ -316,6 +337,7 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
         <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
           <WeatherChip apartment={apartment} lang={lang} />
           <MapChip apartment={apartment} lang={lang} />
+          <ArrivalChip lang={lang} onGo={() => onToday('llegada')} />
         </div>
       </div>
       <TodayCard lang={lang} onGo={onToday} />

@@ -1,6 +1,9 @@
 import PageHeader from './PageHeader';
 import { ReviewCard } from './Extras';
 import { ArrivalTimeCard, LockCard, CheckoutCard, consumeScrollTarget } from './StayHelp';
+import { ARRIVAL, registrationDone } from '@/lib/arrivalContent';
+import { useLocation } from 'wouter';
+import { ClipboardCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,6 +44,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
   const steps = apartment === 'ibarra' ? t.checkin.ibarra : t.checkin.quevedo;
   useEffect(() => { consumeScrollTarget(); }, []);
   const [zoom, setZoom] = useState<number | null>(null);
+  const [, setLocation] = useLocation();
 
   // Cerrar la foto ampliada con Escape y bloquear el scroll de fondo
   useEffect(() => {
@@ -137,10 +141,23 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           </div>
         </div>
 
+        {!registrationDone() && (
+          <button
+            type="button"
+            onClick={() => setLocation('/llegada')}
+            className="w-full flex items-center gap-3 rounded-2xl bg-primary/10 border border-primary/30 px-3 py-2.5 text-left"
+            data-testid="banner-registration"
+          >
+            <ClipboardCheck className="w-5 h-5 text-primary shrink-0" />
+            <span className="flex-1 text-sm font-semibold">{(ARRIVAL[currentLanguage] || ARRIVAL.en).checkinBanner}</span>
+            <span className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold text-primary">{(ARRIVAL[currentLanguage] || ARRIVAL.en).checkinBannerCta}<ChevronRight className="w-3.5 h-3.5" /></span>
+          </button>
+        )}
+
         <ArrivalTimeCard apartment={apartment} lang={currentLanguage} />
 
         {/* Pasos: foto a la izquierda y texto a la derecha, con línea de progreso */}
-        <ol className="relative space-y-3" data-testid="checkin-steps">
+        <ol id="checkin-steps" className="relative space-y-3 scroll-mt-24" data-testid="checkin-steps">
           {allSteps.map((step, index) => (
             <li key={index} className="relative" data-testid={`card-step-${index + 1}`}>
               {index < allSteps.length - 1 && (
@@ -248,7 +265,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
         <CheckoutCard apartment={apartment} lang={currentLanguage} />
 
         <Accordion type="single" collapsible className="w-full">
-          <AccordionItem value="luggage" className="border rounded-2xl bg-white shadow-sm">
+          <AccordionItem id="luggage" value="luggage" className="border rounded-2xl bg-white shadow-sm scroll-mt-24">
             <AccordionTrigger className="px-4 py-3 hover:no-underline" data-testid="accordion-luggage">
               <div className="flex items-center gap-3 text-left">
                 <Luggage className="w-5 h-5 text-primary flex-shrink-0" />

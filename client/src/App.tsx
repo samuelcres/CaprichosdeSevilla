@@ -14,6 +14,7 @@ const TourismPageWrapper = lazy(() => import("@/pages/TourismPageWrapper"));
 const EventsPageWrapper = lazy(() => import("@/pages/EventsPageWrapper"));
 const ContactPageWrapper = lazy(() => import("@/pages/ContactPageWrapper"));
 const AudioguidesPageWrapper = lazy(() => import("@/pages/AudioguidesPageWrapper"));
+const ArrivalPageWrapper = lazy(() => import("@/pages/ArrivalPageWrapper"));
 import NotFound from "@/pages/not-found";
 
 // Precarga en segundo plano las secciones clave para que funcionen sin conexión.
@@ -40,6 +41,7 @@ function AppRoutes() {
       <Route path="/events" component={EventsPageWrapper} />
       <Route path="/contact" component={ContactPageWrapper} />
       <Route path="/audioguias" component={AudioguidesPageWrapper} />
+      <Route path="/llegada" component={ArrivalPageWrapper} />
       <Route component={NotFound} />
     </Switch>
     </Suspense>

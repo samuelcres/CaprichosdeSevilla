@@ -233,13 +233,13 @@ export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: La
 }
 
 // Tarjeta «Hoy» de la portada: solo si el enlace trae las fechas de la estancia.
-export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'checkin' | 'tourism' | 'checkout' | 'review') => void }) {
+export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review') => void }) {
   const S = STAY_HELP[lang] || STAY_HELP.en;
   const phase = stayPhase();
   if (phase === 'unknown') return null;
   const T = S.today[phase];
   const name = guestName();
-  const target = phase === 'before' || phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
+  const target = phase === 'before' ? 'llegada' : phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
   return (
     <button
       type="button"
