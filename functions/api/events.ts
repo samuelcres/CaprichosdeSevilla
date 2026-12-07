@@ -188,7 +188,7 @@ async function translateEvents(env: Env, events: LiveEvent[], lang: Lang) {
 const AGENDA = 'https://www.juntadeandalucia.es/aaiicc/agendaculturaldeandalucia';
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; CaprichosDeSevilla/1.0; +https://caprichosdesevilla.pages.dev)', accept: 'text/html' };
 const MONTHS: Record<string, string> = { enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06', julio: '07', agosto: '08', septiembre: '09', octubre: '10', noviembre: '11', diciembre: '12' };
-const LIST_PAGES = 14; // ≈ 9 eventos por página: cubre de sobra las próximas dos semanas
+const LIST_PAGES = 10; // ≈ 9 eventos por página: cubre de sobra las próximas dos semanas
 const MAX_SPAN_DAYS = 14; // fuera quedan las visitas «permanentes» que duran meses o años
 
 interface AgendaItem { slug: string; title: string; start: string; end: string; image?: string; venue: string; city: string; venueSlug?: string; when?: string }
@@ -237,17 +237,12 @@ function timeFor(when: string | undefined, date: string): string | undefined {
   return any ? any[1].padStart(5, '0') : undefined;
 }
 
+// Cada fetch cuenta como una subpetición (límite de 50 por llamada en el plan gratuito),
+// así que la caché se delega en la red de Cloudflare (cf.cacheTtl) en vez de usar la Cache API.
 async function cachedText(url: string, seconds: number): Promise<string | null> {
-  const cache = (caches as any).default as Cache;
-  const key = new Request(`https://cache.local/agenda/v1/${encodeURIComponent(url)}`);
-  const hit = await cache.match(key);
-  if (hit) return hit.text();
   try {
-    const r = await fetch(url, { headers: UA });
-    if (!r.ok) return null;
-    const body = await r.text();
-    await cache.put(key, new Response(body, { headers: { 'cache-control': `public, max-age=${seconds}` } }));
-    return body;
+    const r = await fetch(url, { headers: UA, cf: { cacheTtl: seconds, cacheEverything: true } } as RequestInit);
+    return r.ok ? await r.text() : null;
   } catch {
     return null;
   }
@@ -264,7 +259,7 @@ async function agendaList(): Promise<AgendaItem[]> {
 async function agendaEvents(date: string, from: { lat: number; lng: number }): Promise<LiveEvent[]> {
   const list = (await agendaList()).filter((it) =>
     it.city.toLowerCase() === 'sevilla' && it.start <= date && date <= it.end && days(it.start, it.end) <= MAX_SPAN_DAYS);
-  const events = await Promise.all(list.slice(0, 25).map(async (it): Promise<LiveEvent> => {
+  const events = await Promise.all(list.slice(0, 15).map(async (it): Promise<LiveEvent> => {
     const [page, venuePage] = await Promise.all([
       cachedText(`${AGENDA}/evento/${it.slug}`, 24 * 3600),
       it.venueSlug ? cachedText(`${AGENDA}/espacios/${it.venueSlug}`, 7 * 24 * 3600) : Promise.resolve(null),
