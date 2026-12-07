@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper } from 'lucide-react';
-import { SiWhatsapp } from 'react-icons/si';
 import PageHeader from './PageHeader';
-import { ArrivalTimeCard, requestScrollTo, waMessage } from './StayHelp';
+import { ArrivalTimeCard, requestScrollTo } from './StayHelp';
 import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, writeDone } from '@/lib/arrivalContent';
 import type { Apartment, Language } from '@/lib/i18n';
 import { onlineCheckinUrl } from '@/lib/reservation';
@@ -75,9 +74,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
                 {A.registrationCta}<ExternalLink className="w-4 h-4" />
               </a>
             ) : (
-              <a href={waMessage(apartment, lang, A.registrationMsg)} target="_blank" rel="noopener noreferrer" className={linkBtn + ' bg-green-600 hover:bg-green-700 text-white'} data-testid="button-registration">
-                <SiWhatsapp className="w-4 h-4" />{A.registrationWa}
-              </a>
+              <p className="text-sm rounded-xl bg-primary/10 border border-primary/30 p-3" data-testid="registration-no-link">{A.registrationNoLink}</p>
             )}
             <p className="text-[11px] text-muted-foreground">{A.registrationLegal}</p>
           </>

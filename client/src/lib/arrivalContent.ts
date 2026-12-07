@@ -47,8 +47,7 @@ export interface ArrivalText {
   registrationList: string[];
   registrationLegal: string;
   registrationCta: string;
-  registrationWa: string;
-  registrationMsg: string;
+  registrationNoLink: string;
   installIos: string;
   installAndroid: string;
   checkinBanner: string;
@@ -76,8 +75,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['DNI o pasaporte', 'Fecha de nacimiento y nacionalidad', 'Dirección de residencia', 'Teléfono o correo electrónico', 'Menores: parentesco con el adulto'],
     registrationLegal: 'Los datos se comunican al Ministerio del Interior (Real Decreto 933/2021).',
     registrationCta: 'Completar el registro',
-    registrationWa: 'Enviar mis datos por WhatsApp',
-    registrationMsg: 'Quiero hacer el registro de viajeros antes de llegar.',
+    registrationNoLink: 'Tu enlace personal para el registro está en el correo de confirmación de la reserva (o en el chat de Booking/Airbnb). Ábrelo desde allí.',
     installIos: 'iPhone: botón Compartir → «Añadir a pantalla de inicio».',
     installAndroid: 'Android: menú ⋮ → «Añadir a pantalla de inicio».',
     checkinBanner: '¿Has hecho ya el registro de viajeros?',
@@ -103,8 +101,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['ID card or passport', 'Date of birth and nationality', 'Home address', 'Phone or email', 'Children: relationship to the adult'],
     registrationLegal: 'The data is sent to the Spanish Ministry of the Interior (Royal Decree 933/2021).',
     registrationCta: 'Complete registration',
-    registrationWa: 'Send my details on WhatsApp',
-    registrationMsg: 'I would like to do the guest registration before arriving.',
+    registrationNoLink: 'Your personal registration link is in your booking confirmation email (or in the Booking/Airbnb chat). Please open it from there.',
     installIos: 'iPhone: Share button → “Add to Home Screen”.',
     installAndroid: 'Android: menu ⋮ → “Add to Home screen”.',
     checkinBanner: 'Have you done the guest registration yet?',
@@ -130,8 +127,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['Carte d’identité ou passeport', 'Date de naissance et nationalité', 'Adresse de résidence', 'Téléphone ou e-mail', 'Mineurs : lien de parenté avec l’adulte'],
     registrationLegal: 'Les données sont transmises au ministère espagnol de l’Intérieur (décret royal 933/2021).',
     registrationCta: 'Faire l’enregistrement',
-    registrationWa: 'Envoyer mes données par WhatsApp',
-    registrationMsg: 'Je voudrais faire l’enregistrement des voyageurs avant d’arriver.',
+    registrationNoLink: 'Votre lien personnel d’enregistrement se trouve dans l’e-mail de confirmation de la réservation (ou dans le chat Booking/Airbnb). Ouvrez-le depuis là.',
     installIos: 'iPhone : bouton Partager → « Sur l’écran d’accueil ».',
     installAndroid: 'Android : menu ⋮ → « Ajouter à l’écran d’accueil ».',
     checkinBanner: 'Avez-vous fait l’enregistrement des voyageurs ?',
@@ -157,8 +153,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['Personalausweis oder Reisepass', 'Geburtsdatum und Staatsangehörigkeit', 'Wohnadresse', 'Telefon oder E-Mail', 'Minderjährige: Verwandtschaft zum Erwachsenen'],
     registrationLegal: 'Die Daten werden an das spanische Innenministerium übermittelt (Königliches Dekret 933/2021).',
     registrationCta: 'Registrierung ausfüllen',
-    registrationWa: 'Meine Daten per WhatsApp senden',
-    registrationMsg: 'Ich möchte die Gästeregistrierung vor der Anreise erledigen.',
+    registrationNoLink: 'Ihren persönlichen Registrierungslink finden Sie in der Buchungsbestätigung per E-Mail (oder im Booking/Airbnb-Chat). Bitte öffnen Sie ihn von dort.',
     installIos: 'iPhone: Teilen-Taste → „Zum Home-Bildschirm“.',
     installAndroid: 'Android: Menü ⋮ → „Zum Startbildschirm hinzufügen“.',
     checkinBanner: 'Haben Sie die Gästeregistrierung schon erledigt?',
@@ -184,8 +179,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['Carta d’identità o passaporto', 'Data di nascita e nazionalità', 'Indirizzo di residenza', 'Telefono o e-mail', 'Minori: parentela con l’adulto'],
     registrationLegal: 'I dati vengono comunicati al Ministero dell’Interno spagnolo (Regio Decreto 933/2021).',
     registrationCta: 'Completa la registrazione',
-    registrationWa: 'Invia i miei dati su WhatsApp',
-    registrationMsg: 'Vorrei fare la registrazione degli ospiti prima di arrivare.',
+    registrationNoLink: 'Il tuo link personale per la registrazione è nell’e-mail di conferma della prenotazione (o nella chat di Booking/Airbnb). Aprilo da lì.',
     installIos: 'iPhone: tasto Condividi → «Aggiungi alla schermata Home».',
     installAndroid: 'Android: menu ⋮ → «Aggiungi a schermata Home».',
     checkinBanner: 'Hai già fatto la registrazione degli ospiti?',
@@ -211,8 +205,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationList: ['身份证或护照', '出生日期和国籍', '居住地址', '电话或电子邮箱', '未成年人：与成年人的关系'],
     registrationLegal: '数据将提交给西班牙内政部（第 933/2021 号皇家法令）。',
     registrationCta: '完成登记',
-    registrationWa: '通过 WhatsApp 发送我的信息',
-    registrationMsg: '我想在到达前完成住客登记。',
+    registrationNoLink: '您的个人登记链接在预订确认邮件中（或在 Booking/Airbnb 聊天中），请从那里打开。',
     installIos: 'iPhone：分享按钮 → “添加到主屏幕”。',
     installAndroid: 'Android：菜单 ⋮ → “添加到主屏幕”。',
     checkinBanner: '您完成住客登记了吗？',
