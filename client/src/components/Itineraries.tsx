@@ -33,6 +33,9 @@ function SegmentLine({ seg, lang }: { seg: Segment; lang: Language }) {
   );
 }
 
+// Foto del sitio: la del local (aportada) manda; si no, la del plato.
+const placePhoto = (r: Restaurant): string | undefined => r.localPhoto?.src || r.photo;
+
 function MealCard({ item, lang }: { item: Extract<ResolvedItem, { kind: 'meal' }>; lang: Language }) {
   const ui = ITINERARY_UI[lang] ?? ITINERARY_UI.en;
   const [more, setMore] = useState(false);
@@ -41,8 +44,13 @@ function MealCard({ item, lang }: { item: Extract<ResolvedItem, { kind: 'meal' }
   return (
     <div className="rounded-xl border border-amber-200 bg-amber-50/70 dark:bg-amber-950/20 dark:border-amber-900 p-3" data-testid={`itinerary-meal-${item.meal}`}>
       <p className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">{MEAL_EMOJI[item.meal]} {item.time} · {ui.meals[item.meal]}</p>
-      <p className="font-semibold text-sm mt-0.5">{r.name}</p>
-      <p className="text-xs text-muted-foreground leading-snug line-clamp-2">{description}</p>
+      <div className="mt-1 flex gap-3">
+        {placePhoto(r) && <img src={placePhoto(r)} alt="" loading="lazy" className="w-20 h-20 rounded-lg object-cover shrink-0" />}
+        <div className="min-w-0">
+          <p className="font-semibold text-sm">{r.name}</p>
+          <p className="text-xs text-muted-foreground leading-snug line-clamp-3">{description}</p>
+        </div>
+      </div>
       <div className="mt-2 flex flex-wrap gap-2">
         <a href={r.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-card border border-border px-2.5 py-1 text-xs font-semibold text-primary">
           <Navigation className="w-3.5 h-3.5" aria-hidden="true" /> {ui.directions}
@@ -143,7 +151,8 @@ function EatNow({ apartment, lang }: { apartment: Apartment; lang: Language }) {
           <ul className="mt-2 divide-y divide-border">
             {places.map((r) => (
               <li key={r.id} className="py-2 flex items-center justify-between gap-2">
-                <div className="min-w-0">
+                {placePhoto(r) && <img src={placePhoto(r)} alt="" loading="lazy" className="w-14 h-14 rounded-lg object-cover shrink-0" />}
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold truncate">{r.name}</p>
                   <p className="text-xs text-muted-foreground">{ui.minWalk(walkMins(origin.pos, restaurantCoords(r)))}</p>
                 </div>
