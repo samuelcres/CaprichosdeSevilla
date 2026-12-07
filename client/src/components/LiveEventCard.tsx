@@ -31,42 +31,42 @@ export const TEXTS: Record<Language, Texts> = {
     tryOther: 'Prueba otro día o mira los planes de abajo.',
     tickets: 'Entradas', directions: 'Cómo llegar', from: 'Desde', priceOnline: 'Precio en la web', free: 'Gratis',
     walk: 'a pie', taxi: 'en taxi', more: 'Ver más', less: 'Ver menos',
-    disclaimer: 'Eventos de la Agenda Cultural de Andalucía (Junta de Andalucía). Tiempos de trayecto aproximados desde el apartamento.',
+    disclaimer: 'Agenda de Visita Sevilla, la web oficial de turismo de la ciudad. Tiempos de trayecto aproximados desde el apartamento.',
   },
   en: {
     today: 'Today', otherDate: 'Other date', byTime: 'By time', closest: 'Closest',
     tryOther: 'Try another day or check the websites below.',
     tickets: 'Tickets', directions: 'Directions', from: 'From', priceOnline: 'Price online', free: 'Free',
     walk: 'walk', taxi: 'by taxi', more: 'Read more', less: 'Show less',
-    disclaimer: 'Events from the Andalusian Cultural Agenda (Junta de Andalucía). Travel times from the apartment are approximate.',
+    disclaimer: 'Agenda from Visita Sevilla, the city’s official tourism website. Travel times from the apartment are approximate.',
   },
   fr: {
     today: "Aujourd'hui", otherDate: 'Autre date', byTime: 'Par heure', closest: 'Plus proches',
     tryOther: 'Essayez un autre jour ou consultez les sites ci-dessous.',
     tickets: 'Billets', directions: 'Itinéraire', from: 'Dès', priceOnline: 'Prix en ligne', free: 'Gratuit',
     walk: 'à pied', taxi: 'en taxi', more: 'Lire la suite', less: 'Réduire',
-    disclaimer: "Événements de l'Agenda culturel d'Andalousie (Junta de Andalucía). Temps de trajet approximatifs depuis l'appartement.",
+    disclaimer: "Agenda de Visita Sevilla, le site officiel du tourisme de la ville. Temps de trajet approximatifs depuis l'appartement.",
   },
   de: {
     today: 'Heute', otherDate: 'Anderes Datum', byTime: 'Nach Uhrzeit', closest: 'Am nächsten',
     tryOther: 'Probieren Sie einen anderen Tag oder die Websites unten.',
     tickets: 'Tickets', directions: 'Route', from: 'Ab', priceOnline: 'Preis online', free: 'Kostenlos',
     walk: 'zu Fuß', taxi: 'mit Taxi', more: 'Mehr', less: 'Weniger',
-    disclaimer: 'Veranstaltungen aus der Kulturagenda Andalusiens (Junta de Andalucía). Wegzeiten ab der Wohnung sind ungefähre Angaben.',
+    disclaimer: 'Veranstaltungen von Visita Sevilla, der offiziellen Tourismus-Website der Stadt. Wegzeiten ab der Wohnung sind ungefähre Angaben.',
   },
   it: {
     today: 'Oggi', otherDate: 'Altra data', byTime: 'Per orario', closest: 'Più vicini',
     tryOther: 'Prova un altro giorno o consulta i siti qui sotto.',
     tickets: 'Biglietti', directions: 'Indicazioni', from: 'Da', priceOnline: 'Prezzo online', free: 'Gratis',
     walk: 'a piedi', taxi: 'in taxi', more: 'Leggi tutto', less: 'Mostra meno',
-    disclaimer: "Eventi dall'Agenda culturale dell'Andalusia (Junta de Andalucía). Tempi di percorrenza dall'appartamento approssimativi.",
+    disclaimer: "Agenda di Visita Sevilla, il sito ufficiale del turismo della città. Tempi di percorrenza dall'appartamento approssimativi.",
   },
   zh: {
     today: '今天', otherDate: '其他日期', byTime: '按时间', closest: '最近',
     tryOther: '请尝试其他日期或查看下方网站。',
     tickets: '购票', directions: '路线', from: '起价', priceOnline: '价格见官网', free: '免费',
     walk: '步行', taxi: '出租车', more: '展开', less: '收起',
-    disclaimer: '活动信息来自安达卢西亚文化日程（安达卢西亚自治区政府）。从公寓出发的行程时间为估算。',
+    disclaimer: '活动信息来自塞维利亚官方旅游网站 Visita Sevilla。从公寓出发的行程时间为估算。',
   },
 };
 
@@ -123,7 +123,7 @@ export default function LiveEventCard({ ev, L, lang, origin }: { ev: LiveEvent; 
           )}
         </div>
 
-        {ev.venue && (
+        {ev.venue?.name && (
           <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
             <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" />
             <span><span className="font-medium text-foreground">{ev.venue.name}</span>{ev.venue.address && <> · {ev.venue.address}</>}</span>

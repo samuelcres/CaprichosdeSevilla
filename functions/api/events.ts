@@ -1,9 +1,8 @@
 // Cloudflare Pages Function: GET /api/events?date=YYYY-MM-DD&lang=es&apartment=ibarra
 //
-// Fuente principal: Agenda Cultural de Andalucía (Junta de Andalucía), página de
-// Sevilla. No necesita clave: se lee la lista pública, se quedan los eventos de
-// Sevilla capital de ese día y se completan con la ficha de cada evento (texto)
-// y del espacio (coordenadas, para la distancia desde el apartamento).
+// Fuente principal: la agenda de Visita Sevilla, la web oficial de turismo de la
+// ciudad (sin clave). Se quedan los eventos de ese día y se completan con su ficha
+// (texto, hora, entradas y coordenadas para la distancia desde el apartamento).
 // Si además existe TICKETMASTER_API_KEY, se añaden también los de Ticketmaster.
 // Si el proyecto tiene Workers AI enlazado (binding AI), se traducen los textos.
 
@@ -62,7 +61,7 @@ export interface LiveEvent {
     taxiMinutes: number;
   };
   rating?: number; // reservado: la fuente actual no da valoraciones
-  source: 'ticketmaster' | 'agenda-andalucia';
+  source: 'ticketmaster' | 'visitasevilla';
 }
 
 function json(body: unknown, status = 200, maxAge = 0) {
@@ -184,61 +183,68 @@ async function translateEvents(env: Env, events: LiveEvent[], lang: Lang) {
 }
 
 
-// ───────────── Agenda Cultural de Andalucía ─────────────
-const AGENDA = 'https://www.juntadeandalucia.es/aaiicc/agendaculturaldeandalucia';
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; CaprichosDeSevilla/1.0; +https://caprichosdesevilla.pages.dev)', accept: 'text/html' };
-const MONTHS: Record<string, string> = { enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06', julio: '07', agosto: '08', septiembre: '09', octubre: '10', noviembre: '11', diciembre: '12' };
-const LIST_PAGES = 10; // ≈ 9 eventos por página: cubre de sobra las próximas dos semanas
-const MAX_SPAN_DAYS = 14; // fuera quedan las visitas «permanentes» que duran meses o años
-
-interface AgendaItem { slug: string; title: string; start: string; end: string; image?: string; venue: string; city: string; venueSlug?: string; when?: string }
-
+// ───────────── Visita Sevilla (web oficial de turismo del Ayuntamiento) ─────────────
+// Su agenda «Ahora en Sevilla» (https://visitasevilla.es/ahora-en-sevilla/) reúne lo que
+// interesa a un visitante: conciertos, flamenco, exposiciones, ópera, Navidad, mercadillos…
+// Cada tarjeta trae categoría, fechas («dd.mm.aa» o «dd.mm.aa-dd.mm.aa»), título e imagen;
+// la ficha de cada evento añade descripción, hora, enlace de entradas y coordenadas.
+const VS = 'https://visitasevilla.es';
+const UA = {
+  'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+  accept: 'text/html,application/xhtml+xml', 'accept-language': 'es-ES,es;q=0.9',
+};
 const decode = (t: string) => t
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#8211;/g, '–').replace(/&#8217;/g, '’').replace(/&#8216;/g, '‘')
+  .replace(/&#8230;/g, '…').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
 const text = (h: string) => decode(h.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-export function parseAgendaList(html: string): AgendaItem[] {
-  const out: AgendaItem[] = [];
+interface VsItem { url: string; slug: string; title: string; category: string; start: string; end: string; image?: string }
+
+const ymd = (d: string, m: string, y: string) => `20${y}-${m}-${d}`;
+export function parseVisitaList(html: string): VsItem[] {
+  const out: VsItem[] = [];
   for (const art of html.split('<article').slice(1)) {
     const block = art.split('</article>')[0];
-    const slug = block.match(/href="\/aaiicc\/agendaculturaldeandalucia\/evento\/([^"]+)"/)?.[1];
-    const title = block.match(/class="headline[^"]*"[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/)?.[1];
-    if (!slug || !title) continue;
-    // Bloque de fecha: «15 Diciembre 2026» o «05 Diciembre 2026 al 13 Diciembre 2026»
-    const dates = [...block.matchAll(/text-4xl[^>]*>\s*(\d{1,2})\s*<\/div>\s*<div>\s*<div[^>]*>\s*([A-Za-zñÑ]+)\s*<\/div>\s*<div[^>]*>\s*(\d{4})/g)]
-      .map((m) => { const mm = MONTHS[m[2].toLowerCase()]; return mm ? `${m[3]}-${mm}-${m[1].padStart(2, '0')}` : ''; })
-      .filter(Boolean);
-    if (!dates.length) continue;
-    const venueM = block.match(/href="\/aaiicc\/agendaculturaldeandalucia\/espacios\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
-    const venueFull = venueM ? text(venueM[2]) : '';
-    // «Teatro Central - Sevilla», «Belén… - Alcalá del Río (Sevilla)», «Monasterio de la Cartuja. Sevilla - Sevilla»
-    const cut = venueFull.lastIndexOf(' - ');
-    const venue = cut > 0 ? venueFull.slice(0, cut).trim() : venueFull;
-    const city = (cut > 0 ? venueFull.slice(cut + 3) : '').replace(/\s*\(Sevilla\)\s*$/i, '').trim();
-    const img = block.match(/<img[^>]+src="([^"]+)"/)?.[1];
-    const clock = block.match(/fa-clock[\s\S]*?class="text_base"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/)?.[1];
+    const link = block.match(/href="(https:\/\/visitasevilla\.es\/evento\/([^"/]+)\/?)"/);
+    const title = block.match(/block__title[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    const fecha = block.match(/evento-fecha[^>]*>([\s\S]*?)<\/span>/)?.[1];
+    if (!link || !title || !fecha) continue;
+    const ds = [...text(fecha).matchAll(/(\d{2})\.(\d{2})\.(\d{2})/g)].map((m) => ymd(m[1], m[2], m[3]));
+    if (!ds.length) continue;
+    const img = block.match(/background-image:\s*url\(([^)]+)\)/)?.[1];
     out.push({
-      slug, title: text(title), start: dates[0], end: dates[dates.length - 1],
-      image: img ? new URL(decode(img), 'https://www.juntadeandalucia.es').toString() : undefined,
-      venue, city, venueSlug: venueM?.[1], when: clock ? text(clock) : undefined,
+      url: link[1], slug: link[2], title: text(title),
+      category: text(block.match(/cat-item[^>]*>([\s\S]*?)<\/span>/)?.[1] ?? ''),
+      start: ds[0], end: ds[ds.length - 1],
+      image: img ? img.replace(/^["']|["']$/g, '').replace(/^http:/, 'https:') : undefined,
     });
   }
   return out;
 }
 
-const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
-
-function timeFor(when: string | undefined, date: string): string | undefined {
-  if (!when) return undefined;
-  const [y, m, d] = date.split('-');
-  const same = when.match(new RegExp(`${d}/${m}/${y}\\s*-\\s*(\\d{1,2}:\\d{2})`));
-  const any = same ?? when.match(/\b(\d{1,2}:\d{2})\b/);
-  return any ? any[1].padStart(5, '0') : undefined;
+// Mercadillos que duran años pero son un día concreto: «Todos los jueves», «Domingos por la mañana»,
+// «De miércoles a sábado», «3er domingo de cada mes»…
+const WD = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+const wdIndex = (w: string) => WD.indexOf(w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').slice(0, 3));
+export function happensOn(title: string, date: string): boolean {
+  const t = title.toLowerCase();
+  const day = new Date(`${date}T12:00:00Z`);
+  const wd = day.getUTCDay();
+  const nth = t.match(/(\d)\s*(?:er|º|ª|°|o|a)?\.?\s*(domingo|lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bado)s?\s+de\s+cada\s+mes/);
+  if (nth) return wdIndex(nth[2]) === wd && Math.ceil(day.getUTCDate() / 7) === Number(nth[1]);
+  const range = t.match(/de\s+(domingo|lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bado)\s+a\s+(domingo|lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bado)/);
+  if (range) {
+    const a = wdIndex(range[1]), b = wdIndex(range[2]);
+    return a <= b ? wd >= a && wd <= b : wd >= a || wd <= b;
+  }
+  const named = [...t.matchAll(/\b(domingos?|lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bados?)\b/g)].map((m) => wdIndex(m[1]));
+  if (named.length) return named.includes(wd);
+  return true;
 }
 
-// Cada fetch cuenta como una subpetición (límite de 50 por llamada en el plan gratuito),
-// así que la caché se delega en la red de Cloudflare (cf.cacheTtl) en vez de usar la Cache API.
+const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
 async function cachedText(url: string, seconds: number): Promise<string | null> {
   try {
     const r = await fetch(url, { headers: UA, cf: { cacheTtl: seconds, cacheEverything: true } } as RequestInit);
@@ -248,42 +254,37 @@ async function cachedText(url: string, seconds: number): Promise<string | null> 
   }
 }
 
-async function agendaList(): Promise<AgendaItem[]> {
-  const pages = await Promise.all(Array.from({ length: LIST_PAGES }, (_, p) => cachedText(`${AGENDA}/sevilla${p ? `?page=${p}` : ''}`, 6 * 3600)));
-  const seen = new Set<string>();
-  const all: AgendaItem[] = [];
-  for (const h of pages) for (const it of h ? parseAgendaList(h) : []) if (!seen.has(it.slug)) { seen.add(it.slug); all.push(it); }
-  return all;
-}
-
-async function agendaEvents(date: string, from: { lat: number; lng: number }): Promise<LiveEvent[]> {
-  const list = (await agendaList()).filter((it) =>
-    it.city.toLowerCase() === 'sevilla' && it.start <= date && date <= it.end && days(it.start, it.end) <= MAX_SPAN_DAYS);
-  const events = await Promise.all(list.slice(0, 15).map(async (it): Promise<LiveEvent> => {
-    const [page, venuePage] = await Promise.all([
-      cachedText(`${AGENDA}/evento/${it.slug}`, 24 * 3600),
-      it.venueSlug ? cachedText(`${AGENDA}/espacios/${it.venueSlug}`, 7 * 24 * 3600) : Promise.resolve(null),
-    ]);
-    const og = (p: string) => page?.match(new RegExp(`<meta[^>]+property="og:${p}"[^>]+content="([^"]*)"`))?.[1];
-    const desc = og('description') ? decode(og('description')!) : undefined;
-    const street = og('street_address') ? decode(og('street_address')!) : undefined;
-    const lat = Number(venuePage?.match(/"latitude":\s*"?(-?\d+\.\d+)/)?.[1]);
-    const lng = Number(venuePage?.match(/"longitude":\s*"?(-?\d+\.\d+)/)?.[1]);
+async function visitaEvents(date: string, from: { lat: number; lng: number }): Promise<LiveEvent[]> {
+  const html = await cachedText(`${VS}/ahora-en-sevilla/`, 3 * 3600);
+  if (!html) return [];
+  const list = parseVisitaList(html).filter((it) => it.start <= date && date <= it.end && happensOn(it.title, date));
+  // Primero lo que es solo ese día o pocos días (conciertos, espectáculos); luego exposiciones y mercadillos.
+  list.sort((a, b) => days(a.start, a.end) - days(b.start, b.end));
+  return Promise.all(list.slice(0, 20).map(async (it): Promise<LiveEvent> => {
+    const page = await cachedText(it.url, 12 * 3600);
+    const desc = page?.match(/evento-descripcion[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    const ticket = page?.match(/class="btn evento-ticket"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="btn evento-ticket"/);
+    const geo = page?.match(/maps\?q=(-?\d+\.\d+),\s*(?:%20)?(-?\d+\.\d+)/);
+    const hora = page ? text(page).match(/Hora:?\s*(\d{1,2})[.:h](\d{2})/i) : null;
+    const lat = geo ? Number(geo[1]) : NaN, lng = geo ? Number(geo[2]) : NaN;
+    const description = desc ? text(desc) : undefined;
     const ev: LiveEvent = {
-      id: `aca-${it.slug}`,
+      id: `vs-${it.slug}`,
       name: it.title,
       date,
-      time: timeFor(it.when, date),
-      description: desc && desc.length > 3 ? desc : undefined,
+      time: hora ? `${hora[1].padStart(2, '0')}:${hora[2]}` : undefined,
+      category: it.category || undefined,
+      description: description && description.length > 3 ? description : undefined,
       image: it.image,
-      url: `${AGENDA}/evento/${it.slug}`,
-      venue: { name: it.venue, address: [street, 'Sevilla'].filter(Boolean).join(', '), lat: Number.isFinite(lat) ? lat : undefined, lng: Number.isFinite(lng) ? lng : undefined },
-      source: 'agenda-andalucia',
+      url: ticket ? decode(ticket[1] || ticket[2]) : it.url,
+      venue: Number.isFinite(lat) || /fibes/i.test(it.category)
+        ? { name: /fibes/i.test(it.category) ? 'FIBES · Palacio de Congresos' : '', lat: Number.isFinite(lat) ? lat : undefined, lng: Number.isFinite(lng) ? lng : undefined }
+        : undefined,
+      source: 'visitasevilla',
     };
     if (Number.isFinite(lat) && Number.isFinite(lng)) ev.distance = estimateDistance(from, { lat, lng });
     return ev;
   }));
-  return events.sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'));
 }
 
 async function ticketmasterEvents(env: Env, date: string, lang: Lang, from: { lat: number; lng: number }): Promise<LiveEvent[]> {
@@ -336,22 +337,21 @@ export async function onRequestGet(context: { request: Request; env: Env; waitUn
 
   // Caché del borde: misma fecha + idioma + apartamento
   const cache = (caches as any).default as Cache;
-  const cacheKey = new Request(`https://cache.local/events/v3/${date}/${lang}/${apartment}`);
+  const cacheKey = new Request(`https://cache.local/events/v4/${date}/${lang}/${apartment}`);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
   const [agenda, tm] = await Promise.all([
-    agendaEvents(date, from).catch(() => [] as LiveEvent[]),
+    visitaEvents(date, from).catch(() => [] as LiveEvent[]),
     ticketmasterEvents(env, date, lang, from).catch(() => [] as LiveEvent[]),
   ]);
-  // Sin duplicados (mismo nombre): manda la Agenda Cultural
+  // Sin duplicados (mismo nombre): manda Visita Sevilla
   const names = new Set(agenda.map((e) => e.name.toLowerCase()));
-  const events = [...agenda, ...tm.filter((e) => !names.has(e.name.toLowerCase()))]
-    .sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'));
+  const events = [...agenda, ...tm.filter((e) => !names.has(e.name.toLowerCase()))];
 
   if (lang !== 'es') await translateEvents(env, events, lang);
 
-  const sources = ['Agenda Cultural de Andalucía', ...(tm.length ? ['Ticketmaster'] : [])].join(' · ');
+  const sources = ['Visita Sevilla', ...(tm.length ? ['Ticketmaster'] : [])].join(' · ');
   const res = json({ configured: true, source: sources, events }, 200, 900);
   waitUntil(cache.put(cacheKey, new Response(res.clone().body, {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${CACHE_SECONDS}` },
