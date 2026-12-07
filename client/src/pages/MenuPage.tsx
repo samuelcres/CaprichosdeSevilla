@@ -22,7 +22,7 @@ export default function MenuPage() {
   const options = [
     { id: 'transport', icon: icons.transport, title: t.menu.transport, description: t.menu.transportDesc },
     { id: 'checkin', icon: icons.checkin, title: t.menu.checkin, description: t.menu.checkinDesc },
-    { id: 'wifi', icon: icons.wifi, title: t.menu.wifi, description: t.menu.wifiDesc },
+    { id: 'wifi', icon: icons.wifi, title: t.menu.wifi, description: apartment === 'quevedo' ? t.menu.wifiDescQuevedo : t.menu.wifiDesc },
     { id: 'tourism', icon: icons.tourism, title: t.menu.tourism, description: t.menu.tourismDesc },
     { id: 'events', icon: icons.events, title: t.menu.events, description: t.menu.eventsDesc },
     { id: 'contact', icon: icons.contact, title: t.menu.contact, description: t.menu.contactDesc },

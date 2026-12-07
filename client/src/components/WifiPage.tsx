@@ -6,7 +6,8 @@ import PageHeader from './PageHeader';
 import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } from 'lucide-react';
 import { AC, WASHER, UI, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
-import { AcPanel, WasherPanel, KitchenPanel, TvPanel } from './ApplianceGuides';
+import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
+import { AcPanel, WasherPanel, KitchenPanel, QuevedoKitchenPanel, TvPanel, qvWasherPhoto, qvWasherPanelPhoto } from './ApplianceGuides';
 import { Apartment, Language } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
 import qrIbarraUrl from '@assets/QR Ibarra_1759701422984.png';
@@ -32,12 +33,16 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
   const { toast } = useToast();
   const U = UI[currentLanguage] || UI.en;
   const has = APARTMENT_APPLIANCES[apartment];
+  const isQv = apartment === 'quevedo';
+  const washerG = isQv ? (QV_WASHER[currentLanguage] || QV_WASHER.en) : (WASHER[currentLanguage] || WASHER.en);
+  const kitchenTab = isQv ? (QV_KITCHEN[currentLanguage] || QV_KITCHEN.en).tab : (KITCHEN[currentLanguage] || KITCHEN.en).tab;
+  const tvG = isQv ? (QV_TV[currentLanguage] || QV_TV.en) : (TV[currentLanguage] || TV.en);
   const tabs = [
     { id: 'wifi' as const, label: U.wifiTab, icon: Wifi },
     ...(has.ac ? [{ id: 'ac' as const, label: (AC[currentLanguage] || AC.en).tab, icon: AirVent }] : []),
-    ...(has.washer ? [{ id: 'washer' as const, label: (WASHER[currentLanguage] || WASHER.en).tab, icon: WashingMachine }] : []),
-    ...(has.kitchen ? [{ id: 'kitchen' as const, label: (KITCHEN[currentLanguage] || KITCHEN.en).tab, icon: CookingPot }] : []),
-    ...(has.tv ? [{ id: 'tv' as const, label: (TV[currentLanguage] || TV.en).tab, icon: Tv }] : []),
+    ...(has.washer ? [{ id: 'washer' as const, label: washerG.tab, icon: WashingMachine }] : []),
+    ...(has.kitchen ? [{ id: 'kitchen' as const, label: kitchenTab, icon: CookingPot }] : []),
+    ...(has.tv ? [{ id: 'tv' as const, label: tvG.tab, icon: Tv }] : []),
     { id: 'router' as const, label: (STAY_HELP[currentLanguage] || STAY_HELP.en).routerTab, icon: RouterIcon },
   ];
 
@@ -146,9 +151,13 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
         {tab === 'wifi' && <IssuesCard apartment={apartment} lang={currentLanguage} />}
 
         {tab === 'ac' && <AcPanel g={AC[currentLanguage] || AC.en} />}
-        {tab === 'washer' && <WasherPanel g={WASHER[currentLanguage] || WASHER.en} />}
-        {tab === 'kitchen' && <KitchenPanel g={KITCHEN[currentLanguage] || KITCHEN.en} />}
-        {tab === 'tv' && <TvPanel g={TV[currentLanguage] || TV.en} />}
+        {tab === 'washer' && (isQv
+          ? <WasherPanel g={washerG} photo={qvWasherPhoto} panelPhoto={qvWasherPanelPhoto} />
+          : <WasherPanel g={washerG} />)}
+        {tab === 'kitchen' && (isQv
+          ? <QuevedoKitchenPanel g={QV_KITCHEN[currentLanguage] || QV_KITCHEN.en} />
+          : <KitchenPanel g={KITCHEN[currentLanguage] || KITCHEN.en} />)}
+        {tab === 'tv' && <TvPanel g={tvG} />}
         {tab === 'router' && <RouterPanel apartment={apartment} lang={currentLanguage} />}
       </div>
     </div>

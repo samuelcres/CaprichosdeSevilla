@@ -8,6 +8,7 @@ import { visitDetails } from '@/lib/visitData';
 import { GUIDE } from '@/lib/guideContent';
 import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
+import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
 import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
 import { ITINERARY_UI, DAYS } from '@/lib/itineraryData';
@@ -174,18 +175,19 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
     const ac: any = AC[lang] ?? AC.es;
     docs.push({ id: 'appliance:ac', section: 'wifi', title: ac.title ?? 'A/C', text: collect(ac).filter((s) => !isUrl(s)).join('. ') });
   }
+  const qv = apartment === 'quevedo';
   if (app?.washer) {
-    const wa: any = WASHER[lang] ?? WASHER.es;
+    const wa: any = qv ? (QV_WASHER[lang] ?? QV_WASHER.es) : (WASHER[lang] ?? WASHER.es);
     docs.push({ id: 'appliance:washer', section: 'wifi', title: wa.title ?? 'Washer', text: collect(wa).filter((s) => !isUrl(s)).join('. ') });
   }
   if (app?.kitchen) {
-    const k: any = KITCHEN[lang] ?? KITCHEN.es;
-    for (const key of ['hob', 'microwave', 'fridge']) {
+    const k: any = qv ? (QV_KITCHEN[lang] ?? QV_KITCHEN.es) : (KITCHEN[lang] ?? KITCHEN.es);
+    for (const key of qv ? ['oven', 'dishwasher', 'fridge'] : ['hob', 'microwave', 'fridge']) {
       docs.push({ id: `appliance:${key}`, section: 'wifi', title: k[key].title, text: collect(k[key]).join('. ') });
     }
   }
   if (app?.tv) {
-    const tv: any = TV[lang] ?? TV.es;
+    const tv: any = qv ? (QV_TV[lang] ?? QV_TV.es) : (TV[lang] ?? TV.es);
     docs.push({ id: 'appliance:tv', section: 'wifi', title: tv.title, text: collect(tv).join('. ') });
   }
 

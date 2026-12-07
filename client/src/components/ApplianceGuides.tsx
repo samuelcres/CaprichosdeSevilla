@@ -7,6 +7,12 @@ import washerPanelPhoto from '@assets/lavadora_botonera_ibarra.webp';
 import hobPhoto from '@assets/vitro_ibarra.webp';
 import microwavePhoto from '@assets/microondas_ibarra.webp';
 import fridgePhoto from '@assets/nevera_ibarra.webp';
+import { QuevedoKitchen } from '@/lib/quevedoGuides';
+import qvOvenPhoto from '@assets/horno_quevedo.webp';
+import qvDishwasherPhoto from '@assets/lavavajillas_quevedo.webp';
+import qvFridgePhoto from '@assets/nevera_quevedo.webp';
+export { default as qvWasherPhoto } from '@assets/lavasecadora_quevedo.webp';
+export { default as qvWasherPanelPhoto } from '@assets/lavasecadora_botonera_quevedo.webp';
 
 const AC_ICONS: Record<AcButton, typeof Power> = {
   power: Power,
@@ -50,12 +56,13 @@ function Alert({ title, text }: { title: string; text: string }) {
   );
 }
 
-function SimpleGuidePanel({ g, photo, id }: { g: SimpleGuide; photo?: string; id: string }) {
+function SimpleGuidePanel({ g, photo, panelPhoto, id }: { g: SimpleGuide; photo?: string; panelPhoto?: string; id: string }) {
   return (
     <div className="space-y-3" data-testid={`guide-${id}`}>
       {photo ? <Photo src={photo} caption={g.model} /> : <p className="text-xs text-muted-foreground px-1">{g.model}</p>}
       {g.alertTitle && g.alert && <Alert title={g.alertTitle} text={g.alert} />}
       <Box title={g.stepsTitle}>
+        {panelPhoto && <img src={panelPhoto} alt={g.stepsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />}
         <ol className="space-y-2">
           {g.steps.map((step, i) => (
             <li key={i} className="flex gap-3 text-sm">
@@ -76,12 +83,34 @@ function SimpleGuidePanel({ g, photo, id }: { g: SimpleGuide; photo?: string; id
   );
 }
 
+interface KitchenItem { id: string; guide: SimpleGuide; photo?: string; panelPhoto?: string }
+
 export function KitchenPanel({ g }: { g: KitchenGuide }) {
-  const items = [
-    { id: 'hob', guide: g.hob, photo: hobPhoto },
-    { id: 'microwave', guide: g.microwave, photo: microwavePhoto },
-    { id: 'fridge', guide: g.fridge, photo: fridgePhoto },
-  ];
+  return (
+    <KitchenItemsPanel
+      items={[
+        { id: 'hob', guide: g.hob, photo: hobPhoto },
+        { id: 'microwave', guide: g.microwave, photo: microwavePhoto },
+        { id: 'fridge', guide: g.fridge, photo: fridgePhoto },
+      ]}
+    />
+  );
+}
+
+// Capricho de Quevedo: horno con microondas, lavavajillas y frigorífico
+export function QuevedoKitchenPanel({ g }: { g: QuevedoKitchen }) {
+  return (
+    <KitchenItemsPanel
+      items={[
+        { id: 'oven', guide: g.oven, photo: qvOvenPhoto },
+        { id: 'dishwasher', guide: g.dishwasher, photo: qvDishwasherPhoto },
+        { id: 'fridge', guide: g.fridge, photo: qvFridgePhoto },
+      ]}
+    />
+  );
+}
+
+function KitchenItemsPanel({ items }: { items: KitchenItem[] }) {
   return (
     <div className="space-y-6" data-testid="panel-kitchen">
       <nav className="flex gap-2 overflow-x-auto pb-1">
@@ -94,7 +123,7 @@ export function KitchenPanel({ g }: { g: KitchenGuide }) {
       {items.map((it) => (
         <section key={it.id} id={`kitchen-${it.id}`} className="space-y-3 scroll-mt-20">
           <h2 className="font-bold text-lg px-1">{it.guide.title}</h2>
-          <SimpleGuidePanel g={it.guide} photo={it.photo} id={it.id} />
+          <SimpleGuidePanel g={it.guide} photo={it.photo} panelPhoto={it.panelPhoto} id={it.id} />
         </section>
       ))}
     </div>
@@ -163,13 +192,13 @@ export function AcPanel({ g }: { g: AcGuide }) {
   );
 }
 
-export function WasherPanel({ g }: { g: WasherGuide }) {
+export function WasherPanel({ g, photo = washerPhoto, panelPhoto = washerPanelPhoto }: { g: WasherGuide; photo?: string; panelPhoto?: string }) {
   return (
     <div className="space-y-3" data-testid="panel-washer">
-      <Photo src={washerPhoto} caption={g.model} />
+      <Photo src={photo} caption={g.model} />
 
       <Box title={g.buttonsTitle}>
-        <img src={washerPanelPhoto} alt={g.buttonsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />
+        <img src={panelPhoto} alt={g.buttonsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />
         <ul className="space-y-2">
           {g.buttons.map((b, i) => (
             <li key={i} className="flex gap-3 text-sm">

@@ -1,7 +1,7 @@
 // Guías rápidas de los aparatos del apartamento (Wi-Fi y Apartamento).
 // Aire acondicionado: mando de pared Midea serie KJR-120.
 // Lavadora: Beko WRV 6611 BWR (resumen del manual del fabricante).
-// Cocina y TV: ver kitchenTvGuides.ts.
+// Cocina y TV: ver kitchenTvGuides.ts. Aparatos de Quevedo: ver quevedoGuides.ts.
 import { Apartment, Language } from '@/lib/i18n';
 
 export type AcButton = 'power' | 'mode' | 'temp' | 'fan' | 'swing' | 'timer';
@@ -53,7 +53,7 @@ export interface UiTexts {
 // Qué aparatos tienen guía en cada apartamento
 export const APARTMENT_APPLIANCES: Record<Apartment, { ac: boolean; washer: boolean; kitchen: boolean; tv: boolean }> = {
   ibarra: { ac: true, washer: true, kitchen: true, tv: true },
-  quevedo: { ac: false, washer: false, kitchen: false, tv: false },
+  quevedo: { ac: false, washer: true, kitchen: true, tv: true },
 };
 
 export const UI: Record<Language, UiTexts> = {
