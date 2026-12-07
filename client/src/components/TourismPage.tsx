@@ -541,10 +541,10 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
       />
 
       <div className="relative z-10 max-w-4xl mx-auto p-4 md:p-6 space-y-6">
-        <div className="grid grid-cols-2 sm:flex gap-1.5 sm:gap-2 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl">
+        <div className="grid grid-cols-6 sm:flex gap-1.5 sm:gap-2 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl">
           <Button
             variant={activeTab === 'restaurants' ? 'default' : 'ghost'}
-            className="w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-3 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('restaurants')}
             data-testid="tab-restaurants"
           >
@@ -553,7 +553,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
           </Button>
           <Button
             variant={activeTab === 'visits' ? 'default' : 'ghost'}
-            className="w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-3 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('visits')}
             data-testid="tab-visits"
           >
@@ -562,7 +562,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
           </Button>
           <Button
             variant={activeTab === 'barrio' ? 'default' : 'ghost'}
-            className="w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('barrio')}
             data-testid="tab-barrio"
           >
@@ -570,24 +570,24 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
             {(BARRIO[currentLanguage] || BARRIO.en).tab}
           </Button>
           <Button
+            variant={activeTab === 'itinerary' ? 'default' : 'ghost'}
+            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            onClick={() => setActiveTab('itinerary')}
+            data-testid="tab-itinerary"
+          >
+            <Route className="!w-8 !h-8 sm:!w-6 sm:!h-6 shrink-0" />
+            {(ITINERARY_UI[currentLanguage] || ITINERARY_UI.en).tab}
+          </Button>
+          <Button
             variant={activeTab === 'activities' ? 'default' : 'ghost'}
-            className="w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
+            className="col-span-2 sm:col-auto w-full sm:flex-1 h-auto min-h-[4.5rem] sm:min-h-12 flex-col sm:flex-row gap-1.5 sm:gap-2 py-2.5 px-1 text-xs sm:text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
             onClick={() => setActiveTab('activities')}
             data-testid="tab-activities"
           >
             <Ticket className="!w-8 !h-8 sm:!w-6 sm:!h-6 shrink-0" />
             {t.tourism.activities}
           </Button>
-          <Button
-            variant={activeTab === 'itinerary' ? 'default' : 'ghost'}
-            className="col-span-2 sm:col-span-1 w-full sm:flex-1 h-auto min-h-12 flex-row gap-2 py-2.5 px-1 text-sm whitespace-normal leading-tight text-center justify-center rounded-lg"
-            onClick={() => setActiveTab('itinerary')}
-            data-testid="tab-itinerary"
-          >
-            <Route className="!w-6 !h-6 shrink-0" />
-            {(ITINERARY_UI[currentLanguage] || ITINERARY_UI.en).tab}
-          </Button>
-        </div>
+          </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-6">
           <div className="hidden">

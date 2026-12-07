@@ -43,7 +43,7 @@ export interface Restaurant extends Place {
 }
 
 const P: Record<string, Place> = {
-  // ───────────── Triana (recomendado en los dos apartamentos) ─────────────
+  // ───────────── Triana (solo en «Toda Sevilla») ─────────────
   tipico: {
     id: 'tipico', name: 'Bar Típico', lat: 37.3837199, lng: -6.0052419, placeId: 'ChIJq6omOWtsEg0RhH4Jd6WTZ-A', priceLevel: 'low', phone: '+34 955 70 49 41',
     desc: T('El bar de tapas típico de Triana, en la calle Pagés del Corro: raciones generosas a muy buen precio y ambiente de barrio. Se pide en barra. Entre semana, de 13:00 a 16:30 y de 20:00 a 0:00; fines de semana, de 13:00 a 0:00. Se llena: mejor llegar pronto.',
@@ -601,13 +601,13 @@ const LOCAL_PHOTOS: Record<string, string> = {
 const LISTS: Record<'ibarra' | 'quevedo', Record<Category, string[]>> = {
   ibarra: {
     breakfast: ['nini', 'baralfalfa', 'moya', 'lamala', 'mokambo', 'casamoreno'],
-    lunch: ['tipico', 'labartola', 'elpasaje', 'casamikva', 'pesciolino', 'columnas', 'ovejas', 'romero'],
+    lunch: ['labartola', 'elpasaje', 'casamikva', 'pesciolino', 'columnas', 'ovejas', 'romero'],
     cafeterias: ['syra', 'bocafloja', 'comissura'],
     dinner: ['abantal', 'mamarracha', 'santelmo', 'malquerer', 'bendala', 'becerrita', 'donaire'],
   },
   quevedo: {
     breakfast: ['cacharreria', 'creme', 'mamaines', 'brunchit', 'muy', 'otto', 'parceria'],
-    lunch: ['tipico', 'alameda', 'sanlorenzo', 'andalusi', 'abaceria', 'rinconcillo', 'contenedor'],
+    lunch: ['alameda', 'sanlorenzo', 'andalusi', 'abaceria', 'rinconcillo', 'contenedor'],
     cafeterias: ['virgen', 'viajero', 'recoveco', 'comissura', 'chia'],
     dinner: ['canabota', 'azzait', 'eslava', 'anarubia', 'templo', 'catalina', 'duo'],
   },
