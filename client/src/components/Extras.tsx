@@ -12,7 +12,7 @@ import { usePlaceInfo } from '@/lib/usePlaceInfo';
 import { Apartment, Language } from '@/lib/i18n';
 import {
   BARRIO, SERVICE_QUERY, ServiceId, HEALTH, HOSPITAL, PHARMACY_24H, PHARMACY_GUARD_URL,
-  TICKETS, TICKET_URLS, ROUTES, ROUTES_UI, WEATHER, REVIEW, REVIEW_LINKS, PLACES_UI, googleReviewUrl,
+  TICKETS, ticketUrl, ROUTES, ROUTES_UI, WEATHER, REVIEW, REVIEW_LINKS, PLACES_UI, googleReviewUrl,
 } from '@/lib/extrasI18n';
 
 const COORDS: Record<Apartment, { lat: number; lng: number }> = {
@@ -256,8 +256,8 @@ export function TicketsAndWalks({ apartment, lang }: { apartment: Apartment; lan
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <a href={TICKET_URLS.alcazar} target="_blank" rel="noopener noreferrer" className={btnPrimary}>{T.alcazar}</a>
-          <a href={TICKET_URLS.cathedral} target="_blank" rel="noopener noreferrer" className={btnPrimary}>{T.cathedral}</a>
+          <a href={ticketUrl('alcazar', lang)} target="_blank" rel="noopener noreferrer" className={btnPrimary}>{T.alcazar}</a>
+          <a href={ticketUrl('cathedral', lang)} target="_blank" rel="noopener noreferrer" className={btnPrimary}>{T.cathedral}</a>
         </div>
       </section>
 

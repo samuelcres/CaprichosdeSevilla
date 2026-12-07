@@ -130,7 +130,16 @@ export const TICKETS: L6<{ title: string; text: string; alcazar: string; cathedr
   it: { title: 'Prenota in anticipo', text: 'L’Alcázar e la Cattedrale vanno spesso esauriti, soprattutto in alta stagione. Acquista solo sui siti ufficiali.', alcazar: 'Real Alcázar', cathedral: 'Cattedrale e Giralda' },
   zh: { title: '提前预订', text: '王宫和大教堂门票经常售罄，旺季尤甚。请只在官方网站购票。', alcazar: '塞维利亚王宫', cathedral: '大教堂与吉拉尔达塔' },
 };
-export const TICKET_URLS = { alcazar: 'https://www.alcazarsevilla.org/', cathedral: 'https://www.catedraldesevilla.es/' };
+// Webs oficiales de reserva (indicadas por Samuel). La de la Catedral tiene español (raíz), /en/, /fr/ e /it/;
+// para alemán y chino se usa la inglesa. La del Alcázar elige el idioma dentro de la propia página.
+export const TICKET_URLS = { alcazar: 'https://alcazarsevilla.org/prepara-la-visita/', cathedral: 'https://catedraldesevilla.servitickets.es/' };
+export function ticketUrl(kind: 'alcazar' | 'cathedral', lang: string): string {
+  if (kind === 'alcazar') return TICKET_URLS.alcazar;
+  const l = lang === 'es' ? '' : ['en', 'fr', 'it'].includes(lang) ? `${lang}/` : 'en/';
+  return `${TICKET_URLS.cathedral}${l}`;
+}
+/** Si la web es la de reservas de la Catedral, la devuelve en el idioma del huésped. */
+export const localizeTicketUrl = (url: string, lang: string) => (url.startsWith(TICKET_URLS.cathedral) ? ticketUrl('cathedral', lang) : url);
 
 export interface WalkRoute { id: string; stops: string[]; km: string; hours: string; title: L6<string>; text: L6<string> }
 

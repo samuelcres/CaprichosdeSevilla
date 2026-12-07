@@ -37,7 +37,7 @@ export const visitDetails: Visit[] = [
     price: '€12', 
     photo: '@assets/Catedral de Sevilla y Giralda _1760287285953.jpeg', 
     mapsUrl: 'https://maps.google.com/?q=Catedral+de+Sevilla', 
-    website: 'https://www.catedraldesevilla.es', 
+    website: 'https://catedraldesevilla.servitickets.es/', 
     phone: '+34 954 214 971' 
   },
   { 
@@ -49,7 +49,7 @@ export const visitDetails: Visit[] = [
     price: '€14.50', 
     photo: '@assets/real_alcazar_sevilla_1760287300284.jpeg', 
     mapsUrl: 'https://maps.google.com/?q=Real+Alcazar+Sevilla', 
-    website: 'https://www.alcazarsevilla.org', 
+    website: 'https://alcazarsevilla.org/prepara-la-visita/', 
     phone: '+34 954 502 324' 
   },
   { 

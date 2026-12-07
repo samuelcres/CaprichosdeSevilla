@@ -20,7 +20,7 @@ const PlacesMap = lazy(() => import('./PlacesMap'));
 import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
 import FastFoodCard, { fastFoodLabels } from './FastFoodCard';
 import { TicketsAndWalks, BarrioPanel } from './Extras';
-import { BARRIO } from '@/lib/extrasI18n';
+import { BARRIO, localizeTicketUrl } from '@/lib/extrasI18n';
 import { usePlaceInfo, placeQuery } from '@/lib/usePlaceInfo';
 import { LiveBadges, GoogleCredit } from './PlaceLive';
 import { visitCategoryIds, visitDetails, Visit } from '@/lib/visitData';
@@ -202,7 +202,7 @@ function VisitCard({ visitData, visitInfo, index, categoryId, apartment, lang, t
   const image = getImage(visitData.photo) || live?.photo;
   const phone = visitData.phone || live?.phone;
   const mapsUrl = live?.mapsUrl || visitData.mapsUrl;
-  const website = visitData.website || live?.website;
+  const website = visitData.website ? localizeTicketUrl(visitData.website, lang) : live?.website;
   return (
     <Card 
         className={`overflow-hidden ${live?.status === 'CLOSED_PERMANENTLY' ? 'opacity-60' : ''}`}
