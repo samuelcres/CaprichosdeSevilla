@@ -7,7 +7,11 @@ import washerPanelPhoto from '@assets/lavadora_botonera_ibarra.webp';
 import hobPhoto from '@assets/vitro_ibarra.webp';
 import microwavePhoto from '@assets/microondas_ibarra.webp';
 import fridgePhoto from '@assets/nevera_ibarra.webp';
-import { QuevedoKitchen } from '@/lib/quevedoGuides';
+import { QuevedoKitchen, QuevedoControls, ControlMapText, QV_CONTROL_MARKERS } from '@/lib/quevedoGuides';
+import qvWasherKeysPhoto from '@assets/mandos_lavadora_quevedo.webp';
+import qvWasherDialPhoto from '@assets/mando_programas_lavadora_quevedo.webp';
+import qvOvenControlsPhoto from '@assets/mandos_horno_quevedo.webp';
+import qvDishwasherControlsPhoto from '@assets/mandos_lavavajillas_quevedo.webp';
 import qvOvenPhoto from '@assets/horno_quevedo.webp';
 import qvDishwasherPhoto from '@assets/lavavajillas_quevedo.webp';
 import qvFridgePhoto from '@assets/nevera_quevedo.webp';
@@ -57,11 +61,58 @@ function Alert({ title, text }: { title: string; text: string }) {
   );
 }
 
-function SimpleGuidePanel({ g, photo, panelPhoto, id }: { g: SimpleGuide; photo?: string; panelPhoto?: string; id: string }) {
+// Foto ampliada de un panel con números encima de cada tecla o mando y su explicación debajo
+function ControlMap({ src, markers, text, hint, footer }: {
+  src: string;
+  markers: readonly (readonly [number, number])[];
+  text: ControlMapText;
+  hint?: string;
+  footer?: string;
+}) {
+  return (
+    <Box title={text.title}>
+      {hint && <p className="text-xs text-muted-foreground -mt-1">{hint}</p>}
+      <div className="relative rounded-xl overflow-hidden">
+        <img src={src} alt={text.title} loading="lazy" className="w-full h-auto block" />
+        {markers.map(([x, y], i) => (
+          <span
+            key={i}
+            aria-hidden
+            className="absolute -translate-x-1/2 -translate-y-1/2 w-[22px] h-[22px] rounded-full bg-[#d66e14] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-white shadow"
+            style={{ left: `${x}%`, top: `${y}%` }}
+          >
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <ol className="space-y-2 pt-1">
+        {text.items.map((item, i) => (
+          <li key={i} className="flex gap-3 text-sm">
+            <span className="shrink-0 w-6 h-6 rounded-full bg-[#d66e14] text-white text-xs font-bold flex items-center justify-center">{i + 1}</span>
+            <span className="leading-snug pt-0.5">{item}</span>
+          </li>
+        ))}
+      </ol>
+      {footer && <p className="text-sm text-muted-foreground leading-snug border-t border-border pt-2">{footer}</p>}
+    </Box>
+  );
+}
+
+export function QvWasherControls({ c }: { c: QuevedoControls }) {
+  return (
+    <>
+      <ControlMap src={qvWasherKeysPhoto} markers={QV_CONTROL_MARKERS.washerKeys} text={c.washerKeys} hint={c.hint} />
+      <ControlMap src={qvWasherDialPhoto} markers={QV_CONTROL_MARKERS.washerDial} text={c.washerDial} />
+    </>
+  );
+}
+
+function SimpleGuidePanel({ g, photo, panelPhoto, id, controls }: { g: SimpleGuide; photo?: string; panelPhoto?: string; id: string; controls?: React.ReactNode }) {
   return (
     <div className="space-y-3" data-testid={`guide-${id}`}>
       {photo ? <Photo src={photo} caption={g.model} /> : <p className="text-xs text-muted-foreground px-1">{g.model}</p>}
       {g.alertTitle && g.alert && <Alert title={g.alertTitle} text={g.alert} />}
+      {controls}
       <Box title={g.stepsTitle}>
         {panelPhoto && <img src={panelPhoto} alt={g.stepsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />}
         <ol className="space-y-2">
@@ -84,7 +135,7 @@ function SimpleGuidePanel({ g, photo, panelPhoto, id }: { g: SimpleGuide; photo?
   );
 }
 
-interface KitchenItem { id: string; guide: SimpleGuide; photo?: string; panelPhoto?: string }
+interface KitchenItem { id: string; guide: SimpleGuide; photo?: string; panelPhoto?: string; controls?: React.ReactNode }
 
 export function KitchenPanel({ g }: { g: KitchenGuide }) {
   return (
@@ -99,12 +150,18 @@ export function KitchenPanel({ g }: { g: KitchenGuide }) {
 }
 
 // Capricho de Quevedo: horno con microondas, lavavajillas y frigorífico
-export function QuevedoKitchenPanel({ g }: { g: QuevedoKitchen }) {
+export function QuevedoKitchenPanel({ g, c }: { g: QuevedoKitchen; c: QuevedoControls }) {
   return (
     <KitchenItemsPanel
       items={[
-        { id: 'oven', guide: g.oven, photo: qvOvenPhoto },
-        { id: 'dishwasher', guide: g.dishwasher, photo: qvDishwasherPhoto },
+        {
+          id: 'oven', guide: g.oven, photo: qvOvenPhoto,
+          controls: <ControlMap src={qvOvenControlsPhoto} markers={QV_CONTROL_MARKERS.oven} text={c.oven} hint={c.hint} />,
+        },
+        {
+          id: 'dishwasher', guide: g.dishwasher, photo: qvDishwasherPhoto,
+          controls: <ControlMap src={qvDishwasherControlsPhoto} markers={QV_CONTROL_MARKERS.dishwasher} text={c.dishwasher} hint={c.hint} footer={c.dishwasherPrograms} />,
+        },
         { id: 'fridge', guide: g.fridge, photo: qvFridgePhoto },
       ]}
     />
@@ -124,7 +181,7 @@ function KitchenItemsPanel({ items }: { items: KitchenItem[] }) {
       {items.map((it) => (
         <section key={it.id} id={`kitchen-${it.id}`} className="space-y-3 scroll-mt-20">
           <h2 className="font-bold text-lg px-1">{it.guide.title}</h2>
-          <SimpleGuidePanel g={it.guide} photo={it.photo} panelPhoto={it.panelPhoto} id={it.id} />
+          <SimpleGuidePanel g={it.guide} photo={it.photo} panelPhoto={it.panelPhoto} id={it.id} controls={it.controls} />
         </section>
       ))}
     </div>
@@ -193,12 +250,12 @@ export function AcPanel({ g }: { g: AcGuide }) {
   );
 }
 
-export function WasherPanel({ g, photo = washerPhoto, panelPhoto = washerPanelPhoto }: { g: WasherGuide; photo?: string; panelPhoto?: string }) {
+export function WasherPanel({ g, photo = washerPhoto, panelPhoto = washerPanelPhoto, controls }: { g: WasherGuide; photo?: string; panelPhoto?: string; controls?: React.ReactNode }) {
   return (
     <div className="space-y-3" data-testid="panel-washer">
       <Photo src={photo} caption={g.model} />
 
-      <Box title={g.buttonsTitle}>
+      {controls ?? <Box title={g.buttonsTitle}>
         <img src={panelPhoto} alt={g.buttonsTitle} loading="lazy" className="w-full h-auto rounded-xl mb-3" />
         <ul className="space-y-2">
           {g.buttons.map((b, i) => (
@@ -208,7 +265,7 @@ export function WasherPanel({ g, photo = washerPhoto, panelPhoto = washerPanelPh
             </li>
           ))}
         </ul>
-      </Box>
+      </Box>}
 
       <Box title={g.stepsTitle}>
         <ol className="space-y-2">

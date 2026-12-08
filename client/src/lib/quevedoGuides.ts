@@ -314,7 +314,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         'Horno o grill: gira el mando izquierdo F hasta la función (aire caliente, grill…), toca 🌡 y gira el mando derecho para la temperatura, toca 🌡 otra vez, pon el tiempo con el mando y toca ▶‖.',
         'La tecla ⟲ (centro izquierda) es el precalentamiento rápido; suena un aviso cuando el horno está listo.',
         'Para pausar, toca ▶‖ o abre la puerta. Para pararlo del todo, toca ⏻ (abajo a la izquierda).',
-        'Si aparece un candado, está el bloqueo infantil: mantén pulsadas unos 3 segundos las dos teclas que une la línea del candado.',
+        'Si aparece un candado, está el bloqueo infantil: mantén pulsadas a la vez ◷ y ▶‖ unos 3 segundos.',
         'El ventilador sigue funcionando un rato al terminar: es normal.',
       ],
     },
@@ -377,7 +377,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         'Oven or grill: turn the left knob F to the function (hot air, grill…), touch 🌡 and turn the right knob for the temperature, touch 🌡 again, set the time with the knob and touch ▶‖.',
         'The ⟲ key (middle left) is rapid preheat; a beep tells you when the oven is ready.',
         'To pause, touch ▶‖ or open the door. To stop completely, touch ⏻ (bottom left).',
-        'If a padlock appears, the child lock is on: hold the two keys joined by the padlock line for about 3 seconds.',
+        'If a padlock appears, the child lock is on: hold ◷ and ▶‖ together for about 3 seconds.',
         'The fan keeps running for a while after cooking: this is normal.',
       ],
     },
@@ -440,7 +440,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         'Four ou gril : tournez le bouton gauche F sur la fonction (chaleur tournante, gril…), touchez 🌡, réglez la température avec le bouton droit, touchez 🌡 à nouveau, réglez la durée et touchez ▶‖.',
         'La touche ⟲ (milieu gauche) est le préchauffage rapide ; un bip indique que le four est prêt.',
         'Pause : touchez ▶‖ ou ouvrez la porte. Arrêt complet : touchez ⏻ (en bas à gauche).',
-        'Si un cadenas apparaît, la sécurité enfants est active : maintenez env. 3 secondes les deux touches reliées par la ligne du cadenas.',
+        'Si un cadenas apparaît, la sécurité enfants est active : maintenez ◷ et ▶‖ ensemble env. 3 secondes.',
         'Le ventilateur continue un moment après la cuisson : c’est normal.',
       ],
     },
@@ -503,7 +503,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         'Backofen oder Grill: linken Knopf F auf die Funktion (Heißluft, Grill …) drehen, 🌡 berühren, mit dem rechten Knopf die Temperatur wählen, 🌡 erneut berühren, Zeit einstellen und ▶‖ berühren.',
         'Die Taste ⟲ (Mitte links) ist das Schnellaufheizen; ein Signalton meldet, wenn der Ofen bereit ist.',
         'Pause: ▶‖ berühren oder die Tür öffnen. Ganz ausschalten: ⏻ (unten links).',
-        'Erscheint ein Schloss, ist die Kindersicherung aktiv: die beiden durch die Schlosslinie verbundenen Tasten ca. 3 Sekunden halten.',
+        'Erscheint ein Schloss, ist die Kindersicherung aktiv: ◷ und ▶‖ ca. 3 Sekunden gemeinsam halten.',
         'Der Lüfter läuft nach dem Garen noch eine Weile: das ist normal.',
       ],
     },
@@ -566,7 +566,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         'Forno o grill: gira la manopola sinistra F sulla funzione (aria calda, grill…), tocca 🌡, imposta la temperatura con la manopola destra, tocca di nuovo 🌡, imposta il tempo e tocca ▶‖.',
         'Il tasto ⟲ (centro sinistra) è il preriscaldamento rapido; un segnale avvisa quando il forno è pronto.',
         'Pausa: tocca ▶‖ o apri la porta. Spegnimento completo: tocca ⏻ (in basso a sinistra).',
-        'Se compare un lucchetto, è attivo il blocco bambini: tieni premuti per circa 3 secondi i due tasti uniti dalla linea del lucchetto.',
+        'Se compare un lucchetto, è attivo il blocco bambini: tieni premuti insieme ◷ e ▶‖ per circa 3 secondi.',
         'La ventola continua a girare per un po’ dopo la cottura: è normale.',
       ],
     },
@@ -629,7 +629,7 @@ export const QV_KITCHEN: Record<Language, QuevedoKitchen> = {
         '烤箱或烧烤：把左侧旋钮 F 转到所需功能（热风、烧烤…），按 🌡，用右侧旋钮调温度，再按 🌡，设置时间后按 ▶‖。',
         '⟲ 键（左侧中间）为快速预热；预热完成会有提示音。',
         '暂停：按 ▶‖ 或打开门。完全停止：按 ⏻（左下）。',
-        '如出现锁形图标，说明童锁已开启：同时按住锁形连线所连的两个键约 3 秒。',
+        '如出现锁形图标，说明童锁已开启：同时按住 ◷ 和 ▶‖ 约 3 秒。',
         '烹饪结束后风扇还会运转一段时间，属正常现象。',
       ],
     },
@@ -783,5 +783,343 @@ export const QV_TV: Record<Language, TvGuide> = {
       '请勿重新搜台或删除频道：如有问题，请通过 WhatsApp 联系我们。',
       '如果屏幕一直黑屏，请把遥控器对准电视，或关机后重新开机。',
     ],
+  },
+};
+
+// ── Mapas de mandos: fotos ampliadas con números y su explicación ──
+// Las posiciones (en %) de cada número sobre la foto no dependen del idioma.
+export const QV_CONTROL_MARKERS = {
+  washerKeys: [[11.3, 75], [25.1, 75], [37.1, 75], [50, 75], [62.4, 75], [74.9, 75], [92.2, 75]],
+  washerDial: [[50, 52], [40, 5], [59, 46], [24, 38], [60, 64], [35, 84]],
+  oven: [[14.4, 28.8], [35.2, 13.9], [35.2, 26.2], [35.2, 38.3], [86.4, 39.7], [45.5, 65.1], [45.5, 77], [45.5, 89.1], [65.9, 79.6]],
+  dishwasher: [[7, 8.5], [31.2, 6.3], [67.5, 6.3], [3, 45.9], [22.4, 45.9], [41.1, 45.9]],
+} as const;
+
+export interface ControlMapText {
+  title: string;
+  items: string[];
+}
+
+export interface QuevedoControls {
+  hint: string;
+  washerKeys: ControlMapText;
+  washerDial: ControlMapText;
+  oven: ControlMapText;
+  dishwasher: ControlMapText;
+  dishwasherPrograms: string;
+}
+
+export const QV_CONTROLS: Record<Language, QuevedoControls> = {
+  es: {
+    hint: 'Cada número de la foto corresponde a su explicación.',
+    washerKeys: {
+      title: 'Teclas de la lavadora',
+      items: [
+        'Temperatura 🌡: cambia los grados del lavado (se ven a la izquierda de la pantalla).',
+        'Centrifugado ◎: cambia las revoluciones o lo quita. Pulsando 1 y 2 a la vez unos segundos se bloquean las teclas (sale una llave).',
+        'Rápido / Manchas: acorta el programa o refuerza el lavado contra las manchas.',
+        'Inicio diferido ◷: para que el lavado empiece más tarde.',
+        'Secado (camiseta con sol): cada pulsación cambia el secado, por tiempo (30′, 60′, 90′, 120′) o por nivel (plancha, percha, armario). Se ve a la derecha de la pantalla.',
+        'Options: «Pre» es prelavado; también otras opciones extra.',
+        'Inicio / pausa ▶‖: arranca el programa elegido o lo pausa.',
+      ],
+    },
+    washerDial: {
+      title: 'Mando de programas',
+      items: [
+        'Gira el mando hasta el programa que quieras.',
+        'OFF: apagada.',
+        '14′ · 30′ · 44′: lavados rápidos para poca ropa poco sucia.',
+        'ECO 40-60: el que menos gasta (tarda unas 3,5 h).',
+        '59′ con mariposa: delicados.',
+        'Símbolos con sol ☀ (abajo): solo secado (algodón, lana, sintéticos).',
+      ],
+    },
+    oven: {
+      title: 'Mandos del horno-microondas',
+      items: [
+        'Mando F (izquierdo): elige la función: microondas, grill, aire caliente o combinadas.',
+        'Tecla ≋: microondas. Con el horno apagado, tócala para elegir potencia (empieza en 900 W).',
+        'Tecla ⟲: precalentamiento rápido del horno.',
+        'Tecla ⏻: encender, apagar o cancelar.',
+        'Pantalla: hora, tiempo, potencia y temperatura.',
+        'Tecla 🌡: temperatura del horno.',
+        'Tecla ◷: reloj y temporizador.',
+        'Tecla ▶‖: empezar o pausar. Si mantienes ◷ y ▶‖ a la vez unos 3 s se pone o se quita el bloqueo infantil (candado).',
+        'Mando ‹› (derecho): sube o baja el tiempo, la potencia y la temperatura.',
+      ],
+    },
+    dishwasher: {
+      title: 'Botones del lavavajillas',
+      items: [
+        '⏻: encender o apagar.',
+        'P: cambia de programa; se enciende su número en la fila de abajo.',
+        'Pantalla: tiempo que falta y avisos.',
+        'MULTIZONE: lava solo una cesta cuando hay poca vajilla.',
+        'Inicio diferido ◷: retrasa el comienzo unas horas.',
+        '▶‖: empezar. Mantenlo pulsado 3 s para cancelar (el símbolo «3″» de al lado).',
+      ],
+    },
+    dishwasherPrograms: 'Programas (números de la fila de abajo): 1 Eco 50° · 2 6th Sense automático · 3 Intensivo 65° (ollas) · 4 Cristal 45° · 5 Rápido 50° · 6 Prelavado.',
+  },
+  en: {
+    hint: 'Each number on the photo matches its explanation.',
+    washerKeys: {
+      title: 'Washing machine keys',
+      items: [
+        'Temperature 🌡: changes the wash temperature (shown on the left of the display).',
+        'Spin ◎: changes the spin speed or turns it off. Holding 1 and 2 together for a few seconds locks the keys (a key symbol appears).',
+        'Rapid / Stains: shortens the programme or boosts the wash against stains.',
+        'Delay start ◷: makes the wash start later.',
+        'Drying (T-shirt with sun): each press changes the drying, by time (30′, 60′, 90′, 120′) or by level (iron, hanger, cupboard). Shown on the right of the display.',
+        'Options: “Pre” is prewash, plus other extra options.',
+        'Start / pause ▶‖: starts or pauses the chosen programme.',
+      ],
+    },
+    washerDial: {
+      title: 'Programme dial',
+      items: [
+        'Turn the dial to the programme you want.',
+        'OFF: switched off.',
+        '14′ · 30′ · 44′: quick washes for small, lightly soiled loads.',
+        'ECO 40-60: the most efficient (takes about 3.5 h).',
+        '59′ with butterfly: delicates.',
+        'Symbols with a sun ☀ (bottom): drying only (cotton, wool, synthetics).',
+      ],
+    },
+    oven: {
+      title: 'Oven-microwave controls',
+      items: [
+        'F knob (left): chooses the function: microwave, grill, hot air or combined.',
+        '≋ key: microwave. With the oven off, touch it to choose the power (starts at 900 W).',
+        '⟲ key: rapid oven preheat.',
+        '⏻ key: on, off or cancel.',
+        'Display: time of day, cooking time, power and temperature.',
+        '🌡 key: oven temperature.',
+        '◷ key: clock and timer.',
+        '▶‖ key: start or pause. Holding ◷ and ▶‖ together for about 3 s turns the child lock (padlock) on or off.',
+        '‹› knob (right): raises or lowers time, power and temperature.',
+      ],
+    },
+    dishwasher: {
+      title: 'Dishwasher buttons',
+      items: [
+        '⏻: on or off.',
+        'P: changes programme; its number lights up in the row below.',
+        'Display: time remaining and alerts.',
+        'MULTIZONE: washes only one basket when there are few dishes.',
+        'Delay start ◷: delays the start by a few hours.',
+        '▶‖: start. Hold for 3 s to cancel (the “3″” symbol next to it).',
+      ],
+    },
+    dishwasherPrograms: 'Programmes (numbers in the lower row): 1 Eco 50° · 2 6th Sense automatic · 3 Intensive 65° (pots) · 4 Glass 45° · 5 Quick 50° · 6 Prewash.',
+  },
+  fr: {
+    hint: 'Chaque numéro de la photo correspond à son explication.',
+    washerKeys: {
+      title: 'Touches du lave-linge',
+      items: [
+        'Température 🌡 : modifie la température (affichée à gauche de l’écran).',
+        'Essorage ◎ : modifie la vitesse ou le supprime. Maintenir 1 et 2 ensemble quelques secondes verrouille les touches (une clé s’affiche).',
+        'Rapide / Taches : raccourcit le programme ou renforce le lavage contre les taches.',
+        'Départ différé ◷ : le lavage commence plus tard.',
+        'Séchage (t-shirt avec soleil) : chaque appui change le séchage, à la durée (30′, 60′, 90′, 120′) ou au niveau (repassage, cintre, armoire). Affiché à droite de l’écran.',
+        'Options : « Pre » = prélavage, et d’autres options.',
+        'Départ / pause ▶‖ : lance ou met en pause le programme choisi.',
+      ],
+    },
+    washerDial: {
+      title: 'Sélecteur de programmes',
+      items: [
+        'Tournez le sélecteur jusqu’au programme voulu.',
+        'OFF : éteint.',
+        '14′ · 30′ · 44′ : lavages rapides pour petites charges peu sales.',
+        'ECO 40-60 : le plus économe (env. 3 h 30).',
+        '59′ avec papillon : délicat.',
+        'Symboles avec soleil ☀ (en bas) : séchage seul (coton, laine, synthétique).',
+      ],
+    },
+    oven: {
+      title: 'Commandes du four micro-ondes',
+      items: [
+        'Bouton F (gauche) : choisit la fonction : micro-ondes, gril, chaleur tournante ou combinée.',
+        'Touche ≋ : micro-ondes. Four éteint, touchez-la pour choisir la puissance (900 W au départ).',
+        'Touche ⟲ : préchauffage rapide.',
+        'Touche ⏻ : allumer, éteindre ou annuler.',
+        'Écran : heure, durée, puissance et température.',
+        'Touche 🌡 : température du four.',
+        'Touche ◷ : horloge et minuterie.',
+        'Touche ▶‖ : démarrer ou pause. Maintenir ◷ et ▶‖ ensemble env. 3 s active ou désactive la sécurité enfants (cadenas).',
+        'Bouton ‹› (droit) : augmente ou diminue durée, puissance et température.',
+      ],
+    },
+    dishwasher: {
+      title: 'Touches du lave-vaisselle',
+      items: [
+        '⏻ : allumer ou éteindre.',
+        'P : change de programme ; son numéro s’allume dans la rangée du bas.',
+        'Écran : temps restant et alertes.',
+        'MULTIZONE : lave un seul panier quand il y a peu de vaisselle.',
+        'Départ différé ◷ : retarde le démarrage de quelques heures.',
+        '▶‖ : démarrer. Maintenir 3 s pour annuler (symbole « 3″ » à côté).',
+      ],
+    },
+    dishwasherPrograms: 'Programmes (numéros de la rangée du bas) : 1 Eco 50° · 2 6th Sense automatique · 3 Intensif 65° (casseroles) · 4 Verres 45° · 5 Rapide 50° · 6 Prélavage.',
+  },
+  de: {
+    hint: 'Jede Zahl auf dem Foto gehört zu ihrer Erklärung.',
+    washerKeys: {
+      title: 'Tasten der Waschmaschine',
+      items: [
+        'Temperatur 🌡: ändert die Waschtemperatur (links im Display).',
+        'Schleudern ◎: ändert die Drehzahl oder schaltet es ab. 1 und 2 einige Sekunden gemeinsam halten sperrt die Tasten (Schlüsselsymbol).',
+        'Schnell / Flecken: verkürzt das Programm oder verstärkt die Fleckenbehandlung.',
+        'Startzeitvorwahl ◷: die Wäsche startet später.',
+        'Trocknen (T-Shirt mit Sonne): jeder Druck ändert das Trocknen, nach Zeit (30′, 60′, 90′, 120′) oder Stufe (bügeln, Bügel, Schrank). Rechts im Display.',
+        'Options: „Pre“ = Vorwäsche, dazu weitere Optionen.',
+        'Start / Pause ▶‖: startet oder pausiert das gewählte Programm.',
+      ],
+    },
+    washerDial: {
+      title: 'Programmwähler',
+      items: [
+        'Den Wähler auf das gewünschte Programm drehen.',
+        'OFF: aus.',
+        '14′ · 30′ · 44′: Schnellwäsche für kleine, leicht verschmutzte Mengen.',
+        'ECO 40-60: das sparsamste (ca. 3,5 h).',
+        '59′ mit Schmetterling: Feinwäsche.',
+        'Symbole mit Sonne ☀ (unten): nur Trocknen (Baumwolle, Wolle, Synthetik).',
+      ],
+    },
+    oven: {
+      title: 'Bedienung Backofen-Mikrowelle',
+      items: [
+        'Knopf F (links): wählt die Funktion: Mikrowelle, Grill, Heißluft oder kombiniert.',
+        'Taste ≋: Mikrowelle. Bei ausgeschaltetem Gerät berühren, um die Leistung zu wählen (Start bei 900 W).',
+        'Taste ⟲: Schnellaufheizen.',
+        'Taste ⏻: ein, aus oder abbrechen.',
+        'Display: Uhrzeit, Garzeit, Leistung und Temperatur.',
+        'Taste 🌡: Ofentemperatur.',
+        'Taste ◷: Uhr und Timer.',
+        'Taste ▶‖: Start oder Pause. ◷ und ▶‖ ca. 3 s gemeinsam halten schaltet die Kindersicherung (Schloss) ein oder aus.',
+        'Knopf ‹› (rechts): erhöht oder senkt Zeit, Leistung und Temperatur.',
+      ],
+    },
+    dishwasher: {
+      title: 'Tasten des Geschirrspülers',
+      items: [
+        '⏻: ein oder aus.',
+        'P: wechselt das Programm; seine Nummer leuchtet in der unteren Reihe.',
+        'Display: Restzeit und Hinweise.',
+        'MULTIZONE: spült nur einen Korb bei wenig Geschirr.',
+        'Startzeitvorwahl ◷: verschiebt den Start um einige Stunden.',
+        '▶‖: Start. 3 s halten zum Abbrechen (Symbol „3″“ daneben).',
+      ],
+    },
+    dishwasherPrograms: 'Programme (Nummern in der unteren Reihe): 1 Eco 50° · 2 6th Sense Automatik · 3 Intensiv 65° (Töpfe) · 4 Glas 45° · 5 Schnell 50° · 6 Vorspülen.',
+  },
+  it: {
+    hint: 'Ogni numero sulla foto corrisponde alla sua spiegazione.',
+    washerKeys: {
+      title: 'Tasti della lavatrice',
+      items: [
+        'Temperatura 🌡: cambia i gradi del lavaggio (a sinistra del display).',
+        'Centrifuga ◎: cambia i giri o la esclude. Tenendo premuti 1 e 2 insieme per qualche secondo si bloccano i tasti (compare una chiave).',
+        'Rapido / Macchie: accorcia il programma o rinforza il lavaggio contro le macchie.',
+        'Partenza ritardata ◷: il lavaggio parte più tardi.',
+        'Asciugatura (maglietta con sole): ogni pressione cambia l’asciugatura, a tempo (30′, 60′, 90′, 120′) o per livello (stiro, gruccia, armadio). A destra del display.',
+        'Options: «Pre» è il prelavaggio, più altre opzioni.',
+        'Avvio / pausa ▶‖: avvia o mette in pausa il programma scelto.',
+      ],
+    },
+    washerDial: {
+      title: 'Manopola dei programmi',
+      items: [
+        'Gira la manopola fino al programma che vuoi.',
+        'OFF: spenta.',
+        '14′ · 30′ · 44′: lavaggi rapidi per pochi capi poco sporchi.',
+        'ECO 40-60: il più efficiente (circa 3,5 h).',
+        '59′ con farfalla: delicati.',
+        'Simboli con sole ☀ (in basso): solo asciugatura (cotone, lana, sintetici).',
+      ],
+    },
+    oven: {
+      title: 'Comandi del forno-microonde',
+      items: [
+        'Manopola F (sinistra): sceglie la funzione: microonde, grill, aria calda o combinate.',
+        'Tasto ≋: microonde. A forno spento, toccalo per scegliere la potenza (parte da 900 W).',
+        'Tasto ⟲: preriscaldamento rapido.',
+        'Tasto ⏻: accendere, spegnere o annullare.',
+        'Display: ora, tempo, potenza e temperatura.',
+        'Tasto 🌡: temperatura del forno.',
+        'Tasto ◷: orologio e timer.',
+        'Tasto ▶‖: avvio o pausa. Tenendo premuti ◷ e ▶‖ insieme per circa 3 s si attiva o disattiva il blocco bambini (lucchetto).',
+        'Manopola ‹› (destra): aumenta o diminuisce tempo, potenza e temperatura.',
+      ],
+    },
+    dishwasher: {
+      title: 'Tasti della lavastoviglie',
+      items: [
+        '⏻: accendere o spegnere.',
+        'P: cambia programma; il suo numero si accende nella riga in basso.',
+        'Display: tempo residuo e avvisi.',
+        'MULTIZONE: lava un solo cesto quando ci sono poche stoviglie.',
+        'Partenza ritardata ◷: posticipa l’avvio di alcune ore.',
+        '▶‖: avvio. Tienilo premuto 3 s per annullare (simbolo «3″» accanto).',
+      ],
+    },
+    dishwasherPrograms: 'Programmi (numeri nella riga in basso): 1 Eco 50° · 2 6th Sense automatico · 3 Intensivo 65° (pentole) · 4 Cristalli 45° · 5 Rapido 50° · 6 Prelavaggio.',
+  },
+  zh: {
+    hint: '照片上的每个数字对应下面的说明。',
+    washerKeys: {
+      title: '洗衣机按键',
+      items: [
+        '温度 🌡：调整洗涤温度（显示在屏幕左侧）。',
+        '脱水 ◎：调整转速或取消脱水。同时按住 1 和 2 几秒可锁定按键（出现钥匙图标）。',
+        '快速 / 去渍：缩短程序或加强去渍。',
+        '预约 ◷：让洗涤稍后开始。',
+        '烘干（带太阳的T恤）：每按一次改变烘干方式，按时间（30′、60′、90′、120′）或干燥程度（待熨、挂衣、入柜）。显示在屏幕右侧。',
+        'Options：“Pre”为预洗，另有其他选项。',
+        '开始 / 暂停 ▶‖：启动或暂停所选程序。',
+      ],
+    },
+    washerDial: {
+      title: '程序旋钮',
+      items: [
+        '转动旋钮选择需要的程序。',
+        'OFF：关机。',
+        '14′ · 30′ · 44′：快速洗，适合少量轻度脏污衣物。',
+        'ECO 40-60：最节能（约 3.5 小时）。',
+        '59′ 蝴蝶图标：精细衣物。',
+        '带太阳 ☀ 的符号（下方）：仅烘干（棉、羊毛、化纤）。',
+      ],
+    },
+    oven: {
+      title: '烤箱微波炉按键',
+      items: [
+        'F 旋钮（左）：选择功能：微波、烧烤、热风或组合。',
+        '≋ 键：微波。关机状态下触按，选择功率（从 900 W 开始）。',
+        '⟲ 键：快速预热。',
+        '⏻ 键：开机、关机或取消。',
+        '显示屏：时间、烹饪时长、功率和温度。',
+        '🌡 键：烤箱温度。',
+        '◷ 键：时钟和定时器。',
+        '▶‖ 键：开始或暂停。同时按住 ◷ 和 ▶‖ 约 3 秒可开启或关闭童锁（锁形图标）。',
+        '‹› 旋钮（右）：增减时间、功率和温度。',
+      ],
+    },
+    dishwasher: {
+      title: '洗碗机按键',
+      items: [
+        '⏻：开机或关机。',
+        'P：切换程序，下排对应数字会亮起。',
+        '显示屏：剩余时间和提示。',
+        'MULTIZONE：碗碟少时只洗一层。',
+        '预约 ◷：推迟几小时开始。',
+        '▶‖：开始。按住 3 秒取消（旁边的“3″”标志）。',
+      ],
+    },
+    dishwasherPrograms: '程序（下排数字）：1 Eco 50° · 2 6th Sense 自动 · 3 强力 65°（锅具）· 4 玻璃 45° · 5 快速 50° · 6 预洗。',
   },
 };
