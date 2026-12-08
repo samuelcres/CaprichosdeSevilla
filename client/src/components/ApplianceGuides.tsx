@@ -13,6 +13,7 @@ import qvDishwasherPhoto from '@assets/lavavajillas_quevedo.webp';
 import qvFridgePhoto from '@assets/nevera_quevedo.webp';
 export { default as qvWasherPhoto } from '@assets/lavasecadora_quevedo.webp';
 export { default as qvWasherPanelPhoto } from '@assets/lavasecadora_botonera_quevedo.webp';
+export { default as qvTvPhoto } from '@assets/tv_quevedo.webp';
 
 const AC_ICONS: Record<AcButton, typeof Power> = {
   power: Power,
@@ -130,10 +131,10 @@ function KitchenItemsPanel({ items }: { items: KitchenItem[] }) {
   );
 }
 
-export function TvPanel({ g }: { g: TvGuide }) {
+export function TvPanel({ g, photo }: { g: TvGuide; photo?: string }) {
   return (
     <div data-testid="panel-tv">
-      <SimpleGuidePanel g={g} id="tv" />
+      <SimpleGuidePanel g={g} photo={photo} id="tv" />
     </div>
   );
 }

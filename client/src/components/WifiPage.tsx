@@ -7,7 +7,7 @@ import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } fr
 import { AC, WASHER, UI, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
-import { AcPanel, WasherPanel, KitchenPanel, QuevedoKitchenPanel, TvPanel, qvWasherPhoto, qvWasherPanelPhoto } from './ApplianceGuides';
+import { AcPanel, WasherPanel, KitchenPanel, QuevedoKitchenPanel, TvPanel, qvWasherPhoto, qvWasherPanelPhoto, qvTvPhoto } from './ApplianceGuides';
 import { Apartment, Language } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
 import qrIbarraUrl from '@assets/QR Ibarra_1759701422984.png';
@@ -157,7 +157,7 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
         {tab === 'kitchen' && (isQv
           ? <QuevedoKitchenPanel g={QV_KITCHEN[currentLanguage] || QV_KITCHEN.en} />
           : <KitchenPanel g={KITCHEN[currentLanguage] || KITCHEN.en} />)}
-        {tab === 'tv' && <TvPanel g={tvG} />}
+        {tab === 'tv' && <TvPanel g={tvG} photo={isQv ? qvTvPhoto : undefined} />}
         {tab === 'router' && <RouterPanel apartment={apartment} lang={currentLanguage} />}
       </div>
     </div>
