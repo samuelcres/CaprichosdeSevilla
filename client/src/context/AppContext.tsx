@@ -13,7 +13,7 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
-const VALID_LANGUAGES: Language[] = ['es', 'en', 'fr', 'de', 'it', 'zh'];
+const VALID_LANGUAGES: Language[] = ['es', 'en', 'fr', 'de', 'it', 'zh', 'pl', 'pt'];
 const STORAGE_APARTMENT = 'cs.apartment';
 const STORAGE_LANGUAGE = 'cs.language';
 
@@ -62,7 +62,8 @@ function getStoredApartment(): Apartment | null {
 
 // Priority: link (?language=) > build (VITE_LANGUAGE) > guest's earlier choice > phone language > Spanish
 function getInitialLanguage(): Language {
-  const urlLanguage = new URLSearchParams(window.location.search).get('language');
+  // Kross can send variants such as "pt-BR", "pt_PT" or "PL": keep the two-letter code.
+  const urlLanguage = new URLSearchParams(window.location.search).get('language')?.slice(0, 2).toLowerCase();
   if (isLanguage(urlLanguage)) return urlLanguage;
 
   const configuredLang = import.meta.env.VITE_LANGUAGE;

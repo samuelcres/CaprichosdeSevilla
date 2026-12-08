@@ -62,6 +62,24 @@ const COPY: Record<Language, Copy> = {
     junta: '安达卢西亚政府在塞维利亚的剧院、博物馆和文化场馆官方节目单。',
     icas: '市政府文化节目：音乐会、展览和活动，很多免费。',
   },
+  pl: {
+    title: 'Więcej atrakcji tego dnia',
+    spanishOnly: 'po hiszpańsku',
+    fever: 'Spektakle, flamenco, koncerty Candlelight i wycieczki, z cenami i ocenami.',
+    eventbrite: 'Spacery z przewodnikiem, degustacje, warsztaty i zajęcia od lokalnych organizatorów.',
+    visita: 'Oficjalna strona turystyczna Sewilli: najważniejsze wydarzenia w mieście.',
+    junta: 'Oficjalny program regionalnych teatrów, muzeów i instytucji kultury w Sewilli.',
+    icas: 'Program kulturalny ratusza: koncerty, wystawy i wydarzenia, wiele bezpłatnych.',
+  },
+  pt: {
+    title: 'Mais coisas para fazer neste dia',
+    spanishOnly: 'em espanhol',
+    fever: 'Espetáculos, flamenco, concertos Candlelight e passeios, com preços e avaliações.',
+    eventbrite: 'Passeios guiados, degustações, oficinas e atividades de organizadores locais.',
+    visita: 'Site oficial de turismo de Sevilha: os destaques que acontecem agora na cidade.',
+    junta: 'Programação oficial dos teatros, museus e espaços culturais regionais em Sevilha.',
+    icas: 'Programação cultural da Câmara Municipal: concertos, exposições e atividades, muitas gratuitas.',
+  },
 };
 
 function when(date: Date) {
@@ -73,14 +91,15 @@ function when(date: Date) {
 }
 
 function feverUrl(lang: Language, date: Date) {
-  const l = lang === 'zh' ? 'en' : lang;
+  // Fever: only the languages whose Seville page we know exists; the rest go to English.
+  const l = lang === 'zh' || lang === 'pl' || lang === 'pt' ? 'en' : lang;
   const city = l === 'en' ? 'seville' : 'sevilla';
   const w = when(date);
   return `https://feverup.com/${l}/${city}${w ? `/when/${w}` : ''}`;
 }
 
 function eventbriteUrl(lang: Language, date: Date) {
-  const domain = { es: 'eventbrite.es', en: 'eventbrite.com', fr: 'eventbrite.fr', de: 'eventbrite.de', it: 'eventbrite.it', zh: 'eventbrite.com' }[lang];
+  const domain = { es: 'eventbrite.es', en: 'eventbrite.com', fr: 'eventbrite.fr', de: 'eventbrite.de', it: 'eventbrite.it', zh: 'eventbrite.com', pl: 'eventbrite.com', pt: 'eventbrite.com' }[lang];
   const w = when(date);
   return `https://www.${domain}/d/spain--sevilla/${w ? `events--${w}` : 'all-events'}/`;
 }

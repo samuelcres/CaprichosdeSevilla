@@ -21,7 +21,7 @@ const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
   quevedo: 'Calle Quevedo, 11, 41003 Sevilla',
 };
-const MAP_LABEL: Record<Language, string> = { es: 'Mapa', en: 'Map', fr: 'Carte', de: 'Karte', it: 'Mappa', zh: '地图' };
+const MAP_LABEL: Record<Language, string> = { es: 'Mapa', en: 'Map', fr: 'Carte', de: 'Karte', it: 'Mappa', zh: '地图', pl: 'Mapa', pt: 'Mapa' };
 import BrandLogo from '@/components/BrandLogo';
 import transportPhoto from '@assets/menu/transporte.webp';
 import checkinIbarraPhoto from '@assets/menu/checkin-ibarra.webp';
@@ -327,7 +327,7 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   onToday: (target: 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review') => void;
 }) {
   const AU = AUDIO_UI[lang] || AUDIO_UI.en;
-  const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览' };
+  const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览', pl: 'Audioprzewodniki', pt: 'Audioguias' };
 
   // A · Fila compacta: buscador + tarjeta pequeña de Rocío
   return (

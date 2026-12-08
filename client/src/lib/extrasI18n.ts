@@ -102,6 +102,34 @@ export const BARRIO: L6<{
       { icon: '🍺', title: '小吃 Tapas', text: '在吧台或餐桌一份份点。小费不是必须的，满意可给 5–10%。' },
     ],
   },
+  pl: {
+    tab: 'Okolica i usługi',
+    servicesTitle: 'Usługi blisko apartamentu',
+    servicesHint: 'Stuknij kategorię, by zobaczyć najbliższe miejsca, posortowane według odległości.',
+    services: { supermarket: 'Supermarkety', pharmacy: 'Apteki', atm: 'Bankomaty', laundry: 'Pralnie', bazaar: 'Bazary', bakery: 'Piekarnie' },
+    customsTitle: 'Godziny i zwyczaje w Sewilli',
+    customs: [
+      { icon: '🍽️', title: 'Obiad 14:00–16:00', text: 'To główny posiłek dnia. Wiele kuchni jest zamkniętych między 16:00 a 20:00.' },
+      { icon: '🌙', title: 'Kolacja od 21:00', text: 'Miejscowi jedzą kolację zwykle między 21:00 a 23:00, zwłaszcza latem.' },
+      { icon: '🛍️', title: 'Sklepy', text: 'Małe sklepy są zwykle otwarte 10:00–14:00 i 17:00–21:00. Większość w niedzielę jest zamknięta; supermarkety w centrum zwykle działają cały dzień.' },
+      { icon: '☀️', title: 'Letni upał', text: 'Od czerwca do września unikaj spacerów między 14:00 a 18:00. Pij wodę i trzymaj się cienia.' },
+      { icon: '🍺', title: 'Tapas', text: 'Zamawiaj przy barze lub stoliku, po jednej tapie. Napiwek nieobowiązkowy; 5–10%, jeśli jesteś zadowolony.' },
+    ],
+  },
+  pt: {
+    tab: 'Bairro e serviços',
+    servicesTitle: 'Serviços perto do apartamento',
+    servicesHint: 'Toque numa categoria para ver os lugares mais próximos, ordenados por distância.',
+    services: { supermarket: 'Supermercados', pharmacy: 'Farmácias', atm: 'Caixas eletrônicos', laundry: 'Lavandarias', bazaar: 'Bazares', bakery: 'Padarias' },
+    customsTitle: 'Horários e costumes em Sevilha',
+    customs: [
+      { icon: '🍽️', title: 'Almoço 14:00–16:00', text: 'É a refeição principal. Muitas cozinhas fecham entre as 16:00 e as 20:00.' },
+      { icon: '🌙', title: 'Jantar a partir das 21:00', text: 'Os sevilhanos costumam jantar entre as 21:00 e as 23:00, sobretudo no verão.' },
+      { icon: '🛍️', title: 'Lojas', text: 'As lojas pequenas costumam abrir das 10:00 às 14:00 e das 17:00 às 21:00. A maioria fecha ao domingo; os supermercados do centro costumam abrir o dia todo.' },
+      { icon: '☀️', title: 'Calor no verão', text: 'De junho a setembro, evite caminhar entre as 14:00 e as 18:00. Beba água e fique à sombra.' },
+      { icon: '🍺', title: 'Tapas', text: 'Peça no balcão ou à mesa, uma tapa de cada vez. A gorjeta é opcional; 5–10% se ficou satisfeito.' },
+    ],
+  },
 };
 
 /* ---------- Salud (Contacto) ---------- */
@@ -119,6 +147,8 @@ export const HEALTH: L6<{ title: string; hospital: string; pharmacy24: string; g
   de: { title: 'Gesundheit', hospital: 'Nächstes öffentliches Krankenhaus (Notaufnahme)', pharmacy24: '24-Stunden-Apotheke', guard: 'Notdienst-Apotheken heute', guardText: 'Offizielle, aktuelle Liste der nachts und an Feiertagen geöffneten Apotheken.', healthCentre: 'Gesundheitszentrum in der Nähe', healthCentreText: 'Für nicht dringende Arztbesuche.', call: 'Anrufen', route: 'Route' },
   it: { title: 'Salute', hospital: 'Ospedale pubblico più vicino (pronto soccorso)', pharmacy24: 'Farmacia aperta 24 ore', guard: 'Farmacie di turno oggi', guardText: 'Elenco ufficiale aggiornato delle farmacie aperte di notte e nei festivi.', healthCentre: 'Centro di salute vicino', healthCentreText: 'Per visite non urgenti.', call: 'Chiama', route: 'Indicazioni' },
   zh: { title: '医疗', hospital: '最近的公立医院（急诊）', pharmacy24: '24 小时药店', guard: '今日值班药店', guardText: '官方实时更新的夜间及节假日营业药店名单。', healthCentre: '附近的社区医疗中心', healthCentreText: '用于非紧急就诊。', call: '致电', route: '路线' },
+  pl: { title: 'Zdrowie', hospital: 'Najbliższy szpital publiczny (SOR)', pharmacy24: 'Apteka całodobowa', guard: 'Dzisiejsze apteki dyżurne', guardText: 'Oficjalna, aktualna lista aptek otwartych w nocy i w święta.', healthCentre: 'Pobliski ośrodek zdrowia', healthCentreText: 'Na wizyty lekarskie w sprawach niepilnych.', call: 'Zadzwoń', route: 'Jak dojść' },
+  pt: { title: 'Saúde', hospital: 'Hospital público mais próximo (urgências)', pharmacy24: 'Farmácia 24 horas', guard: 'Farmácias de plantão hoje', guardText: 'Lista oficial e atualizada das farmácias abertas à noite e nos feriados.', healthCentre: 'Centro de saúde próximo', healthCentreText: 'Para consultas médicas não urgentes.', call: 'Ligar', route: 'Como chegar' },
 };
 
 /* ---------- Entradas anticipadas y rutas a pie (Visitas) ---------- */
@@ -129,6 +159,8 @@ export const TICKETS: L6<{ title: string; text: string; alcazar: string; cathedr
   de: { title: 'Rechtzeitig buchen', text: 'Alcázar und Kathedrale sind oft ausverkauft, besonders in der Hochsaison. Tickets nur auf den offiziellen Websites kaufen.', alcazar: 'Real Alcázar', cathedral: 'Kathedrale & Giralda' },
   it: { title: 'Prenota in anticipo', text: 'L’Alcázar e la Cattedrale vanno spesso esauriti, soprattutto in alta stagione. Acquista solo sui siti ufficiali.', alcazar: 'Real Alcázar', cathedral: 'Cattedrale e Giralda' },
   zh: { title: '提前预订', text: '王宫和大教堂门票经常售罄，旺季尤甚。请只在官方网站购票。', alcazar: '塞维利亚王宫', cathedral: '大教堂与吉拉尔达塔' },
+  pl: { title: 'Zarezerwuj wcześniej', text: 'Królewski Alcázar i katedra wyprzedają bilety, zwłaszcza w sezonie. Kupuj tylko na ich oficjalnych stronach.', alcazar: 'Królewski Alcázar', cathedral: 'Katedra i Giralda' },
+  pt: { title: 'Reserve com antecedência', text: 'O Real Alcázar e a Catedral esgotam, sobretudo na época alta. Compre só nos sites oficiais.', alcazar: 'Real Alcázar', cathedral: 'Catedral e Giralda' },
 };
 // Webs oficiales de reserva (indicadas por Samuel). La de la Catedral tiene español (raíz), /en/, /fr/ e /it/;
 // para alemán y chino se usa la inglesa. La del Alcázar elige el idioma dentro de la propia página.
@@ -148,28 +180,28 @@ export const ROUTES: Record<Apartment, WalkRoute[]> = {
     {
       id: 'santa-cruz', km: '2,5', hours: '2',
       stops: ['Plaza de Santa Cruz, Sevilla', 'Jardines de Murillo, Sevilla', 'Patio de Banderas, Sevilla', 'Catedral de Sevilla', 'Archivo General de Indias, Sevilla'],
-      title: { es: 'Santa Cruz y Catedral', en: 'Santa Cruz & Cathedral', fr: 'Santa Cruz et Cathédrale', de: 'Santa Cruz & Kathedrale', it: 'Santa Cruz e Cattedrale', zh: '圣十字区与大教堂' },
-      text: { es: 'Callejuelas del antiguo barrio judío hasta la Giralda.', en: 'Narrow lanes of the old Jewish quarter up to the Giralda.', fr: 'Ruelles de l’ancien quartier juif jusqu’à la Giralda.', de: 'Gassen des alten jüdischen Viertels bis zur Giralda.', it: 'Vicoli dell’antico quartiere ebraico fino alla Giralda.', zh: '穿过老犹太区的小巷，直到吉拉尔达塔。' },
+      title: { es: 'Santa Cruz y Catedral', en: 'Santa Cruz & Cathedral', fr: 'Santa Cruz et Cathédrale', de: 'Santa Cruz & Kathedrale', it: 'Santa Cruz e Cattedrale', zh: '圣十字区与大教堂', pl: 'Santa Cruz i katedra', pt: 'Santa Cruz e Catedral' },
+      text: { es: 'Callejuelas del antiguo barrio judío hasta la Giralda.', en: 'Narrow lanes of the old Jewish quarter up to the Giralda.', fr: 'Ruelles de l’ancien quartier juif jusqu’à la Giralda.', de: 'Gassen des alten jüdischen Viertels bis zur Giralda.', it: 'Vicoli dell’antico quartiere ebraico fino alla Giralda.', zh: '穿过老犹太区的小巷，直到吉拉尔达塔。', pl: 'Wąskie uliczki dawnej dzielnicy żydowskiej aż do Giraldy.', pt: 'Vielas da antiga judiaria até à Giralda.' },
     },
     {
       id: 'plaza-espana', km: '3,5', hours: '2',
       stops: ['Jardines de Murillo, Sevilla', 'Plaza de España, Sevilla', 'Parque de María Luisa, Sevilla', 'Torre del Oro, Sevilla'],
-      title: { es: 'Plaza de España y el río', en: 'Plaza de España & the river', fr: 'Plaza de España et le fleuve', de: 'Plaza de España & der Fluss', it: 'Plaza de España e il fiume', zh: '西班牙广场与河畔' },
-      text: { es: 'Jardines, la Plaza de España y vuelta por la Torre del Oro.', en: 'Gardens, Plaza de España and back via the Torre del Oro.', fr: 'Jardins, Plaza de España et retour par la Torre del Oro.', de: 'Gärten, Plaza de España und zurück über den Torre del Oro.', it: 'Giardini, Plaza de España e ritorno dalla Torre del Oro.', zh: '花园、西班牙广场，经黄金塔返回。' },
+      title: { es: 'Plaza de España y el río', en: 'Plaza de España & the river', fr: 'Plaza de España et le fleuve', de: 'Plaza de España & der Fluss', it: 'Plaza de España e il fiume', zh: '西班牙广场与河畔', pl: 'Plaza de España i rzeka', pt: 'Plaza de España e o rio' },
+      text: { es: 'Jardines, la Plaza de España y vuelta por la Torre del Oro.', en: 'Gardens, Plaza de España and back via the Torre del Oro.', fr: 'Jardins, Plaza de España et retour par la Torre del Oro.', de: 'Gärten, Plaza de España und zurück über den Torre del Oro.', it: 'Giardini, Plaza de España e ritorno dalla Torre del Oro.', zh: '花园、西班牙广场，经黄金塔返回。', pl: 'Ogrody, Plaza de España i powrót obok Torre del Oro.', pt: 'Jardins, Plaza de España e regresso pela Torre del Oro.' },
     },
   ],
   quevedo: [
     {
       id: 'alameda-macarena', km: '3', hours: '2',
       stops: ['Setas de Sevilla', 'Alameda de Hércules, Sevilla', 'Basílica de la Macarena, Sevilla', 'Murallas de la Macarena, Sevilla'],
-      title: { es: 'Setas, Alameda y Macarena', en: 'Setas, Alameda & Macarena', fr: 'Setas, Alameda et Macarena', de: 'Setas, Alameda & Macarena', it: 'Setas, Alameda e Macarena', zh: '都市阳伞、阿拉梅达与马卡雷纳' },
-      text: { es: 'El Sevilla más vivo: miradores, terrazas y murallas.', en: 'Lively Seville: viewpoints, terraces and city walls.', fr: 'La Séville vivante : belvédères, terrasses et remparts.', de: 'Lebendiges Sevilla: Aussicht, Terrassen und Stadtmauer.', it: 'La Siviglia più viva: belvedere, terrazze e mura.', zh: '最有活力的塞维利亚：观景台、露台与古城墙。' },
+      title: { es: 'Setas, Alameda y Macarena', en: 'Setas, Alameda & Macarena', fr: 'Setas, Alameda et Macarena', de: 'Setas, Alameda & Macarena', it: 'Setas, Alameda e Macarena', zh: '都市阳伞、阿拉梅达与马卡雷纳', pl: 'Setas, Alameda i Macarena', pt: 'Setas, Alameda e Macarena' },
+      text: { es: 'El Sevilla más vivo: miradores, terrazas y murallas.', en: 'Lively Seville: viewpoints, terraces and city walls.', fr: 'La Séville vivante : belvédères, terrasses et remparts.', de: 'Lebendiges Sevilla: Aussicht, Terrassen und Stadtmauer.', it: 'La Siviglia più viva: belvedere, terrazze e mura.', zh: '最有活力的塞维利亚：观景台、露台与古城墙。', pl: 'Sewilla tętniąca życiem: punkty widokowe, tarasy i mury miejskie.', pt: 'A Sevilha mais viva: miradouros, esplanadas e muralhas.' },
     },
     {
       id: 'centro-triana', km: '4', hours: '2,5',
       stops: ['Plaza del Salvador, Sevilla', 'Catedral de Sevilla', 'Torre del Oro, Sevilla', 'Puente de Triana, Sevilla', 'Mercado de Triana, Sevilla'],
-      title: { es: 'Del centro a Triana', en: 'From the centre to Triana', fr: 'Du centre à Triana', de: 'Vom Zentrum nach Triana', it: 'Dal centro a Triana', zh: '从市中心到特里亚纳' },
-      text: { es: 'Catedral, río y el barrio de la cerámica y el flamenco.', en: 'Cathedral, river and the district of ceramics and flamenco.', fr: 'Cathédrale, fleuve et le quartier de la céramique et du flamenco.', de: 'Kathedrale, Fluss und das Viertel der Keramik und des Flamenco.', it: 'Cattedrale, fiume e il quartiere della ceramica e del flamenco.', zh: '大教堂、河畔，以及陶瓷与弗拉门戈之乡。' },
+      title: { es: 'Del centro a Triana', en: 'From the centre to Triana', fr: 'Du centre à Triana', de: 'Vom Zentrum nach Triana', it: 'Dal centro a Triana', zh: '从市中心到特里亚纳', pl: 'Z centrum do Triany', pt: 'Do centro a Triana' },
+      text: { es: 'Catedral, río y el barrio de la cerámica y el flamenco.', en: 'Cathedral, river and the district of ceramics and flamenco.', fr: 'Cathédrale, fleuve et le quartier de la céramique et du flamenco.', de: 'Kathedrale, Fluss und das Viertel der Keramik und des Flamenco.', it: 'Cattedrale, fiume e il quartiere della ceramica e del flamenco.', zh: '大教堂、河畔，以及陶瓷与弗拉门戈之乡。', pl: 'Katedra, rzeka i dzielnica ceramiki i flamenco.', pt: 'Catedral, rio e o bairro da cerâmica e do flamenco.' },
     },
   ],
 };
@@ -180,6 +212,8 @@ export const ROUTES_UI: L6<{ title: string; open: string }> = {
   de: { title: 'Spaziergänge ab der Wohnung', open: 'Route öffnen' },
   it: { title: 'Passeggiate dall’appartamento', open: 'Apri percorso' },
   zh: { title: '从公寓出发的步行路线', open: '打开路线' },
+  pl: { title: 'Spacery od apartamentu', open: 'Otwórz trasę' },
+  pt: { title: 'Passeios a partir do apartamento', open: 'Abrir rota' },
 };
 
 /* ---------- Tiempo ---------- */
@@ -190,6 +224,8 @@ export const WEATHER: L6<{ chip: string; title: string; arrival: string; departu
   de: { chip: 'Wetter für Ihren Aufenthalt', title: 'Wetter während Ihres Aufenthalts', arrival: 'Anreise', departure: 'Abreise', noForecast: 'Die Vorhersage konnte nicht geladen werden. Bitte später erneut versuchen.', tooFar: 'Die Vorhersage ist einige Tage vor Ihrer Anreise verfügbar (bis zu 16 Tage im Voraus).', heat: 'Sehr heiß: 14–18 Uhr nicht zu Fuß gehen und viel trinken.', rain: 'Regen möglich: Schirm mitnehmen.', source: 'Vorhersage: Open-Meteo', close: 'Schließen', rainProb: 'Regen' },
   it: { chip: 'Il meteo del tuo soggiorno', title: 'Il meteo durante il soggiorno', arrival: 'Arrivo', departure: 'Partenza', noForecast: 'Impossibile caricare le previsioni. Riprova più tardi.', tooFar: 'Le previsioni saranno disponibili pochi giorni prima dell’arrivo (fino a 16 giorni).', heat: 'Molto caldo: evita di camminare dalle 14 alle 18 e bevi acqua.', rain: 'Possibile pioggia: porta l’ombrello.', source: 'Previsioni: Open-Meteo', close: 'Chiudi', rainProb: 'pioggia' },
   zh: { chip: '入住期间天气', title: '您入住期间的天气', arrival: '入住', departure: '离开', noForecast: '无法加载天气预报，请稍后再试。', tooFar: '天气预报将在您抵达前几天提供（最多提前 16 天）。', heat: '天气炎热：14:00–18:00 避免步行，多喝水。', rain: '可能下雨：请带伞。', source: '预报来源：Open-Meteo', close: '关闭', rainProb: '降雨' },
+  pl: { chip: 'Pogoda na twój pobyt', title: 'Pogoda podczas pobytu', arrival: 'Przyjazd', departure: 'Wyjazd', noForecast: 'Nie udało się wczytać prognozy. Spróbuj później.', tooFar: 'Prognoza będzie dostępna kilka dni przed przyjazdem (do 16 dni naprzód).', heat: 'Bardzo gorąco: unikaj spacerów 14:00–18:00 i pij wodę.', rain: 'Prawdopodobny deszcz: weź parasol.', source: 'Prognoza: Open-Meteo', close: 'Zamknij', rainProb: 'deszcz' },
+  pt: { chip: 'Tempo para a sua estadia', title: 'Tempo durante a sua estadia', arrival: 'Chegada', departure: 'Saída', noForecast: 'Não foi possível carregar a previsão. Tente mais tarde.', tooFar: 'A previsão estará disponível alguns dias antes da chegada (até 16 dias antes).', heat: 'Muito calor: evite caminhar entre 14:00 e 18:00 e beba água.', rain: 'Provável chuva: leve guarda-chuva.', source: 'Previsão: Open-Meteo', close: 'Fechar', rainProb: 'chuva' },
 };
 
 /* ---------- Reseña ---------- */
@@ -200,6 +236,8 @@ export const REVIEW: L6<{ title: string; text: string; google: string; googleHin
   de: { title: 'Wie war Ihr Aufenthalt?', text: 'Hat es Ihnen gefallen? Erzählen Sie es auf Google, das hilft uns sehr ⭐ Es dauert nur eine Minute, danke!', google: 'Auf Google erzählen', googleHint: 'Google öffnet sich direkt mit den Sternen zum Bewerten.', other: 'Oder auf der Buchungsplattform:' },
   it: { title: 'Com’è andato il soggiorno?', text: 'Ti è piaciuto? Raccontalo su Google, ci aiuta tantissimo ⭐ Ci vuole solo un minuto, grazie!', google: 'Raccontalo su Google', googleHint: 'Si apre Google con le stelle pronte per votare.', other: 'Oppure sulla piattaforma dove hai prenotato:' },
   zh: { title: '住得怎么样？', text: '喜欢这里吗？在 Google 上分享一下吧，对我们帮助很大 ⭐ 只需一分钟，谢谢！', google: '在 Google 上分享', googleHint: '将打开 Google 评分页面，直接点星即可。', other: '或在您预订的平台上评价：' },
+  pl: { title: 'Jak minął pobyt?', text: 'Podobało ci się? Napisz o tym innym w Google, bardzo nam to pomaga ⭐ To zajmie tylko minutę, dziękujemy!', google: 'Podziel się w Google', googleHint: 'Google otworzy się z gwiazdkami gotowymi do oceny.', other: 'Albo na platformie, na której rezerwowałeś:' },
+  pt: { title: 'Como foi a sua estadia?', text: 'Gostou? Conte aos outros no Google, ajuda-nos imenso ⭐ Leva só um minuto, obrigado!', google: 'Partilhar no Google', googleHint: 'O Google abre com as estrelas prontas para avaliar.', other: 'Ou na plataforma onde reservou:' },
 };
 
 // Ficha de Google de cada apartamento → enlace directo a «Escribir una reseña»
@@ -221,4 +259,6 @@ export const PLACES_UI: L6<{ walk: string; call: string; maps: string; open: str
   de: { walk: 'Min. zu Fuß', call: 'Anrufen', maps: 'Google Maps', open: 'Geöffnet', closed: 'Geschlossen', empty: 'Nichts in der Nähe gefunden. Google Maps probieren.', error: 'Liste konnte nicht geladen werden.', reviews: 'Bewertungen', sourceGoogle: 'Daten und Fotos: Google', sourceOsm: 'Daten: © OpenStreetMap' },
   it: { walk: 'min a piedi', call: 'Chiama', maps: 'Google Maps', open: 'Aperto', closed: 'Chiuso', empty: 'Nessun risultato vicino. Prova Google Maps.', error: 'Impossibile caricare l’elenco.', reviews: 'recensioni', sourceGoogle: 'Dati e foto: Google', sourceOsm: 'Dati: © OpenStreetMap' },
   zh: { walk: '分钟步行', call: '致电', maps: 'Google 地图', open: '营业中', closed: '已关门', empty: '附近未找到结果，请在 Google 地图中查看。', error: '无法加载列表。', reviews: '条评价', sourceGoogle: '数据与照片：Google', sourceOsm: '数据：© OpenStreetMap' },
+  pl: { walk: 'min pieszo', call: 'Zadzwoń', maps: 'Google Maps', open: 'Otwórz', closed: 'Zamknięte', empty: 'Nic nie znaleziono w pobliżu. Spróbuj w Google Maps.', error: 'Nie udało się wczytać listy.', reviews: 'opinii', sourceGoogle: 'Dane i zdjęcia: Google', sourceOsm: 'Dane: © OpenStreetMap' },
+  pt: { walk: 'min a pé', call: 'Ligar', maps: 'Google Maps', open: 'Abrir', closed: 'Fechado', empty: 'Nada encontrado por perto. Tente no Google Maps.', error: 'Não foi possível carregar a lista.', reviews: 'avaliações', sourceGoogle: 'Dados e fotos: Google', sourceOsm: 'Dados: © OpenStreetMap' },
 };

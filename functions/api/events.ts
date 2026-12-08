@@ -6,7 +6,7 @@
 // Si además existe TICKETMASTER_API_KEY, se añaden también los de Ticketmaster.
 // Si el proyecto tiene Workers AI enlazado (binding AI), se traducen los textos.
 
-type Lang = 'es' | 'en' | 'fr' | 'de' | 'it' | 'zh';
+type Lang = 'es' | 'en' | 'fr' | 'de' | 'it' | 'zh' | 'pl' | 'pt';
 
 interface Env {
   TICKETMASTER_API_KEY?: string;
@@ -25,6 +25,8 @@ const TM_LOCALE: Record<Lang, string> = {
   de: 'de-de,*',
   it: 'it-it,*',
   zh: 'en-us,*',
+  pl: 'pl-pl,*',
+  pt: 'pt-br,*',
 };
 
 const LANG_NAME: Record<Lang, string> = {
@@ -34,6 +36,8 @@ const LANG_NAME: Record<Lang, string> = {
   de: 'German',
   it: 'Italian',
   zh: 'Simplified Chinese',
+  pl: 'Polish',
+  pt: 'Portuguese (neutral, understood in Brazil and Portugal)',
 };
 
 const CACHE_SECONDS = 3 * 60 * 60; // 3 horas

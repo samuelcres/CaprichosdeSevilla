@@ -68,6 +68,20 @@ export const TEXTS: Record<Language, Texts> = {
     walk: '步行', taxi: '出租车', more: '展开', less: '收起',
     disclaimer: '活动信息来自塞维利亚官方旅游网站 Visita Sevilla。从公寓出发的行程时间为估算。',
   },
+  pl: {
+    today: 'Dziś', otherDate: 'Inna data', byTime: 'Według godziny', closest: 'Najbliżej',
+    tryOther: 'Spróbuj innego dnia lub zajrzyj na strony poniżej.',
+    tickets: 'Bilety', directions: 'Jak dojść', from: 'Od', priceOnline: 'Cena online', free: 'Bezpłatnie',
+    walk: 'pieszo', taxi: 'taksówką', more: 'Czytaj więcej', less: 'Pokaż mniej',
+    disclaimer: 'Program z Visita Sevilla, oficjalnej strony turystycznej miasta. Czasy dojazdu z apartamentu są orientacyjne.',
+  },
+  pt: {
+    today: 'Hoje', otherDate: 'Outra data', byTime: 'Por horário', closest: 'Mais perto',
+    tryOther: 'Tente outro dia ou consulte os sites abaixo.',
+    tickets: 'Ingressos', directions: 'Como chegar', from: 'A partir de', priceOnline: 'Preço online', free: 'Grátis',
+    walk: 'a pé', taxi: 'de táxi', more: 'Ler mais', less: 'Mostrar menos',
+    disclaimer: 'Agenda da Visita Sevilla, o site oficial de turismo da cidade. Os tempos desde o apartamento são aproximados.',
+  },
 };
 
 function formatPrice(p: LiveEvent['price'], L: Texts, lang: Language) {

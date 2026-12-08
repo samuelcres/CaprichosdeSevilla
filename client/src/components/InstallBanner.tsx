@@ -11,6 +11,8 @@ const T: Record<Language, { title: string; text: string; ios: string; add: strin
   de: { title: 'Guide aufs Handy legen', text: 'Wie eine App öffnen, auch ohne mobile Daten.', ios: 'Tippen Sie auf Teilen und dann „Zum Home-Bildschirm“.', add: 'Hinzufügen' },
   it: { title: 'Salva la guida sul telefono', text: 'Aprila come un’app, anche senza dati.', ios: 'Tocca Condividi e poi «Aggiungi alla schermata Home».', add: 'Aggiungi' },
   zh: { title: '把指南保存到手机', text: '像应用一样打开，没有网络也能查看。', ios: '点击“分享”，再选“添加到主屏幕”。', add: '添加' },
+  pl: { title: 'Zapisz przewodnik w telefonie', text: 'Otwieraj go jak aplikację i korzystaj nawet bez internetu.', ios: 'Stuknij Udostępnij, a potem „Do ekranu początkowego”.', add: 'Dodaj' },
+  pt: { title: 'Guarde o guia no seu telefone', text: 'Abra-o como um app e use-o mesmo sem dados.', ios: 'Toque em Compartilhar e depois em “Adicionar à Tela de Início”.', add: 'Adicionar' },
 };
 const VISITS = 'cs_visits', DISMISSED = 'cs_install_dismissed';
 

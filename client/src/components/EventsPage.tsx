@@ -11,7 +11,7 @@ import LiveEventCard, { LiveEvent, TEXTS } from './LiveEventCard';
 import EventLinks from './EventLinks';
 import { getEventsForDate, getEventsForMonth, categoryColors } from '@/lib/eventsData';
 import { format, addDays, startOfDay, isSameDay, isToday } from 'date-fns';
-import { es, enUS, fr, de, it, zhCN } from 'date-fns/locale';
+import { es, enUS, fr, de, it, zhCN, pl, pt } from 'date-fns/locale';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -24,6 +24,8 @@ const getLocale = (lang: Language) => {
     de: de,
     it: it,
     zh: zhCN,
+    pl: pl,
+    pt: pt,
   };
   return locales[lang] || enUS;
 };
@@ -44,6 +46,8 @@ const VIEW_LABEL: Record<Language, { agenda: string; flamenco: string }> = {
   de: { agenda: 'Veranstaltungen', flamenco: 'Flamenco & Tablaos' },
   it: { agenda: 'Agenda eventi', flamenco: 'Flamenco e tablaos' },
   zh: { agenda: '活动日程', flamenco: '弗拉门戈与小剧场' },
+  pl: { agenda: 'Co się dzieje', flamenco: 'Flamenco i tablaos' },
+  pt: { agenda: 'Agenda', flamenco: 'Flamenco e tablaos' },
 };
 
 export default function EventsPage({ apartment, onBack, onHome, t, currentLanguage, onLanguageChange }: EventsPageProps) {

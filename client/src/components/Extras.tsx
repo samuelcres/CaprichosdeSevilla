@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { format, addDays, parseISO, isValid, differenceInCalendarDays } from 'date-fns';
-import { es, enUS, fr, de, it, zhCN } from 'date-fns/locale';
+import { es, enUS, fr, de, it, zhCN, pl, pt } from 'date-fns/locale';
 import {
   ShoppingCart, Pill, Landmark, Shirt, Store, Croissant, MapPin, Hospital, Phone, Navigation, ExternalLink,
   Stethoscope, Ticket, Footprints, Clock, X, Star, HeartPulse, Eye, Map as MapIcon, Lightbulb,
@@ -23,7 +23,7 @@ const ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
   quevedo: 'Calle Quevedo, 11, 41003 Sevilla',
 };
-const LOCALES = { es, en: enUS, fr, de, it, zh: zhCN };
+const LOCALES = { es, en: enUS, fr, de, it, zh: zhCN, pl: pl, pt: pt };
 const btnPrimary = 'inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold py-2.5 px-2';
 const btnOutline = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-white text-sm font-semibold py-2.5 px-2';
 const tel = (p: string) => `tel:${p.replace(/\s/g, '')}`;

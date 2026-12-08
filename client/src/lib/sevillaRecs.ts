@@ -6,7 +6,7 @@
 import type { Language } from '@/lib/i18n';
 
 type L = Record<Language, string>;
-const T = (es: string, en: string, fr: string, de: string, it: string, zh: string): L => ({ es, en, fr, de, it, zh });
+const T = (es: string, en: string, fr: string, de: string, it: string, zh: string, pl: string, pt: string): L => ({ es, en, fr, de, it, zh, pl, pt });
 
 export interface SevillaPlace {
   id: string; name: string; lat: number; lng: number; placeId: string;
@@ -19,12 +19,12 @@ export interface SevillaPlace {
 export type SevillaZone = 'breakfast' | 'triana' | 'alameda' | 'centro' | 'arenal' | 'santacruz';
 
 export const ZONE_LABEL: Record<SevillaZone, L> = {
-  breakfast: T('Desayunos y meriendas', 'Breakfast & afternoon snacks', 'Petits-déjeuners et goûters', 'Frühstück & Nachmittag', 'Colazioni e merende', '早餐与下午茶'),
-  triana: T('Triana', 'Triana', 'Triana', 'Triana', 'Triana', 'Triana 区'),
-  alameda: T('Alameda, Feria y Setas', 'Alameda, Feria & the Setas', 'Alameda, Feria et les Setas', 'Alameda, Feria & Setas', 'Alameda, Feria e Setas', '林荫广场、Feria 街与都市阳伞'),
-  centro: T('Centro y Alfalfa', 'Centre & Alfalfa', 'Centre et Alfalfa', 'Zentrum & Alfalfa', 'Centro e Alfalfa', '市中心与阿尔法尔法'),
-  arenal: T('Arenal y Plaza Nueva', 'Arenal & Plaza Nueva', 'Arenal et Plaza Nueva', 'Arenal & Plaza Nueva', 'Arenal e Plaza Nueva', '阿雷纳尔区与新广场'),
-  santacruz: T('Santa Cruz y Catedral', 'Santa Cruz & Cathedral', 'Santa Cruz et cathédrale', 'Santa Cruz & Kathedrale', 'Santa Cruz e Cattedrale', '圣十字区与大教堂'),
+  breakfast: T('Desayunos y meriendas', 'Breakfast & afternoon snacks', 'Petits-déjeuners et goûters', 'Frühstück & Nachmittag', 'Colazioni e merende', '早餐与下午茶', 'Śniadania i podwieczorki', 'Café da manhã e lanche da tarde'),
+  triana: T('Triana', 'Triana', 'Triana', 'Triana', 'Triana', 'Triana 区', 'Triana', 'Triana'),
+  alameda: T('Alameda, Feria y Setas', 'Alameda, Feria & the Setas', 'Alameda, Feria et les Setas', 'Alameda, Feria & Setas', 'Alameda, Feria e Setas', '林荫广场、Feria 街与都市阳伞', 'Alameda, Feria i Setas', 'Alameda, Feria e as Setas'),
+  centro: T('Centro y Alfalfa', 'Centre & Alfalfa', 'Centre et Alfalfa', 'Zentrum & Alfalfa', 'Centro e Alfalfa', '市中心与阿尔法尔法', 'Centrum i Alfalfa', 'Centro e Alfalfa'),
+  arenal: T('Arenal y Plaza Nueva', 'Arenal & Plaza Nueva', 'Arenal et Plaza Nueva', 'Arenal & Plaza Nueva', 'Arenal e Plaza Nueva', '阿雷纳尔区与新广场', 'Arenal i Plaza Nueva', 'Arenal e Plaza Nueva'),
+  santacruz: T('Santa Cruz y Catedral', 'Santa Cruz & Cathedral', 'Santa Cruz et cathédrale', 'Santa Cruz & Kathedrale', 'Santa Cruz e Cattedrale', '圣十字区与大教堂', 'Santa Cruz i katedra', 'Santa Cruz e Catedral'),
 };
 
 export const NEW_PLACES: Record<string, SevillaPlace> = {
@@ -36,8 +36,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Un classique de Triana, rue Pagés del Corro : tapas simples et très sévillanes, toujours plein. Midi et soir tous les jours ; arrivez tôt.',
       'Ein Klassiker in Triana in der Pagés del Corro: einfache, typisch sevillanische Tapas, immer voll. Täglich mittags und abends; früh kommen.',
       'Un classico di Triana in calle Pagés del Corro: tapas semplici e molto sivigliane, sempre pieno. Pranzo e cena tutti i giorni; meglio arrivare presto.',
-      'Triana 区 Pagés del Corro 街的老字号：地道简单的塞维利亚 tapas，总是满座。每天午餐和晚餐营业，最好早点去。'),
-    dishes: T('Puntas de solomillo, bacalao confitado, queso al romero', 'Pork sirloin tips, confit cod, rosemary cheese', 'Pointes de filet mignon, cabillaud confit, fromage au romarin', 'Schweinefiletspitzen, confierter Kabeljau, Rosmarinkäse', 'Punte di filetto, baccalà confit, formaggio al rosmarino', '里脊尖、油封鳕鱼、迷迭香奶酪'),
+      'Triana 区 Pagés del Corro 街的老字号：地道简单的塞维利亚 tapas，总是满座。每天午餐和晚餐营业，最好早点去。',
+      'Klasyk Triany przy ulicy Pagés del Corro: proste, bardzo sewilskie tapas, zawsze pełno ludzi. Obiady i kolacje codziennie; najlepiej przyjść wcześnie.',
+      'Um clássico de Triana na rua Pagés del Corro: tapas simples, muito sevilhanas, sempre lotado. Almoço e jantar todos os dias; melhor chegar cedo.'),
+    dishes: T('Puntas de solomillo, bacalao confitado, queso al romero', 'Pork sirloin tips, confit cod, rosemary cheese', 'Pointes de filet mignon, cabillaud confit, fromage au romarin', 'Schweinefiletspitzen, confierter Kabeljau, Rosmarinkäse', 'Punte di filetto, baccalà confit, formaggio al rosmarino', '里脊尖、油封鳕鱼、迷迭香奶酪', 'Końcówki polędwicy wieprzowej, konfitowany dorsz, ser z rozmarynem', 'Pontas de lombo de porco, bacalhau confitado, queijo com alecrim'),
   },
   alfareria21: {
     id: 'alfareria21', name: 'Alfarería 21 · Casa Montalván', lat: 37.3847724, lng: -6.0049837, placeId: 'ChIJQQo5kcxtEg0RMNhGAiqKKoI', priceLevel: 'medium', phone: '+34 955 83 48 75', photoFrom: 'abantal',
@@ -46,7 +48,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Restaurant installé dans une ancienne fabrique de céramique de Triana. Ne manquez pas un dîner dans ses merveilleux patios de potiers ; bon rapport qualité-prix. Réservez le soir.',
       'Restaurant in einer alten Keramikfabrik in Triana. Ein Abendessen in den wunderschönen Töpferhöfen ist ein Muss; gutes Preis-Leistungs-Verhältnis. Abends reservieren.',
       'Ristorante in un’antica fabbrica di ceramica di Triana. Non perderti una cena nei suoi splendidi cortili dei vasai; buon rapporto qualità-prezzo. La sera meglio prenotare.',
-      '位于 Triana 一座老陶瓷工厂里的餐厅，一定要在美丽的陶艺庭院里吃顿晚餐，性价比高。晚餐建议预订。'),
+      '位于 Triana 一座老陶瓷工厂里的餐厅，一定要在美丽的陶艺庭院里吃顿晚餐，性价比高。晚餐建议预订。',
+      'Restauracja w dawnej fabryce ceramiki w Trianie. Nie przegap kolacji na jej pięknych dziedzińcach garncarzy; dobry stosunek jakości do ceny. Na wieczór zarezerwuj.',
+      'Restaurante numa antiga fábrica de cerâmica de Triana. Não perca um jantar nos seus lindos pátios de oleiros; boa relação qualidade-preço. Reserve para a noite.'),
   },
   abaceriatriana: {
     id: 'abaceriatriana', name: 'La Antigua Abacería · Triana', lat: 37.3847011, lng: -6.0022177, placeId: 'ChIJMQ73jxRsEg0RlMzfN5cbq7U', priceLevel: 'medium', phone: '+34 620 03 18 32', photoFrom: 'abaceria',
@@ -55,8 +59,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Petite taverne authentique rue Pureza, juste après le pont de Triana. Fermé mardi et mercredi.',
       'Kleine, authentische Taverne in der Calle Pureza, direkt hinter der Triana-Brücke. Dienstag und Mittwoch geschlossen.',
       'Piccola taverna autentica in calle Pureza, appena passato il ponte di Triana. Chiuso martedì e mercoledì.',
-      'Pureza 街上地道的小酒馆，过了 Triana 桥就到。周二、周三休息。'),
-    dishes: T('Chicharrones de Cádiz', 'Cádiz-style pork belly (chicharrones)', 'Chicharrones de Cadix (poitrine de porc)', 'Chicharrones aus Cádiz (Schweinebauch)', 'Chicharrones di Cadice (pancetta di maiale)', '加的斯风味猪五花'),
+      'Pureza 街上地道的小酒馆，过了 Triana 桥就到。周二、周三休息。',
+      'Mała, autentyczna tawerna przy ulicy Pureza, zaraz za mostem Triana. Zamknięta we wtorek i środę.',
+      'Uma taberna pequena e autêntica na rua Pureza, logo depois da ponte de Triana. Fecha às terças e quartas.'),
+    dishes: T('Chicharrones de Cádiz', 'Cádiz-style pork belly (chicharrones)', 'Chicharrones de Cadix (poitrine de porc)', 'Chicharrones aus Cádiz (Schweinebauch)', 'Chicharrones di Cadice (pancetta di maiale)', '加的斯风味猪五花', 'Boczek po kadyksku (chicharrones)', 'Barriga de porco à moda de Cádis (chicharrones)'),
   },
   vargas: {
     id: 'vargas', name: 'Bodega Vargas', lat: 37.3831548, lng: -6.0062006, placeId: 'ChIJW_5ju5ZtEg0RoDscKba9dQQ', priceLevel: 'low', photoFrom: 'catalina',
@@ -65,8 +71,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Petite tasca typique de Triana rue San Jacinto, pleine de cachet. Par beau temps, tables dehors : un délice.',
       'Kleine, traditionsreiche Tasca in Triana in der Calle San Jacinto. Bei gutem Wetter stehen Tische draußen – herrlich.',
       'Piccola tasca tipica di Triana in calle San Jacinto, con tanta storia. Col bel tempo mettono i tavoli fuori: si sta benissimo.',
-      'Triana 区 San Jacinto 街上历史悠久的传统小酒馆，天气好时会在街上摆桌，非常惬意。'),
-    dishes: T('Tomate aliñado, croquetas de puerro', 'Dressed tomato salad, leek croquettes', 'Tomate assaisonnée, croquettes de poireau', 'Angemachte Tomaten, Lauchkroketten', 'Pomodoro condito, crocchette di porro', '凉拌番茄、韭葱可乐饼'),
+      'Triana 区 San Jacinto 街上历史悠久的传统小酒馆，天气好时会在街上摆桌，非常惬意。',
+      'Mała, tradycyjna tawerna w Trianie przy ulicy San Jacinto, pełna dawnego uroku. Przy dobrej pogodzie wystawiają stoliki na zewnątrz – cudownie.',
+      'Uma taberna pequena e tradicional de Triana na rua San Jacinto, cheia de charme antigo. Com bom tempo põem mesas na rua – uma delícia.'),
+    dishes: T('Tomate aliñado, croquetas de puerro', 'Dressed tomato salad, leek croquettes', 'Tomate assaisonnée, croquettes de poireau', 'Angemachte Tomaten, Lauchkroketten', 'Pomodoro condito, crocchette di porro', '凉拌番茄、韭葱可乐饼', 'Sałatka z pomidorów z dressingiem, krokiety z porem', 'Salada de tomate temperado, croquetes de alho-poró'),
   },
   solysombra: {
     id: 'solysombra', name: 'Taberna Sol y Sombra', lat: 37.3891297, lng: -6.0099014, placeId: 'ChIJZx4dC25sEg0R0SzWiLmlQhQ', priceLevel: 'medium', phone: '+34 954 33 39 35', photoFrom: 'romero',
@@ -75,7 +83,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Tasca sévillane très typique rue Castilla (Triana) : les serviettes sont des rouleaux de papier toilette. Midi et soir (dès 21 h).',
       'Sehr typische sevillanische Tasca in der Calle Castilla (Triana): Servietten sind Klopapierrollen. Mittags und abends (ab 21 Uhr).',
       'Tasca sivigliana tipicissima in calle Castilla (Triana): i tovaglioli sono rotoli di carta igienica. Pranzo e cena (dalle 21:00).',
-      'Triana 区 Castilla 街上非常地道的塞维利亚小酒馆，餐巾是卷筒纸。午餐和晚餐（21:00 起）营业。'),
+      'Triana 区 Castilla 街上非常地道的塞维利亚小酒馆，餐巾是卷筒纸。午餐和晚餐（21:00 起）营业。',
+      'Bardzo tradycyjna sewilska tawerna przy ulicy Castilla (Triana): serwetki to rolki papieru toaletowego. Obiady i kolacje (od 21:00).',
+      'Uma taberna sevilhana muito tradicional na rua Castilla (Triana): os guardanapos são rolos de papel higiênico. Almoço e jantar (a partir das 21:00).'),
   },
   puratasca: {
     id: 'puratasca', name: 'Puratasca', lat: 37.3865999, lng: -6.0102121, placeId: 'ChIJvy12mW5sEg0R1FE_ujr4ALY', priceLevel: 'medium', phone: '+34 954 33 16 21', photoFrom: 'andalusi',
@@ -84,8 +94,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'L’un de nos préférés, dans une rue de quartier de Triana (Numancia). Réservez, vous ne le regretterez pas. Fermé mercredi et dimanche.',
       'Einer unserer Favoriten, in einer Wohnstraße in Triana (Numancia). Reservieren – du wirst es nicht bereuen. Mittwoch und Sonntag geschlossen.',
       'Uno dei nostri preferiti, in una via di quartiere di Triana (Numancia). Prenota e non te ne pentirai. Chiuso mercoledì e domenica.',
-      '我们的最爱之一，位于 Triana 的街区小巷（Numancia 街）。订位吧，不会后悔。周三、周日休息。'),
-    dishes: T('Risotto (¡pruébalo, por favor!)', 'Risotto (please try it!)', 'Risotto (goûtez-le, s’il vous plaît !)', 'Risotto (unbedingt probieren!)', 'Risotto (assaggialo, per favore!)', '意式烩饭（一定要尝尝！）'),
+      '我们的最爱之一，位于 Triana 的街区小巷（Numancia 街）。订位吧，不会后悔。周三、周日休息。',
+      'Jedno z naszych ulubionych miejsc, przy osiedlowej ulicy w Trianie (Numancia). Zarezerwuj, nie pożałujesz. Zamknięte w środę i niedzielę.',
+      'Um dos nossos favoritos, numa rua de bairro em Triana (Numancia). Reserve e não vai se arrepender. Fecha às quartas e domingos.'),
+    dishes: T('Risotto (¡pruébalo, por favor!)', 'Risotto (please try it!)', 'Risotto (goûtez-le, s’il vous plaît !)', 'Risotto (unbedingt probieren!)', 'Risotto (assaggialo, per favore!)', '意式烩饭（一定要尝尝！）', 'Risotto (koniecznie spróbuj!)', 'Risoto (prove, por favor!)'),
   },
   criaito: {
     id: 'criaito', name: 'Arrocería Criaito Triana', lat: 37.3854195, lng: -6.0033249, placeId: 'ChIJmzveXhNsEg0RXok99gJ_eRo', priceLevel: 'low', phone: '+34 680 70 84 39', photoFrom: 'bendala',
@@ -94,8 +106,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Rizerie dans le marché de Triana : on voit cuire les riz derrière la vitre. Le midi seulement ; fermé le dimanche. Réservez.',
       'Reisrestaurant in der Markthalle von Triana: Man sieht hinter Glas, wie die Paellas entstehen. Nur mittags; sonntags zu. Besser reservieren.',
       'Risotteria dentro il Mercato di Triana: vedi preparare i risi dietro il vetro. Solo a pranzo; domenica chiuso. Meglio prenotare.',
-      '位于 Triana 市场内的米饭餐厅，可隔着玻璃看厨师做饭。仅午餐营业，周日休息，最好预订。'),
-    dishes: T('Arroces y paellas', 'Rice dishes and paellas', 'Riz et paellas', 'Reisgerichte und Paellas', 'Risi e paelle', '各式米饭与海鲜饭'),
+      '位于 Triana 市场内的米饭餐厅，可隔着玻璃看厨师做饭。仅午餐营业，周日休息，最好预订。',
+      'Restauracja z daniami ryżowymi w hali targowej Triana: za szybą widać, jak gotują paellę. Tylko obiady; w niedzielę zamknięte. Najlepiej zarezerwować.',
+      'Restaurante de arroz dentro do Mercado de Triana: veja as paelhas sendo preparadas atrás do vidro. Só almoço; fecha ao domingo. Melhor reservar.'),
+    dishes: T('Arroces y paellas', 'Rice dishes and paellas', 'Riz et paellas', 'Reisgerichte und Paellas', 'Risi e paelle', '各式米饭与海鲜饭', 'Dania z ryżu i paelle', 'Arrozes e paelhas'),
   },
   // ───────── Alameda, Feria y Setas ─────────
   cantina: {
@@ -105,8 +119,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Stand du marché de la rue Feria avec comptoir sur la rue : friture de poisson le midi, serveuses joyeuses, pas cher et animé. La rue Feria vaut la balade. Jusqu’à 17 h ; fermé le dimanche.',
       'Marktstand in der Markthalle der Calle Feria mit Theke zur Straße: mittags frittierter Fisch, fröhliches Personal, günstig und lebhaft. Ein Bummel durch die Feria lohnt sich. Bis 17 Uhr; sonntags zu.',
       'Banco del mercato di calle Feria con bancone sulla strada: pesce fritto a pranzo, cameriere allegrissime, economico e vivace. Vale la pena passeggiare per Feria. Fino alle 17:00; domenica chiuso.',
-      'Feria 街市场里朝街的摊位：午餐供应炸鱼，服务员热情，便宜又热闹。Feria 街值得一逛。营业至 17:00，周日休息。'),
-    dishes: T('Pescaíto frito', 'Fried fish', 'Friture de poisson', 'Frittierter Fisch', 'Pesce fritto', '炸鱼'),
+      'Feria 街市场里朝街的摊位：午餐供应炸鱼，服务员热情，便宜又热闹。Feria 街值得一逛。营业至 17:00，周日休息。',
+      'Stoisko na targu przy ulicy Feria z ladą od strony ulicy: w porze obiadu smażone ryby, wesoła obsługa, tanio i gwarno. Warto przejść się ulicą Feria. Do 17:00; w niedzielę zamknięte.',
+      'Uma banca no mercado da rua Feria com balcão para a rua: peixe frito na hora do almoço, pessoal simpático, barato e animado. Vale a pena passear pela Feria. Até às 17:00; fecha ao domingo.'),
+    dishes: T('Pescaíto frito', 'Fried fish', 'Friture de poisson', 'Frittierter Fisch', 'Pesce fritto', '炸鱼', 'Smażone ryby', 'Peixe frito'),
   },
   antojo: {
     id: 'antojo', name: 'Bar Antojo', lat: 37.4028773, lng: -5.9948165, placeId: 'ChIJAxd07PdrEg0REsCxK4I_wbk', priceLevel: 'medium', phone: '+34 640 02 73 95', photoFrom: 'eslava',
@@ -115,7 +131,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Au bout de l’Alameda de Hércules (rue Calatrava) : tapas très bonnes et créatives, déco originale, bonne ambiance. Bondé le week-end.',
       'Am Ende der Alameda de Hércules (Calle Calatrava): sehr gute, kreative Tapas, eigenwillige Deko, tolle Stimmung. Am Wochenende voll.',
       'In fondo all’Alameda de Hércules (calle Calatrava): tapas buonissime e creative, arredamento particolare e bell’ambiente. Nel weekend pienissimo.',
-      '林荫广场尽头（Calatrava 街）：创意 tapas 很棒，装修有特色，氛围好。周末人满。'),
+      '林荫广场尽头（Calatrava 街）：创意 tapas 很棒，装修有特色，氛围好。周末人满。',
+      'Na samym końcu Alameda de Hércules (ulica Calatrava): bardzo dobre, kreatywne tapas, oryginalny wystrój i świetna atmosfera. W weekendy pełno.',
+      'No extremo da Alameda de Hércules (rua Calatrava): tapas criativas muito boas, decoração curiosa e ótimo ambiente. Lotado nos fins de semana.'),
   },
   azotea: {
     id: 'azotea', name: 'La Azotea · Restaurante y Arroces', lat: 37.396598, lng: -5.9953099, placeId: 'ChIJ2QMlyghsEg0R4dtqkBQ4Sz4', priceLevel: 'high', phone: '+34 955 11 67 48', photoFrom: 'alameda',
@@ -124,8 +142,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Cuisine d’auteur, vins et riz près de l’Alameda (rue Conde de Barajas). Peu de tables, ambiance au comptoir. Très recommandé. Dîner vendredi et samedi seulement.',
       'Kreative Küche, Weine und Reisgerichte nahe der Alameda (Calle Conde de Barajas). Wenige Tische, Stimmung an der Bar. Sehr empfehlenswert. Abends nur Fr. und Sa.',
       'Cucina d’autore, vini e risi vicino all’Alameda (calle Conde de Barajas). Pochi tavoli e bell’ambiente al bancone. Consigliatissimo. Cena solo venerdì e sabato.',
-      '林荫广场附近（Conde de Barajas 街）的创意料理、葡萄酒和米饭。桌位少，吧台氛围好，非常推荐。仅周五、周六供应晚餐。'),
-    dishes: T('Arroces, paella de marisco, tarta de queso', 'Rice dishes, seafood paella, cheesecake', 'Riz, paella aux fruits de mer, cheesecake', 'Reisgerichte, Meeresfrüchte-Paella, Käsekuchen', 'Risi, paella di mare, cheesecake', '米饭、海鲜饭、芝士蛋糕'),
+      '林荫广场附近（Conde de Barajas 街）的创意料理、葡萄酒和米饭。桌位少，吧台氛围好，非常推荐。仅周五、周六供应晚餐。',
+      'Kreatywna kuchnia, wina i dania z ryżu przy Alamedzie (ulica Conde de Barajas). Mało stolików i gwarny bar. Gorąco polecamy. Kolacje tylko w piątek i sobotę.',
+      'Cozinha criativa, vinhos e arrozes perto da Alameda (rua Conde de Barajas). Poucas mesas e um balcão animado. Muito recomendado. Jantar só sexta e sábado.'),
+    dishes: T('Arroces, paella de marisco, tarta de queso', 'Rice dishes, seafood paella, cheesecake', 'Riz, paella aux fruits de mer, cheesecake', 'Reisgerichte, Meeresfrüchte-Paella, Käsekuchen', 'Risi, paella di mare, cheesecake', '米饭、海鲜饭、芝士蛋糕', 'Dania z ryżu, paella z owocami morza, sernik', 'Arrozes, paelha de frutos do mar, cheesecake'),
   },
   dosdemayo: {
     id: 'dosdemayo', name: 'Bar Dos de Mayo', lat: 37.3951446, lng: -5.997122, placeId: 'ChIJX_ou3Q5sEg0RA0PqtYDueDI', priceLevel: 'low', phone: '+34 954 90 86 47', photoFrom: 'ovejas',
@@ -134,8 +154,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Taverne andalouse typique et très animée, place de la Gavidia. Souvent de l’attente : on vous donne un numéro, prenez un verre à côté en attendant.',
       'Typische, sehr lebhafte andalusische Taverne an der Plaza de la Gavidia. Meist Wartezeit: Man bekommt eine Nummer und kann nebenan etwas trinken.',
       'Tipica taverna andalusa molto animata in Plaza de la Gavidia. Di solito c’è attesa: ti danno un numero e intanto puoi bere qualcosa lì vicino.',
-      'Gavidia 广场上热闹的传统安达卢西亚酒馆。通常要排队：领号后可以先在附近喝一杯。'),
-    dishes: T('Revuelto de bacalao dorado, montadito de solomillo al whisky, tataki de atún', 'Golden cod scramble, pork sirloin in whisky sauce on bread, tuna tataki', 'Brouillade de morue dorée, montadito de filet au whisky, tataki de thon', 'Kabeljau-Rührei „dorado“, Montadito mit Filet in Whiskysauce, Thunfisch-Tataki', 'Strapazzato di baccalà dorato, montadito di filetto al whisky, tataki di tonno', '金黄鳕鱼炒蛋、威士忌里脊小面包、金枪鱼塔塔基'),
+      'Gavidia 广场上热闹的传统安达卢西亚酒馆。通常要排队：领号后可以先在附近喝一杯。',
+      'Gwarna, typowo andaluzyjska tawerna na Plaza de la Gavidia. Zwykle trzeba poczekać: dostajesz numerek, żeby w międzyczasie napić się czegoś w pobliżu.',
+      'Uma taberna andaluza típica e animada na Plaza de la Gavidia. Costuma haver espera: dão-lhe um número para tomar algo por perto enquanto isso.'),
+    dishes: T('Revuelto de bacalao dorado, montadito de solomillo al whisky, tataki de atún', 'Golden cod scramble, pork sirloin in whisky sauce on bread, tuna tataki', 'Brouillade de morue dorée, montadito de filet au whisky, tataki de thon', 'Kabeljau-Rührei „dorado“, Montadito mit Filet in Whiskysauce, Thunfisch-Tataki', 'Strapazzato di baccalà dorato, montadito di filetto al whisky, tataki di tonno', '金黄鳕鱼炒蛋、威士忌里脊小面包、金枪鱼塔塔基', 'Bacalao dorado (dorsz z jajkiem i frytkami), polędwica wieprzowa w sosie whisky na chlebie, tataki z tuńczyka', 'Bacalhau dourado, lombo de porco ao uísque no pão, tataki de atum'),
   },
   perroviejo: {
     id: 'perroviejo', name: 'Perro Viejo', lat: 37.3930107, lng: -5.9930396, placeId: 'ChIJk7VkZQVsEg0R63_U70r_c3k', priceLevel: 'medium', phone: '+34 640 03 20 10', photoFrom: 'azzait',
@@ -144,8 +166,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Maison rénovée transformée en restaurant, à la déco exquise, près des Setas (rue Arguijo). Réservez pour le soir.',
       'Umgebautes Stadthaus als Restaurant mit exquisiter Einrichtung, neben den Setas (Calle Arguijo). Abends besser reservieren.',
       'Casa ristrutturata trasformata in ristorante, con un arredamento squisito, accanto alle Setas (calle Arguijo). La sera meglio prenotare.',
-      '由老宅改建的餐厅，装修考究，就在都市阳伞旁（Arguijo 街）。晚餐建议预订。'),
-    dishes: T('Pollo yakitori, tostas de aliño de pulpo, minihamburguesa de buey', 'Yakitori chicken, octopus salad on toast, mini beef burger', 'Poulet yakitori, tartines de poulpe en salade, mini-burger de bœuf', 'Yakitori-Hähnchen, Toast mit Oktopussalat, Mini-Rinderburger', 'Pollo yakitori, crostini con polpo condito, mini hamburger di manzo', '日式烤鸡串、章鱼沙拉吐司、迷你牛肉汉堡'),
+      '由老宅改建的餐厅，装修考究，就在都市阳伞旁（Arguijo 街）。晚餐建议预订。',
+      'Odnowiony dom zamieniony w restaurację z wyszukanym wystrojem, obok Setas (ulica Arguijo). Na kolację najlepiej zarezerwować.',
+      'Uma casa reformada transformada em restaurante, com decoração requintada, junto às Setas (rua Arguijo). Melhor reservar para o jantar.'),
+    dishes: T('Pollo yakitori, tostas de aliño de pulpo, minihamburguesa de buey', 'Yakitori chicken, octopus salad on toast, mini beef burger', 'Poulet yakitori, tartines de poulpe en salade, mini-burger de bœuf', 'Yakitori-Hähnchen, Toast mit Oktopussalat, Mini-Rinderburger', 'Pollo yakitori, crostini con polpo condito, mini hamburger di manzo', '日式烤鸡串、章鱼沙拉吐司、迷你牛肉汉堡', 'Kurczak yakitori, sałatka z ośmiornicy na grzance, mini burger wołowy', 'Frango yakitori, salada de polvo na torrada, mini-hambúrguer de carne'),
   },
   gorda: {
     id: 'gorda', name: 'La Gorda de las Setas', lat: 37.3935229, lng: -5.99144, placeId: 'ChIJJ_lzSuhtEg0RDNDfgwsw_a0', priceLevel: 'low', phone: '+34 661 24 13 16', photoFrom: 'santelmo',
@@ -154,7 +178,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Bar à tapas sous les Setas, prix doux. Ouvert tous les jours de 12 h à minuit, cuisine non-stop : parfait pour manger à toute heure.',
       'Tapas-Bar unter den Setas, günstig. Täglich 12–24 Uhr, die Küche schließt nie – ideal, wenn du zu ungewöhnlichen Zeiten isst.',
       'Bar di tapas sotto le Setas, prezzi economici. Aperto tutti i giorni 12:00–24:00 e la cucina non chiude mai: perfetto se mangi a orari strani.',
-      '都市阳伞下的平价 tapas 酒吧。每天 12:00–24:00 营业，厨房不打烊，非饭点也能吃。'),
+      '都市阳伞下的平价 tapas 酒吧。每天 12:00–24:00 营业，厨房不打烊，非饭点也能吃。',
+      'Bar z tapas pod Setas w niskich cenach. Otwarte codziennie 12:00–24:00, kuchnia działa bez przerwy – idealne, jeśli jesz o nietypowych porach.',
+      'Bar de tapas debaixo das Setas com preços econômicos. Aberto todos os dias 12:00–24:00 e a cozinha nunca fecha – perfeito se você come em horários diferentes.'),
   },
   // ───────── Centro y Alfalfa ─────────
   alambique: {
@@ -164,7 +190,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Bonne taverne en pleine place de la Alfalfa, tapas savoureuses à bon prix. La place est très animée le midi et le soir. Tous les jours 12 h–minuit.',
       'Gute Taverne direkt an der Plaza de la Alfalfa, leckere Tapas zu fairen Preisen. Mittags und abends viel los auf dem Platz. Täglich 12–24 Uhr.',
       'Ottima taverna in piena Plaza de la Alfalfa, tapas buonissime a buon prezzo. La piazza è animata a pranzo e la sera. Tutti i giorni 12:00–24:00.',
-      '阿尔法尔法广场上的好酒馆，tapas 美味实惠。广场中午和傍晚都很热闹。每天 12:00–24:00 营业。'),
+      '阿尔法尔法广场上的好酒馆，tapas 美味实惠。广场中午和傍晚都很热闹。每天 12:00–24:00 营业。',
+      'Dobra tawerna przy samym Plaza de la Alfalfa, ze smacznymi tapas w dobrych cenach. Plac tętni życiem w porze obiadu i wieczorem. Otwarte codziennie 12:00–24:00.',
+      'Uma boa taberna na própria Plaza de la Alfalfa, com tapas saborosas e a bom preço. A praça é animada na hora do almoço e à noite. Aberto todos os dias 12:00–24:00.'),
   },
   favorito: {
     id: 'favorito', name: 'El Favorito', lat: 37.3877936, lng: -5.9951825, placeId: 'ChIJRXyiUf5tEg0RFglUzW9GYd4', priceLevel: 'low', phone: '+34 955 09 56 29', photoFrom: 'casamoreno',
@@ -173,8 +201,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Bar à tapas à deux rues de la Plaza Nueva. Très recommandé : salle soignée, service professionnel, bons produits. Une valeur sûre.',
       'Tapas-Bar zwei Straßen von der Plaza Nueva. Sehr empfehlenswert: schönes Lokal, professioneller Service, gute Produkte. Eine sichere Wahl.',
       'Bar di tapas a due strade da Plaza Nueva. Consigliatissimo: locale curato, servizio professionale e ottima materia prima. Un acquisto sicuro.',
-      '距新广场两条街的 tapas 酒吧，强烈推荐：环境讲究、服务专业、食材好，稳妥之选。'),
-    dishes: T('Montadito de gambas con alioli, tarta de queso', 'Prawn and aioli montadito, cheesecake', 'Montadito crevettes-aïoli, cheesecake', 'Montadito mit Garnelen und Aioli, Käsekuchen', 'Montadito di gamberi con alioli, cheesecake', '蒜泥蛋黄酱大虾小面包、芝士蛋糕'),
+      '距新广场两条街的 tapas 酒吧，强烈推荐：环境讲究、服务专业、食材好，稳妥之选。',
+      'Bar z tapas dwie ulice od Plaza Nueva. Gorąco polecamy: ładne wnętrze, profesjonalna obsługa i dobre produkty. Pewny wybór.',
+      'Bar de tapas a duas ruas da Plaza Nueva. Muito recomendado: salão bonito, serviço profissional e bons produtos. Uma aposta segura.'),
+    dishes: T('Montadito de gambas con alioli, tarta de queso', 'Prawn and aioli montadito, cheesecake', 'Montadito crevettes-aïoli, cheesecake', 'Montadito mit Garnelen und Aioli, Käsekuchen', 'Montadito di gamberi con alioli, cheesecake', '蒜泥蛋黄酱大虾小面包、芝士蛋糕', 'Montadito z krewetkami i aioli, sernik', 'Montadito de camarão com aioli, cheesecake'),
   },
   // ───────── Arenal y Plaza Nueva ─────────
   coloniales: {
@@ -184,7 +214,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Taverne de toujours près de la Plaza Nueva : toujours pleine, tapas très bonnes, copieuses et pas chères. Ouvert toute la journée, tous les jours.',
       'Traditionstaverne nahe der Plaza Nueva: immer voll, sehr gute, große und günstige Tapas. Täglich durchgehend geöffnet.',
       'Taverna di sempre vicino a Plaza Nueva: sempre piena, tapas buonissime, abbondanti ed economiche. Aperto tutto il giorno, tutti i giorni.',
-      '新广场附近的老牌酒馆：总是满座，tapas 好吃、份量大又便宜。每天全天营业。'),
+      '新广场附近的老牌酒馆：总是满座，tapas 好吃、份量大又便宜。每天全天营业。',
+      'Tawerna w starym stylu przy Plaza Nueva: zawsze pełna, z bardzo dobrymi, dużymi i tanimi tapas. Otwarta cały dzień, codziennie.',
+      'Uma taberna à moda antiga perto da Plaza Nueva: sempre cheia, com tapas muito boas, grandes e baratas. Aberta o dia todo, todos os dias.'),
   },
   petitcomite: {
     id: 'petitcomite', name: 'Petit Comité', lat: 37.3845776, lng: -5.9967345, placeId: 'ChIJd3Uf3xZsEg0RaoWrHQqV8ns', priceLevel: 'high', phone: '+34 954 22 95 95', photoFrom: 'canabota',
@@ -193,8 +225,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Restaurant plein de charme dans l’Arenal, près des arènes : jolie déco à la lumière tamisée, idéal pour dîner. Service très professionnel.',
       'Restaurant mit viel Charme im Arenal, nahe der Stierkampfarena: schöne Einrichtung, gedämpftes Licht – ideal zum Abendessen. Sehr professioneller Service.',
       'Ristorante pieno di fascino nell’Arenal, vicino all’arena: arredamento bellissimo e luci soffuse, ideale per cena. Servizio molto professionale.',
-      '阿雷纳尔区斗牛场旁极具魅力的餐厅：装修漂亮、灯光柔和，适合晚餐。服务非常专业。'),
-    dishes: T('Croquetas, ensaladilla, albóndigas de retinto, leche frita', 'Croquettes, Russian salad, retinto beef meatballs, fried milk pudding', 'Croquettes, salade russe, boulettes de bœuf retinto, lait frit', 'Kroketten, Russischer Salat, Retinto-Rindfleischbällchen, „leche frita“', 'Crocchette, insalata russa, polpette di manzo retinto, latte fritto', '可乐饼、俄式土豆沙拉、雷蒂恩塔牛肉丸、炸牛奶'),
+      '阿雷纳尔区斗牛场旁极具魅力的餐厅：装修漂亮、灯光柔和，适合晚餐。服务非常专业。',
+      'Urokliwa restauracja w Arenal, przy arenie corridy: piękny wystrój i przyćmione światło – idealna na kolację. Bardzo profesjonalna obsługa.',
+      'Um restaurante charmoso no Arenal, junto à praça de touros: decoração bonita e luz suave – ideal para jantar. Serviço muito profissional.'),
+    dishes: T('Croquetas, ensaladilla, albóndigas de retinto, leche frita', 'Croquettes, Russian salad, retinto beef meatballs, fried milk pudding', 'Croquettes, salade russe, boulettes de bœuf retinto, lait frit', 'Kroketten, Russischer Salat, Retinto-Rindfleischbällchen, „leche frita“', 'Crocchette, insalata russa, polpette di manzo retinto, latte fritto', '可乐饼、俄式土豆沙拉、雷蒂恩塔牛肉丸、炸牛奶', 'Krokiety, sałatka jarzynowa, klopsiki z wołowiny retinto, smażony budyń mleczny', 'Croquetes, salada russa, almôndegas de vitela retinta, leite-creme frito'),
   },
   castizo: {
     id: 'castizo', name: 'Barra Castizo', lat: 37.3890326, lng: -5.9990424, placeId: 'ChIJj582iBFsEg0RBcjNZ0LNhco', priceLevel: 'medium', phone: '+34 955 18 05 62', photoFrom: 'contenedor',
@@ -203,8 +237,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Comptoir avec cuisine ouverte rue Zaragoza : plats spectaculaires, très bien présentés, produits de qualité. Réservez.',
       'Theke mit offener Küche in der Calle Zaragoza: spektakuläre, schön angerichtete Gerichte mit hochwertigen Produkten. Besser reservieren.',
       'Bancone con cucina a vista in calle Zaragoza: piatti spettacolari, ben presentati e con prodotti di qualità. Meglio prenotare.',
-      'Zaragoza 街的开放式厨房吧台：菜品惊艳、摆盘讲究、食材上乘。建议预订。'),
-    dishes: T('Croquetas, carnes y, de postre, tarta de queso', 'Croquettes, meat dishes and cheesecake to finish', 'Croquettes, viandes et cheesecake pour finir', 'Kroketten, Fleischgerichte und zum Schluss Käsekuchen', 'Crocchette, carni e, per finire, cheesecake', '可乐饼、肉类，最后来块芝士蛋糕'),
+      'Zaragoza 街的开放式厨房吧台：菜品惊艳、摆盘讲究、食材上乘。建议预订。',
+      'Bar z otwartą kuchnią przy ulicy Zaragoza: spektakularne, pięknie podane dania z dobrych produktów. Najlepiej zarezerwować.',
+      'Bar com cozinha aberta na rua Zaragoza: pratos espetaculares, muito bem apresentados, com produtos de qualidade. Melhor reservar.'),
+    dishes: T('Croquetas, carnes y, de postre, tarta de queso', 'Croquettes, meat dishes and cheesecake to finish', 'Croquettes, viandes et cheesecake pour finir', 'Kroketten, Fleischgerichte und zum Schluss Käsekuchen', 'Crocchette, carni e, per finire, cheesecake', '可乐饼、肉类，最后来块芝士蛋糕', 'Krokiety, dania mięsne i na koniec sernik', 'Croquetes, carnes e cheesecake para terminar'),
   },
   chunga: {
     id: 'chunga', name: 'La Chunga · Tapas y Platillos', lat: 37.3886863, lng: -6.0019751, placeId: 'ChIJjcJX-BJsEg0R0UheWDwcr9A', priceLevel: 'low', phone: '+34 955 18 08 44', photoFrom: 'templo',
@@ -213,8 +249,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Tapas fusion aux accents asiatiques rue Arjona, près de la gare routière Plaza de Armas. Bon service, desserts généreux.',
       'Fusion-Tapas mit asiatischem Touch in der Calle Arjona, beim Busbahnhof Plaza de Armas. Guter Service, großzügige Desserts.',
       'Tapas fusion con tocco asiatico in calle Arjona, vicino alla stazione degli autobus di Plaza de Armas. Buon servizio e dolci abbondanti.',
-      'Arjona 街的亚洲风味融合 tapas，靠近 Plaza de Armas 汽车站。服务好，甜点份量足。'),
-    dishes: T('Carrillera, alioli de albahaca, queso de cabra', 'Pork cheek, basil aioli, goat’s cheese', 'Joue de porc, aïoli au basilic, fromage de chèvre', 'Schweinebäckchen, Basilikum-Aioli, Ziegenkäse', 'Guancia, alioli al basilico, formaggio di capra', '猪脸肉、罗勒蒜泥蛋黄酱、山羊奶酪'),
+      'Arjona 街的亚洲风味融合 tapas，靠近 Plaza de Armas 汽车站。服务好，甜点份量足。',
+      'Tapas fusion z azjatyckim akcentem przy ulicy Arjona, obok dworca autobusowego Plaza de Armas. Dobra obsługa i solidne desery.',
+      'Tapas de fusão com toque asiático na rua Arjona, junto à rodoviária da Plaza de Armas. Bom serviço e sobremesas generosas.'),
+    dishes: T('Carrillera, alioli de albahaca, queso de cabra', 'Pork cheek, basil aioli, goat’s cheese', 'Joue de porc, aïoli au basilic, fromage de chèvre', 'Schweinebäckchen, Basilikum-Aioli, Ziegenkäse', 'Guancia, alioli al basilico, formaggio di capra', '猪脸肉、罗勒蒜泥蛋黄酱、山羊奶酪', 'Policzki wieprzowe, aioli z bazylią, ser kozi', 'Bochecha de porco, aioli de manjericão, queijo de cabra'),
   },
   // ───────── Santa Cruz y Catedral ─────────
   librero: {
@@ -224,8 +262,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Petite adresse pleine de charme près de la cathédrale (Pasaje Andreu) : fromages, bons vins et tapas maison. Réservez ; fermé le dimanche.',
       'Kleines, charmantes Lokal bei der Kathedrale (Pasaje Andreu): Käse, gute Weine und hausgemachte Tapas. Besser reservieren; sonntags zu.',
       'Localino pieno di fascino vicino alla Cattedrale (Pasaje Andreu): formaggi, buoni vini e tapas casalinghe. Meglio prenotare; domenica chiuso.',
-      '大教堂旁（Andreu 小巷）很有情调的小店：奶酪、好酒和家常 tapas。建议预订，周日休息。'),
-    dishes: T('Tabla de quesos, espinacas con garbanzos', 'Cheese board, spinach with chickpeas', 'Plateau de fromages, épinards aux pois chiches', 'Käseplatte, Spinat mit Kichererbsen', 'Tagliere di formaggi, spinaci con ceci', '奶酪拼盘、鹰嘴豆菠菜'),
+      '大教堂旁（Andreu 小巷）很有情调的小店：奶酪、好酒和家常 tapas。建议预订，周日休息。',
+      'Małe, urokliwe miejsce przy katedrze (Pasaje Andreu): sery, dobre wina i domowe tapas. Najlepiej zarezerwować; w niedzielę zamknięte.',
+      'Um lugar pequeno e charmoso junto à Catedral (Pasaje Andreu): queijos, bons vinhos e tapas caseiras. Melhor reservar; fecha ao domingo.'),
+    dishes: T('Tabla de quesos, espinacas con garbanzos', 'Cheese board, spinach with chickpeas', 'Plateau de fromages, épinards aux pois chiches', 'Käseplatte, Spinat mit Kichererbsen', 'Tagliere di formaggi, spinaci con ceci', '奶酪拼盘、鹰嘴豆菠菜', 'Deska serów, szpinak z ciecierzycą', 'Tábua de queijos, espinafres com grão-de-bico'),
   },
   // ───────── Desayunos y meriendas ─────────
   jester: {
@@ -235,8 +275,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Café de spécialité et jus près des jardins de Murillo, terrasse au soleil. Recommandé pour le petit-déjeuner et le goûter.',
       'Spezialitätenkaffee und Säfte an den Murillo-Gärten, mit sonniger Terrasse. Empfohlen für Frühstück und Nachmittag.',
       'Caffè specialty e spremute vicino ai Giardini di Murillo, con terrazza al sole. Consigliato per colazioni e merende.',
-      '穆里略花园旁的精品咖啡和果汁店，有阳光露台。推荐早餐和下午茶。'),
-    dishes: T('Café de especialidad, zumos, brownie', 'Specialty coffee, juices, brownie', 'Café de spécialité, jus, brownie', 'Spezialitätenkaffee, Säfte, Brownie', 'Caffè specialty, spremute, brownie', '精品咖啡、果汁、布朗尼'),
+      '穆里略花园旁的精品咖啡和果汁店，有阳光露台。推荐早餐和下午茶。',
+      'Kawa specialty i soki przy Ogrodach Murillo, ze słonecznym ogródkiem. Polecamy na śniadanie i podwieczorek.',
+      'Café de especialidade e sucos junto aos Jardins de Murillo, com esplanada ao sol. Recomendado para o café da manhã e o lanche.'),
+    dishes: T('Café de especialidad, zumos, brownie', 'Specialty coffee, juices, brownie', 'Café de spécialité, jus, brownie', 'Spezialitätenkaffee, Säfte, Brownie', 'Caffè specialty, spremute, brownie', '精品咖啡、果汁、布朗尼', 'Kawa specialty, soki, brownie', 'Café de especialidade, sucos, brownie'),
   },
   dodici: {
     id: 'dodici', name: 'Dodici + Brunch', lat: 37.3928795, lng: -6.0019713, placeId: 'ChIJ0Qi7RmptEg0R_O9IaP3u2r4', priceLevel: 'medium', phone: '+34 655 90 03 95', photoFrom: 'otto',
@@ -245,8 +287,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Idéal pour petit-déjeuner et brunch, rue Marqués de Paradas. Portions très généreuses. Tous les jours 8 h–15 h 30.',
       'Ideal zum Frühstück und Brunch, in der Calle Marqués de Paradas. Sehr großzügige Portionen. Täglich 8–15:30 Uhr.',
       'Ideale per colazioni e brunch, in calle Marqués de Paradas. Porzioni molto abbondanti. Tutti i giorni 8:00–15:30.',
-      'Marqués de Paradas 街上的早午餐店，份量很足。每天 8:00–15:30。'),
-    dishes: T('Bagels, tostadas y bowls', 'Bagels, toasts and bowls', 'Bagels, tartines et bowls', 'Bagels, Toasts und Bowls', 'Bagel, toast e bowl', '贝果、吐司和碗餐'),
+      'Marqués de Paradas 街上的早午餐店，份量很足。每天 8:00–15:30。',
+      'Idealne na śniadanie i brunch, przy ulicy Marqués de Paradas. Bardzo duże porcje. Codziennie 8:00–15:30.',
+      'Ideal para café da manhã e brunch, na rua Marqués de Paradas. Porções muito generosas. Todos os dias 8:00–15:30.'),
+    dishes: T('Bagels, tostadas y bowls', 'Bagels, toasts and bowls', 'Bagels, tartines et bowls', 'Bagels, Toasts und Bowls', 'Bagel, toast e bowl', '贝果、吐司和碗餐', 'Bajgle, tosty i bowle', 'Bagels, torradas e bowls'),
   },
   panypiu: {
     id: 'panypiu', name: 'Panypiu', lat: 37.3899245, lng: -5.9896867, placeId: 'ChIJT7VeahtsEg0RJvkal6y3jAM', priceLevel: 'low', phone: '+34 954 21 93 48', photoFrom: 'nini',
@@ -255,8 +299,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Boulangerie-café près de l’Alfalfa : petits-déjeuners géniaux et très bon pain. Fermé le dimanche.',
       'Bäckerei-Café an der Alfalfa: tolles Frühstück und sehr gutes Brot. Sonntags geschlossen.',
       'Panetteria-caffetteria vicino all’Alfalfa: colazioni fantastiche e ottimo pane. Domenica chiuso.',
-      '阿尔法尔法广场旁的面包咖啡店：早餐很棒，面包特别好。周日休息。'),
-    dishes: T('Pan del día, palmera, quiche', 'Fresh bread, palmier pastry, quiche', 'Pain du jour, palmier, quiche', 'Frisches Brot, Schweineohr, Quiche', 'Pane del giorno, ventaglio, quiche', '当日面包、蝴蝶酥、法式咸派'),
+      '阿尔法尔法广场旁的面包咖啡店：早餐很棒，面包特别好。周日休息。',
+      'Piekarnia-kawiarnia przy Alfalfie: świetne śniadania i znakomity chleb. W niedzielę zamknięte.',
+      'Padaria-café perto da Alfalfa: ótimos cafés da manhã e pão excelente. Fecha ao domingo.'),
+    dishes: T('Pan del día, palmera, quiche', 'Fresh bread, palmier pastry, quiche', 'Pain du jour, palmier, quiche', 'Frisches Brot, Schweineohr, Quiche', 'Pane del giorno, ventaglio, quiche', '当日面包、蝴蝶酥、法式咸派', 'Świeży chleb, palmiery, quiche', 'Pão fresco, palmier, quiche'),
   },
   comercio: {
     id: 'comercio', name: 'Bar El Comercio', lat: 37.3907796, lng: -5.992376, placeId: 'ChIJn7ebyRpsEg0R4mdfa4uHpsw', priceLevel: 'low', phone: '+34 665 90 59 85', photoFrom: 'virgen',
@@ -265,8 +311,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Bar centenaire rue Lineros, célèbre pour son petit-déjeuner chocolat-churros faits minute. Fermé le dimanche.',
       'Über hundert Jahre alte Bar in der Calle Lineros, berühmt für Frühstück mit heißer Schokolade und frischen Churros. Sonntags zu.',
       'Bar centenario in calle Lineros, famoso per la colazione con cioccolata e churros fatti al momento. Domenica chiuso.',
-      'Lineros 街的百年老店，以现炸吉事果配热巧克力早餐闻名。周日休息。'),
-    dishes: T('Chocolate con churros', 'Hot chocolate with churros', 'Chocolat chaud et churros', 'Heiße Schokolade mit Churros', 'Cioccolata con churros', '热巧克力配吉事果'),
+      'Lineros 街的百年老店，以现炸吉事果配热巧克力早餐闻名。周日休息。',
+      'Stuletni bar przy ulicy Lineros, słynący ze śniadań z gorącą czekoladą i świeżymi churros. W niedzielę zamknięte.',
+      'Um bar centenário na rua Lineros, famoso pelo café da manhã de chocolate quente com churros feitos na hora. Fecha ao domingo.'),
+    dishes: T('Chocolate con churros', 'Hot chocolate with churros', 'Chocolat chaud et churros', 'Heiße Schokolade mit Churros', 'Cioccolata con churros', '热巧克力配吉事果', 'Gorąca czekolada z churros', 'Chocolate quente com churros'),
   },
   donacarmen: {
     id: 'donacarmen', name: 'Doña Carmen', lat: 37.3920278, lng: -5.9966361, placeId: 'ChIJ____PxFsEg0RwONFNIWAt4I', priceLevel: 'low', phone: '+34 955 67 31 29', photoFrom: 'chia',
@@ -275,8 +323,10 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Café de quartier rue San Eloy, clientèle locale : très bons churros et chocolat au petit-déjeuner. Fermé le dimanche.',
       'Nachbarschaftscafé in der Calle San Eloy mit Stammgästen: sehr gute Churros mit Schokolade zum Frühstück. Sonntags zu.',
       'Caffetteria di quartiere in calle San Eloy, clientela locale: ottimi churros e cioccolata a colazione. Domenica chiuso.',
-      'San Eloy 街的街坊咖啡馆，本地客多：早餐的吉事果和巧克力很棒。周日休息。'),
-    dishes: T('Churros con chocolate, tostada de jamón', 'Churros with chocolate, ham toast', 'Churros au chocolat, tartine au jambon', 'Churros mit Schokolade, Schinkentoast', 'Churros con cioccolata, toast al prosciutto', '吉事果配巧克力、火腿吐司'),
+      'San Eloy 街的街坊咖啡馆，本地客多：早餐的吉事果和巧克力很棒。周日休息。',
+      'Osiedlowa kawiarnia przy ulicy San Eloy, ze stałymi bywalcami: bardzo dobre churros z czekoladą na śniadanie. W niedzielę zamknięte.',
+      'Um café de bairro na rua San Eloy, com clientes habituais: churros com chocolate muito bons no café da manhã. Fecha ao domingo.'),
+    dishes: T('Churros con chocolate, tostada de jamón', 'Churros with chocolate, ham toast', 'Churros au chocolat, tartine au jambon', 'Churros mit Schokolade, Schinkentoast', 'Churros con cioccolata, toast al prosciutto', '吉事果配巧克力、火腿吐司', 'Churros z czekoladą, tost z szynką', 'Churros com chocolate, torrada com presunto'),
   },
   cafevalle: {
     id: 'cafevalle', name: 'Café del Valle', lat: 37.3775254, lng: -5.9983889, placeId: 'ChIJwW5gMjxsEg0RJU1FxRQPsco', priceLevel: 'low', phone: '+34 854 64 31 98', photoFrom: 'comissura',
@@ -285,7 +335,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Café tranquille pour un petit-déjeuner sans hâte, bons jus et bon café.',
       'Ruhiges Café für ein entspanntes Frühstück, mit guten Säften und gutem Kaffee.',
       'Caffetteria tranquilla per una colazione senza fretta, con buone spremute e buon caffè.',
-      '安静的咖啡馆，适合悠闲吃早餐，果汁和咖啡都不错。'),
+      '安静的咖啡馆，适合悠闲吃早餐，果汁和咖啡都不错。',
+      'Spokojna kawiarnia na niespieszne śniadanie, z dobrymi sokami i dobrą kawą.',
+      'Um café tranquilo para um café da manhã sem pressa, com bons sucos e bom café.'),
   },
   alfonsito: {
     id: 'alfonsito', name: 'Alfonsito', lat: 37.3894579, lng: -5.9845948, placeId: 'ChIJHQ0yLA5tEg0RnBOl-BKa1Yc', priceLevel: 'low', phone: '+34 637 12 52 30', photoFrom: 'lamala',
@@ -294,7 +346,9 @@ export const NEW_PLACES: Record<string, SevillaPlace> = {
       'Brunch et goûters place San Agustín, à quelques minutes d’Ibarra : tartines, bagels et jus frais.',
       'Brunch und Nachmittagssnacks an der Plaza de San Agustín, wenige Minuten von Ibarra: Toasts, Bagels, frische Säfte.',
       'Brunch e merende in Plaza de San Agustín, a pochi minuti da Ibarra: toast, bagel e spremute.',
-      '圣阿古斯丁广场上的早午餐和下午茶，离 Ibarra 公寓几分钟：吐司、贝果和鲜榨果汁。'),
+      '圣阿古斯丁广场上的早午餐和下午茶，离 Ibarra 公寓几分钟：吐司、贝果和鲜榨果汁。',
+      'Brunch i podwieczorki na Plaza de San Agustín, kilka minut od Ibarry: tosty, bajgle i świeże soki.',
+      'Brunch e lanches na Plaza de San Agustín, a poucos minutos de Ibarra: torradas, bagels e sucos naturais.'),
   },
 };
 

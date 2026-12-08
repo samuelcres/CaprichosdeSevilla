@@ -16,7 +16,7 @@ function markSeen() {
 
 // Voz: la síntesis de voz del propio navegador, en el idioma de la app.
 const SOUND_KEY = 'cs_host_sound';
-const SPEECH_LANG: Record<Language, string> = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', zh: 'zh-CN' };
+const SPEECH_LANG: Record<Language, string> = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', zh: 'zh-CN', pl: 'pl-PL', pt: 'pt-BR' };
 // Voces femeninas conocidas en iPhone/Mac, Windows/Edge, Chrome y Android, por orden de preferencia.
 const FEMALE_VOICES: Record<Language, string[]> = {
   es: ['mónica', 'monica', 'paulina', 'marisol', 'isabela', 'elvira', 'helena', 'laura', 'lucia', 'ximena', 'dalia', 'sabina', 'google español', 'es-es-x-eea', 'es-es-x-eec', 'es-us-x-esc', 'sandy', 'shelley', 'flo'],
@@ -25,8 +25,10 @@ const FEMALE_VOICES: Record<Language, string[]> = {
   de: ['anna', 'petra', 'helena', 'katja', 'hedda', 'amala', 'marlene', 'vicki', 'google deutsch', 'de-de-x-dea', 'de-de-x-nfh', 'sandy', 'shelley', 'flo'],
   it: ['alice', 'federica', 'paola', 'elsa', 'isabella', 'google italiano', 'it-it-x-kda', 'it-it-x-itb', 'sandy', 'shelley', 'flo'],
   zh: ['tingting', 'ting-ting', 'lili', 'meijia', 'yu-shu', 'huihui', 'yaoyao', 'xiaoxiao', 'xiaoyi', 'google 普通话', 'google 普通話', 'cmn-cn-x-cce', 'cmn-cn-x-ssa'],
+  pl: ['zosia', 'ewa', 'paulina', 'agnieszka', 'zofia', 'marta', 'google polski', 'pl-pl-x-afb', 'pl-pl-x-oda', 'pl-pl-x-zfg'],
+  pt: ['luciana', 'joana', 'catarina', 'francisca', 'fernanda', 'maria', 'helia', 'raquel', 'google português', 'pt-br-x-afs', 'pt-br-x-pte', 'pt-pt-x-sfs', 'pt-pt-x-jfb'],
 };
-const MALE_VOICE = /(\bmale\b|jorge|diego|juan|pablo|alvaro|álvaro|daniel|thomas|oliver|arthur|fred|alex|nicolas|henri|markus|hans|conrad|stefan|luca|cosimo|kangkang|yunxi|yunyang|rocko|reed|eddy|grandpa|ralph|albert|aaron|gordon|rishi|jacques|\bpaul\b|george|david|\bmark\b|\bguy\b|ryan|x-eed|x-eef|x-frb|x-frd|x-deb|x-ded|x-itc|x-itd|x-gbb|x-gbd|x-rjs|x-iol)/i;
+const MALE_VOICE = /(\bmale\b|jorge|diego|juan|pablo|alvaro|álvaro|daniel|thomas|oliver|arthur|fred|alex|nicolas|henri|markus|hans|conrad|stefan|luca|cosimo|kangkang|yunxi|yunyang|rocko|reed|eddy|grandpa|ralph|albert|aaron|gordon|rishi|jacques|\bpaul\b|george|david|\bmark\b|\bguy\b|ryan|x-eed|x-eef|x-frb|x-frd|x-deb|x-ded|x-itc|x-itd|x-gbb|x-gbd|x-rjs|x-iol|krzysztof|jacek|marek|felipe|ricardo|antonio|duarte|cristiano|x-bmg|x-jmk|x-ptd|x-pmj)/i;
 const NOVELTY = /(bad news|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|whisper|jester|organ|superstar|good news|junior|kathy|princess)/i;
 
 const canSpeak = () => typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -44,7 +46,7 @@ function pickVoice(lang: Language): { voice?: SpeechSynthesisVoice; female: bool
     const v = exactFirst.find((x) => id(x).includes(name) && !MALE_VOICE.test(x.name));
     if (v) return { voice: v, female: true };
   }
-  const female = exactFirst.find((v) => /female|mujer|femme|weiblich|donna|女/i.test(id(v)));
+  const female = exactFirst.find((v) => /female|mujer|femme|weiblich|donna|kobieta|feminina|女/i.test(id(v)));
   if (female) return { voice: female, female: true };
   const notMale = exactFirst.find((v) => !MALE_VOICE.test(id(v)));
   return { voice: notMale, female: false };
@@ -56,7 +58,9 @@ const AUDIO_FILE: Record<string, string> = {
   events: '08-eventos', contact: '09-contacto', tools: '10-herramientas', end: '11-despedida',
   audioguides: '12-audioguias', // si falta el MP3, lo lee la voz del móvil
 };
-const hasRecording = (step: string) => step === 'welcome' || step === 'wifi' || step in AUDIO_FILE;
+// Rocío grabó la presentación en 6 idiomas; en polaco y portugués la lee la voz del móvil.
+const RECORDED_LANGS: Language[] = ['es', 'en', 'fr', 'de', 'it', 'zh'];
+const hasRecording = (step: string, lang: Language) => RECORDED_LANGS.includes(lang) && (step === 'welcome' || step === 'wifi' || step in AUDIO_FILE);
 function audioUrl(step: string, lang: Language, apartment: Apartment): string {
   const name = step === 'welcome' ? (apartment === 'ibarra' ? '01-bienvenida-ibarra' : '02-bienvenida-quevedo')
     : step === 'wifi' ? (apartment === 'ibarra' ? '06-wifi-ibarra' : '05-wifi-quevedo')
@@ -147,7 +151,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
 
   const speak = useCallback((t: string) => {
     // Pasos sin audio grabado (p. ej. «audioguías»): voz del móvil directamente.
-    if (!hasRecording(step.id)) { const a0 = audioRef.current; if (a0) { a0.onerror = null; a0.pause(); } speakSynth(t); return; }
+    if (!hasRecording(step.id, lang)) { const a0 = audioRef.current; if (a0) { a0.onerror = null; a0.pause(); } speakSynth(t); return; }
     const a = getAudio();
     if (canSpeak()) window.speechSynthesis.cancel();
     if (!a) { speakSynth(t); return; }
@@ -167,7 +171,7 @@ export default function HostTour({ open, onClose, apartment, lang }: Props) {
   useEffect(() => {
     if (!open || !sound) return;
     const nextStep = HOST_STEPS[i + 1];
-    if (!nextStep || !hasRecording(nextStep.id)) return;
+    if (!nextStep || !hasRecording(nextStep.id, lang)) return;
     const l = document.createElement('link');
     l.rel = 'prefetch'; l.as = 'audio'; l.href = audioUrl(nextStep.id, lang, apartment);
     document.head.appendChild(l);

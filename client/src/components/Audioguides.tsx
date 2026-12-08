@@ -13,7 +13,7 @@ import HostCharacter from '@/components/HostCharacter';
 import type { Apartment, Language } from '@/lib/i18n';
 import {
   AUDIO_LANGS, AUDIO_UI, AudioUI, GUIDES, Guide, LANG_LABEL, LANG_SHORT, NEIGHBOURHOOD_GUIDE, NEIGHBOURHOOD_INTRO,
-  defaultAudioLang, formatTime, guideById, scriptUrl,
+  defaultAudioLang, formatTime, guideById, hasRecordedAudio, preferredAudioLang, scriptUrl,
 } from '@/lib/audioguiasContent';
 import { PlayerState, closePlayer, seekPlayer, startGuide, togglePlayer, usePlayerState } from '@/lib/audioguidePlayer';
 
@@ -86,7 +86,10 @@ function GuideCard({ guide, appLang, ui, featured = false, compact = false, high
   // Idioma: el que suena, o el elegido arriba si existe esa versión.
   const lang: Language = activeLang ?? (guide.audio[preferLang] ? preferLang : defaultAudioLang(guide, appLang));
   const version = guide.audio[lang];
-  const title = version?.title ?? guide.titles[appLang] ?? guide.titles.es;
+  // En idiomas sin grabación (polaco, portugués) el título va en el idioma de la app, no en el del audio.
+  const appTitle = !hasRecordedAudio(appLang) ? guide.titles[appLang] : undefined;
+  const title = appTitle ?? version?.title ?? guide.titles[appLang] ?? guide.titles.es;
+  const titleLang = appTitle ? appLang : version ? lang : undefined;
   const isLoaded = activeLang !== null;
   const isThis = isLoaded && activeLang === lang;
   const idPrefix = `guide-${guide.id}`;
@@ -111,7 +114,7 @@ function GuideCard({ guide, appLang, ui, featured = false, compact = false, high
             className="w-24 h-24 shrink-0 rounded-xl object-cover bg-muted"
           />
           <div className="min-w-0 flex-1 flex flex-col">
-            <h3 id={`${idPrefix}-title`} className="font-bold text-foreground leading-tight" lang={version ? lang : undefined}>{title}</h3>
+            <h3 id={`${idPrefix}-title`} className="font-bold text-foreground leading-tight" lang={titleLang}>{title}</h3>
             <p className="mt-1 text-xs text-muted-foreground leading-snug line-clamp-2">{guide.description[appLang] ?? guide.description.es}</p>
             <div className="mt-auto pt-2 flex items-center gap-2">
               <button
@@ -179,7 +182,7 @@ function GuideCard({ guide, appLang, ui, featured = false, compact = false, high
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         <div>
-          <h3 id={`${idPrefix}-title`} className={`font-bold text-foreground leading-tight ${featured ? 'text-xl' : 'text-lg'}`} lang={version ? lang : undefined}>
+          <h3 id={`${idPrefix}-title`} className={`font-bold text-foreground leading-tight ${featured ? 'text-xl' : 'text-lg'}`} lang={titleLang}>
             {title}
           </h3>
           <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{guide.description[appLang] ?? guide.description.es}</p>
@@ -371,6 +374,12 @@ function ScriptDialog({ target, ui, onClose }: { target: { guide: Guide; lang: L
 
 /* ───────────────────────── Sección completa ───────────────────────── */
 
+// Las audioguías están grabadas en 6 idiomas; en polaco y portugués se explica por qué el audio va en otro idioma.
+const NO_RECORDING_NOTE: Partial<Record<Language, string>> = {
+  pl: 'Rocío nagrała audioprzewodniki w 6 językach, ale nie po polsku. Opisy są po polsku, a nagranie domyślnie po angielsku; możesz wybrać inny język powyżej.',
+  pt: 'A Rocío gravou as audioguias em 6 idiomas, mas não em português. As descrições estão em português e o áudio toca por padrão em espanhol; pode escolher outro idioma acima.',
+};
+
 export default function Audioguides({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const ui = AUDIO_UI[lang] ?? AUDIO_UI.en;
   const playerState = usePlayerState();
@@ -389,8 +398,8 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
   useEffect(() => () => closePlayer(), []);
   const [reading, setReading] = useState<{ guide: Guide; lang: Language } | null>(null);
   // Un solo selector de idioma para todas las audioguías (por defecto, el de la app).
-  const [audioLang, setAudioLang] = useState<Language>(lang);
-  useEffect(() => { setAudioLang(lang); }, [lang]);
+  const [audioLang, setAudioLang] = useState<Language>(() => preferredAudioLang(lang));
+  useEffect(() => { setAudioLang(preferredAudioLang(lang)); }, [lang]);
   const [showMap, setShowMap] = useState(false);
 
   const featuredId = NEIGHBOURHOOD_GUIDE[apartment];
@@ -471,6 +480,9 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
           ui={ui}
           idPrefix="audioguides"
         />
+        {!hasRecordedAudio(lang) && NO_RECORDING_NOTE[lang] && (
+          <p className="text-xs text-muted-foreground" data-testid="audio-fallback-note">{NO_RECORDING_NOTE[lang]}</p>
+        )}
       </div>
 
       <section aria-labelledby="audioguides-neighbourhood" className="space-y-3">

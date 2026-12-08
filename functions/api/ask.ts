@@ -1,12 +1,12 @@
 // Cloudflare Pages Function: POST /api/ask
-// Body: { q: string, lang: 'es'|'en'|'fr'|'de'|'it'|'zh', apartment: 'ibarra'|'quevedo', context: {title,text}[] }
+// Body: { q: string, lang: 'es'|'en'|'fr'|'de'|'it'|'zh'|'pl'|'pt', apartment: 'ibarra'|'quevedo', context: {title,text}[] }
 //
 // Redacta una respuesta corta a la pregunta del huésped usando SOLO los
 // fragmentos de la guía que el buscador de la app ya ha encontrado (context).
 // Usa Workers AI (el mismo binding AI que /api/events). Sin binding responde
 // { answer: null } y la app muestra solo los resultados de la guía.
 
-type Lang = 'es' | 'en' | 'fr' | 'de' | 'it' | 'zh';
+type Lang = 'es' | 'en' | 'fr' | 'de' | 'it' | 'zh' | 'pl' | 'pt';
 
 interface Env {
   AI?: { run: (model: string, input: unknown) => Promise<any> };
@@ -19,6 +19,8 @@ const LANG_NAME: Record<Lang, string> = {
   de: 'German',
   it: 'Italian',
   zh: 'Simplified Chinese',
+  pl: 'Polish',
+  pt: 'Portuguese (neutral, understood in Brazil and Portugal)',
 };
 
 const APT_NAME: Record<string, string> = { ibarra: 'Capricho de Ibarra', quevedo: 'Capricho de Quevedo' };

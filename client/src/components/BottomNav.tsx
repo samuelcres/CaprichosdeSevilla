@@ -13,6 +13,8 @@ const NAV_SHORT: Record<string, { wifi: string; tourism: string; events?: string
   de: { wifi: 'WLAN', tourism: 'Entdecken', events: 'Events' },
   it: { wifi: 'Wi-Fi', tourism: 'Scopri', events: 'Eventi' },
   zh: { wifi: 'Wi-Fi', tourism: '吃喝玩', events: '活动' },
+  pl: { wifi: 'Wi-Fi', tourism: 'Jedz i zwiedzaj', events: 'Wydarzenia' },
+  pt: { wifi: 'Wi-Fi', tourism: 'Comer e ver', events: 'Eventos' },
 };
 
 export default function BottomNav() {

@@ -17,7 +17,7 @@ export default function LanguageSelector({ onSelect, title, subtitle }: Language
         style={{ backgroundImage: `url(${sevilleBgUrl})` }}
       />
       
-      <div className="relative z-10 w-full max-w-2xl text-center space-y-8">
+      <div className="relative z-10 w-full max-w-3xl text-center space-y-8">
         <div className="space-y-3">
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">
             {title}
@@ -25,7 +25,7 @@ export default function LanguageSelector({ onSelect, title, subtitle }: Language
           <p className="text-lg text-muted-foreground">{subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {languages.map((lang) => (
             <Card
               key={lang.code}

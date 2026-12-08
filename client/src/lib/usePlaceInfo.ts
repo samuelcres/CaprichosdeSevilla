@@ -81,6 +81,8 @@ const STATUS_TEXT: Record<string, { open: string; closed: string; closedForever:
   de: { open: 'Jetzt geöffnet', closed: 'Jetzt geschlossen', closedForever: 'Dauerhaft geschlossen', closedTemp: 'Vorübergehend geschlossen', reviews: 'Bewertungen' },
   it: { open: 'Aperto ora', closed: 'Chiuso ora', closedForever: 'Chiuso definitivamente', closedTemp: 'Chiuso temporaneamente', reviews: 'recensioni' },
   zh: { open: '营业中', closed: '已打烊', closedForever: '已永久停业', closedTemp: '暂停营业', reviews: '条评价' },
+  pl: { open: 'Teraz otwarte', closed: 'Teraz zamknięte', closedForever: 'Zamknięte na stałe', closedTemp: 'Tymczasowo zamknięte', reviews: 'opinii' },
+  pt: { open: 'Aberto agora', closed: 'Fechado agora', closedForever: 'Fechado definitivamente', closedTemp: 'Fechado temporariamente', reviews: 'avaliações' },
 };
 export function liveText(lang: string) {
   return STATUS_TEXT[lang] || STATUS_TEXT.en;

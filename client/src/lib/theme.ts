@@ -46,4 +46,6 @@ export const NIGHT_LABEL: Record<string, { night: string; day: string }> = {
   de: { night: 'Nachtmodus', day: 'Tagmodus' },
   it: { night: 'Modalità notte', day: 'Modalità giorno' },
   zh: { night: '夜间模式', day: '日间模式' },
+  pl: { night: 'Tryb nocny', day: 'Tryb dzienny' },
+  pt: { night: 'Modo noturno', day: 'Modo diurno' },
 };

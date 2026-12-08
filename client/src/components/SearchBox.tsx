@@ -55,6 +55,18 @@ const UI: Record<Language, {
     examples: ['大教堂语音导览', 'Wi-Fi密码', '几点退房？', '药店', '从机场怎么来', '在哪里吃tapas'],
     sections: { transport: '交通', checkin: '入住', wifi: 'Wi-Fi和公寓', tourism: '美食与游览', events: '活动', contact: '联系', audioguias: '语音导览' }, clear: '清除',
   },
+  pl: {
+    placeholder: 'Zapytaj o cokolwiek', title: 'Zapytaj przewodnik', hint: 'Wpisz pytanie: Wi-Fi, wymeldowanie, apteka, gdzie zjeść…',
+    answer: 'Odpowiedź', results: 'W przewodniku', open: 'Otwórz', none: 'Nie znalazłem w przewodniku nic na ten temat.', askHost: 'Zapytaj nas na WhatsAppie',
+    examples: ['Audioprzewodnik po katedrze', 'Hasło do Wi-Fi', 'O której jest wymeldowanie?', 'Apteka otwarta teraz', 'Jak dojechać z lotniska', 'Gdzie zjeść tapas'],
+    sections: { transport: 'Transport', checkin: 'Check-in', wifi: 'Wi-Fi i apartament', tourism: 'Jedzenie i zwiedzanie', events: 'Wydarzenia', contact: 'Kontakt', audioguias: 'Audioprzewodniki' }, clear: 'Wyczyść',
+  },
+  pt: {
+    placeholder: 'Pergunte o que quiser', title: 'Pergunte ao guia', hint: 'Escreva a sua pergunta: Wi-Fi, check-out, farmácia, onde comer…',
+    answer: 'Resposta', results: 'No guia', open: 'Abrir', none: 'Não encontrei nada sobre isso no guia.', askHost: 'Pergunte-nos pelo WhatsApp',
+    examples: ['Audioguia da Catedral', 'Senha do Wi-Fi', 'A que horas é o check-out?', 'Farmácia aberta agora', 'Como chegar do aeroporto', 'Onde comer tapas'],
+    sections: { transport: 'Transporte', checkin: 'Check-in', wifi: 'Wi-Fi e apartamento', tourism: 'Comer e visitar', events: 'Eventos', contact: 'Contato', audioguias: 'Audioguias' }, clear: 'Limpar',
+  },
 };
 
 async function askAI(q: string, lang: Language, apartment: Apartment, hits: SearchHit[], signal: AbortSignal): Promise<string | null> {

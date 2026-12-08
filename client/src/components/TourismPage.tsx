@@ -312,7 +312,7 @@ interface RestaurantCardProps {
 }
 
 const MENU_LABEL: Record<string, string> = {
-  es: 'Ver carta', en: 'See menu', fr: 'Voir la carte', de: 'Speisekarte', it: 'Vedi menù', zh: '查看菜单',
+  es: 'Ver carta', en: 'See menu', fr: 'Voir la carte', de: 'Speisekarte', it: 'Vedi menù', zh: '查看菜单', pl: 'Zobacz menu', pt: 'Ver cardápio',
 };
 
 const RECOMMEND_LABEL: Record<string, string> = {
@@ -322,6 +322,8 @@ const RECOMMEND_LABEL: Record<string, string> = {
   de: 'Unsere Empfehlung:',
   it: 'Ti consigliamo:',
   zh: '推荐：',
+  pl: 'Polecamy:',
+  pt: 'Recomendamos:',
 };
 
 function RestaurantCard({ restaurant, index, category, t, apartment, lang, number, anchor }: RestaurantCardProps) {
@@ -449,6 +451,8 @@ const REC_UI: Record<string, { near: string; all: string; map: string; hideMap: 
   de: { near: 'In der Nähe', all: 'Ganz Sevilla', map: 'Auf der Karte', hideMap: 'Karte ausblenden', intro: 'Unsere Lieblingsorte, wenige Gehminuten entfernt.', allIntro: 'Unsere Favoriten in der ganzen Stadt, nach Vierteln. Minuten zu Fuß ab deiner Wohnung.', list: 'Liste in Google Maps öffnen' },
   it: { near: 'Vicino all’appartamento', all: 'Tutta Siviglia', map: 'Vedi sulla mappa', hideMap: 'Nascondi mappa', intro: 'I nostri posti preferiti a pochi minuti a piedi.', allIntro: 'I nostri preferiti in tutta la città, per zone. I minuti sono a piedi dal tuo appartamento.', list: 'Apri la lista in Google Maps' },
   zh: { near: '公寓附近', all: '整个塞维利亚', map: '在地图上查看', hideMap: '隐藏地图', intro: '步行几分钟可到的我们的最爱。', allIntro: '我们在全城的最爱，按区域划分。时间为从公寓步行的分钟数。', list: '在 Google 地图中打开列表' },
+  pl: { near: 'Blisko apartamentu', all: 'Cała Sewilla', map: 'Pokaż na mapie', hideMap: 'Ukryj mapę', intro: 'Nasze ulubione miejsca kilka minut pieszo stąd.', allIntro: 'Nasze ulubione miejsca w całym mieście, według dzielnic. Minuty to czas dojścia pieszo od apartamentu.', list: 'Otwórz listę w Google Maps' },
+  pt: { near: 'Perto do apartamento', all: 'Toda Sevilha', map: 'Ver no mapa', hideMap: 'Ocultar mapa', intro: 'Os nossos lugares favoritos a poucos minutos a pé.', allIntro: 'Os nossos favoritos por toda a cidade, por zona. Os minutos são o tempo a pé desde o seu apartamento.', list: 'Abrir a lista no Google Maps' },
 };
 
 function RecSection({ value, icon, title, places, category, t, apartment, lang }: {
@@ -619,7 +623,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
                     className="w-full rounded-lg"
                     frameBorder="0"
                     scrolling="yes"
-                    src={`https://www.civitatis.com/widget-activities/?agencyId=40972&agencyUserId=44118&display=cosy&cant=6&lang=${currentLanguage === 'zh' ? 'en' : currentLanguage}&currency=EUR&destination=57&transfer=0&cmp=Widget_Sevilla_ES&width=100%&height=700px&hideButton=0&centerContent=1&typeSelection=all&color=325bdf&typography=Montserrat&removeBackground=1&showShadow=1&roundedButtons=1`}
+                    src={`https://www.civitatis.com/widget-activities/?agencyId=40972&agencyUserId=44118&display=cosy&cant=6&lang=${currentLanguage === 'zh' || currentLanguage === 'pl' ? 'en' : currentLanguage}&currency=EUR&destination=57&transfer=0&cmp=Widget_Sevilla_ES&width=100%&height=700px&hideButton=0&centerContent=1&typeSelection=all&color=325bdf&typography=Montserrat&removeBackground=1&showShadow=1&roundedButtons=1`}
                     loading="lazy"
                     title="Civitatis"
                     style={{ minHeight: '700px', maxWidth: '100%', height: '700px' }}

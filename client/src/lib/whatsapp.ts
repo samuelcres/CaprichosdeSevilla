@@ -13,6 +13,8 @@ const GREETING: Record<Language, (apt: string) => string> = {
   de: (a) => `Hallo, ich bin Gast im ${a}. `,
   it: (a) => `Ciao, sono ospite al ${a}. `,
   zh: (a) => `您好，我是 ${a} 的住客。`,
+  pl: (a) => `Dzień dobry, jestem gościem w ${a}. `,
+  pt: (a) => `Olá, sou hóspede do ${a}. `,
 };
 
 export function hostWhatsAppLink(apartment: Apartment | null | undefined, lang: Language) {

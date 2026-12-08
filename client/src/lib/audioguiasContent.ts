@@ -75,6 +75,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Turm mit vielen Epochen, ein Hof, der an die Moschee erinnert, und ein Altar, den man lesen lernt. Rocío zeigt dir die Kathedrale von innen und außen.',
       it: 'Una torre dalle molte epoche, un cortile che ricorda la moschea e una pala d’altare da imparare a guardare. Rocío ti racconta la Cattedrale dentro e fuori.',
       zh: '一座历经多个时代的塔、一处让人想起清真寺的庭院、一座需要学着去看的祭坛画。Rocío 带你从里到外读懂大教堂。',
+      pl: 'Wieża o wielu życiach, dziedziniec pamiętający meczet i ołtarz, który uczysz się czytać. Rocío pokazuje ci katedrę od środka i z zewnątrz.',
+      pt: 'Uma torre com muitas vidas, um pátio que lembra a mesquita e um retábulo que se aprende a ler. A Rocío mostra-lhe a Catedral por dentro e por fora.',
     },
     alt: {
       es: 'La Giralda y la fachada gótica de la Catedral de Sevilla entre naranjos',
@@ -83,6 +85,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Die Giralda und die gotische Fassade der Kathedrale von Sevilla zwischen Orangenbäumen',
       it: 'La Giralda e la facciata gotica della Cattedrale di Siviglia tra gli aranci',
       zh: '橙树之间的 Giralda 塔与塞维利亚大教堂哥特式立面',
+      pl: 'Giralda i gotycka fasada katedry w Sewilli w otoczeniu drzew pomarańczowych',
+      pt: 'A Giralda e a fachada gótica da Catedral de Sevilha emolduradas por laranjeiras',
     },
   },
   '02': {
@@ -95,6 +99,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Palast, der sich ständig verändert hat: von islamischen Spuren über den Palast Peters I. und den Patio de las Doncellas bis zu den Gärten.',
       it: 'Un palazzo che non ha mai smesso di cambiare: dalle tracce islamiche al palazzo di Pietro I, il Patio de las Doncellas e giardini che invitano a guardare ancora.',
       zh: '一座从未停止变化的宫殿：从伊斯兰时期的痕迹到佩德罗一世的宫殿，再到少女庭院和令人流连的花园。',
+      pl: 'Pałac, który nigdy nie przestał się zmieniać: od śladów islamskich po pałac Piotra I, Dziedziniec Panien i ogrody, które zachęcają, by patrzeć dalej.',
+      pt: 'Um palácio que nunca parou de mudar: dos vestígios islâmicos ao palácio de Pedro I, o Pátio das Donzelas e jardins que convidam a continuar olhando.',
     },
     alt: {
       es: 'Patio de las Doncellas del Real Alcázar de Sevilla, con su estanque y arcos de yesería',
@@ -103,6 +109,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Der Patio de las Doncellas im Real Alcázar von Sevilla mit Wasserbecken und Stuckbögen',
       it: 'Il Patio de las Doncellas del Real Alcázar di Siviglia, con la vasca e gli archi in stucco',
       zh: '塞维利亚王宫的少女庭院，水池与灰泥雕饰拱廊',
+      pl: 'Dziedziniec Panien w Królewskim Alcázarze w Sewilli, z basenem i arkadami ze stiukami',
+      pt: 'O Pátio das Donzelas do Real Alcázar de Sevilha, com o seu tanque e arcos de estuque',
     },
   },
   '03': {
@@ -115,6 +123,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Die Ausstellung von 1929 wollte ein neues Sevilla zeigen. Lerne die Plaza de España, ihre Keramik und den schattigen Parque de María Luisa zu lesen.',
       it: 'L’esposizione del 1929 voleva mostrare una nuova Siviglia. Impara a leggere la Plaza de España, le sue ceramiche e l’ombra ordinata del Parco di María Luisa.',
       zh: '1929 年博览会想展示一个全新的塞维利亚。学着读懂西班牙广场、它的瓷砖，以及 María Luisa 公园精心安排的树荫。',
+      pl: 'Wystawa z 1929 roku miała pokazać nową Sewillę. Naucz się czytać Plaza de España, jej ceramikę i zacieniony układ Parku Marii Luizy.',
+      pt: 'A exposição de 1929 quis mostrar uma nova Sevilha. Aprenda a ler a Plaza de España, a sua cerâmica e o desenho sombreado do Parque de María Luisa.',
     },
     alt: {
       es: 'Vista de la Plaza de España de Sevilla con sus torres, el canal y la fuente central',
@@ -123,6 +133,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Blick auf die Plaza de España in Sevilla mit Türmen, Kanal und Brunnen',
       it: 'Veduta della Plaza de España di Siviglia con le torri, il canale e la fontana centrale',
       zh: '塞维利亚西班牙广场全景：塔楼、运河与中央喷泉',
+      pl: 'Widok na Plaza de España w Sewilli z wieżami, kanałem i centralną fontanną',
+      pt: 'Vista da Plaza de España de Sevilha com as suas torres, o canal e a fonte central',
     },
   },
   '04': {
@@ -135,6 +147,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Haus, das nach Fadriques Reise neue Formen annahm: der Patio, die Azulejos, die Treppe und Skulpturen im Gespräch mit der Antike.',
       it: 'Una casa che ha imparato nuove forme dopo il viaggio di Fadrique: il patio, gli azulejos, lo scalone e le sculture in dialogo con l’Antichità.',
       zh: 'Fadrique 的旅行让这座宅邸学会了新的样貌：庭院、瓷砖、楼梯，以及与古典时代对话的雕塑。',
+      pl: 'Dom, który nauczył się nowych form po podróży Fadrique: dziedziniec, kafle, schody i rzeźby w dialogu z antykiem.',
+      pt: 'Uma casa que aprendeu novas formas depois da viagem de Fadrique: o pátio, os azulejos, a escadaria e esculturas em diálogo com a Antiguidade.',
     },
     alt: {
       es: 'Patio principal de la Casa de Pilatos con su fuente central y arcos de yesería',
@@ -143,6 +157,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Hauptpatio der Casa de Pilatos mit Brunnen und Stuckbögen',
       it: 'Patio principale della Casa de Pilatos con la fontana centrale e gli archi in stucco',
       zh: '彼拉多宫主庭院，中央喷泉与灰泥雕饰拱廊',
+      pl: 'Główny dziedziniec Casa de Pilatos z centralną fontanną i arkadami ze stiukami',
+      pt: 'Pátio principal da Casa de Pilatos, com a fonte central e arcos de estuque',
     },
   },
   '05': {
@@ -155,6 +171,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Haus mit vielen Leben: das Kloster, das ihm den Namen gab, ein Patio zum Schauenlernen, sein Garten und die Erinnerung an Antonio Machado.',
       it: 'Una casa dalle molte vite: il monastero che le ha dato il nome, un patio da imparare a guardare, il giardino e il ricordo di Antonio Machado.',
       zh: '一座有过许多人生的宅邸：赋予它名字的修道院、值得细看的庭院、花园，以及诗人 Antonio Machado 的记忆。',
+      pl: 'Dom o wielu życiach: klasztor, od którego wziął nazwę, dziedziniec, z którego można się uczyć, ogród i pamięć o Antonio Machado.',
+      pt: 'Uma casa com muitas vidas: o convento que lhe deu o nome, um pátio com que aprender, o seu jardim e a memória de Antonio Machado.',
     },
     alt: {
       es: 'Patio principal del Palacio de las Dueñas, con arcos amarillos, fuente y jardín',
@@ -163,6 +181,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Hauptpatio des Palacio de las Dueñas mit gelben Bögen, Brunnen und Garten',
       it: 'Patio principale del Palazzo di Las Dueñas, con archi gialli, fontana e giardino',
       zh: '杜埃尼亚斯宫主庭院：黄色拱廊、喷泉与花园',
+      pl: 'Główny dziedziniec Pałacu Dueñas z żółtymi arkadami, fontanną i ogrodem',
+      pt: 'Pátio principal do Palacio de las Dueñas, com arcos amarelos, fonte e jardim',
     },
   },
   '06': {
@@ -175,6 +195,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Platz voller Geschichten und eine Kirche, die neu beginnen musste. Rocío erklärt dir Bauweise, Licht und den großen Hochaltar.',
       it: 'Una piazza piena di storie e una chiesa che ha dovuto ricominciare da capo. Rocío ti aiuta a capirne struttura, luce e il grande retablo maggiore.',
       zh: '一座充满故事的广场，一座不得不重新开始的教堂。Rocío 带你理解它的结构、光线和宏伟的主祭坛画。',
+      pl: 'Plac pełen historii i kościół, który musiał zaczynać od nowa. Rocío pomaga zrozumieć jego konstrukcję, światło i wielki ołtarz główny.',
+      pt: 'Uma praça cheia de histórias e uma igreja que teve de recomeçar. A Rocío ajuda-o a entender a sua estrutura, a sua luz e o grande retábulo-mor.',
     },
     alt: {
       es: 'Fachada de ladrillo rojo y piedra de la Iglesia del Salvador de Sevilla',
@@ -183,6 +205,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Fassade aus rotem Backstein und Naturstein der Kirche El Salvador in Sevilla',
       it: 'Facciata in mattoni rossi e pietra della Chiesa del Salvador a Siviglia',
       zh: '塞维利亚萨尔瓦多教堂的红砖石材立面',
+      pl: 'Fasada z czerwonej cegły i kamienia kościoła El Salvador w Sewilli',
+      pt: 'Fachada de tijolo vermelho e pedra da Igreja do Salvador, em Sevilha',
     },
   },
   '07': {
@@ -195,6 +219,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Kloster, das zum Museum wurde: seine Patios, die Barockkirche und die Blicke von Zurbarán, Murillo und den Zigarrenarbeiterinnen.',
       it: 'Un convento che ha imparato a essere museo: i patii, la chiesa barocca e gli sguardi di Zurbarán, Murillo e delle sigaraie.',
       zh: '一座学会成为博物馆的修道院：庭院、巴洛克教堂，以及 Zurbarán、Murillo 和卷烟女工的目光。',
+      pl: 'Klasztor, który nauczył się być muzeum: dziedzińce, barokowy kościół i spojrzenia Zurbarána, Murilla i robotnic z fabryki cygar.',
+      pt: 'Um convento que aprendeu a ser museu: os seus pátios, a igreja barroca e o olhar de Zurbarán, Murillo e das cigarreiras.',
     },
     alt: {
       es: 'Claustro del Aljibe del Museo de Bellas Artes de Sevilla, con pozo y columnas',
@@ -203,6 +229,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Der Kreuzgang des Aljibe im Museum der Schönen Künste von Sevilla mit Brunnen und Säulen',
       it: 'Il chiostro dell’Aljibe del Museo di Belle Arti di Siviglia, con pozzo e colonne',
       zh: '塞维利亚美术博物馆的蓄水池回廊，水井与石柱',
+      pl: 'Krużganek Cysterny w Muzeum Sztuk Pięknych w Sewilli, ze studnią i kolumnami',
+      pt: 'O Claustro do Aljibe do Museu de Belas Artes de Sevilha, com o poço e as colunas',
     },
   },
   '08': {
@@ -215,6 +243,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Viertel, das man beim Schauen versteht: die Geschichte der Judería, das Bild der Plaza de Doña Elvira, die Plaza de Santa Cruz, Murillo und die Venerables.',
       it: 'Un quartiere che si impara guardando: la storia della judería, l’immagine costruita intorno a Doña Elvira, la piazza di Santa Cruz, Murillo e i Venerables.',
       zh: '一个需要用眼睛去学习的街区：犹太区的历史、Doña Elvira 广场的形象塑造、圣十字广场、Murillo 与 Venerables 医院。',
+      pl: 'Dzielnica, którą poznaje się patrząc: historia dzielnicy żydowskiej, wizerunek zbudowany wokół Doña Elvira, plac Santa Cruz, Murillo i Venerables.',
+      pt: 'Um bairro que se aprende olhando: a história da judiaria, a imagem construída em torno de Doña Elvira, a praça de Santa Cruz, Murillo e os Venerables.',
     },
     alt: {
       es: 'Plaza de Doña Elvira, en el barrio de Santa Cruz, con fuente y naranjos',
@@ -223,6 +253,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Plaza de Doña Elvira im Viertel Santa Cruz mit Brunnen und Orangenbäumen',
       it: 'Plaza de Doña Elvira, nel quartiere di Santa Cruz, con fontana e aranci',
       zh: '圣十字街区的 Doña Elvira 广场，喷泉与橙树',
+      pl: 'Plaza de Doña Elvira w dzielnicy Santa Cruz, z fontanną i drzewami pomarańczowymi',
+      pt: 'Plaza de Doña Elvira, no bairro de Santa Cruz, com fonte e laranjeiras',
     },
   },
   '09': {
@@ -235,6 +267,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Das andere Ufer: die Brücke, die sich wandelte, ohne ihr Bild zu verlieren, der Altozano, der Ton der Töpfer, Santa Ana und ein Flamenco jenseits der Postkarte.',
       it: 'L’altra sponda: il ponte che è cambiato senza perdere la sua immagine, l’Altozano, l’argilla dei vasai, Santa Ana e un flamenco che non sta in una cartolina.',
       zh: '河的另一岸：一座改变却未失原貌的桥、Altozano 广场、陶工的黏土、圣安娜教堂，以及明信片装不下的弗拉门戈。',
+      pl: 'Drugi brzeg: most, który się zmienił, nie tracąc swojego wizerunku, Altozano, glina garncarzy, Santa Ana i flamenco, które nie mieści się na pocztówce.',
+      pt: 'A outra margem: a ponte que mudou sem perder a sua imagem, o Altozano, o barro dos oleiros, Santa Ana e um flamenco que não cabe num postal.',
     },
     alt: {
       es: 'Puente de Isabel II (puente de Triana) iluminado de noche sobre el Guadalquivir',
@@ -243,6 +277,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Die Isabel-II.-Brücke (Triana-Brücke) nachts beleuchtet über dem Guadalquivir',
       it: 'Il ponte di Isabel II (ponte di Triana) illuminato di notte sul Guadalquivir',
       zh: '夜色中横跨瓜达尔基维尔河的伊莎贝尔二世桥（Triana 桥）',
+      pl: 'Most Izabeli II (Triana) oświetlony nocą nad Gwadalkiwirem',
+      pt: 'A Ponte de Isabel II (Triana) iluminada à noite sobre o Guadalquivir',
     },
   },
   '10': {
@@ -255,6 +291,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Eine Stadt mit Blick aufs Wasser: die Torre del Oro und ihr Name, der Atlantikhafen El Arenal, die Atarazanas, La Caridad und die Maestranza.',
       it: 'Una città che guardava all’acqua: la Torre del Oro e il suo nome, il porto atlantico dell’Arenal, le Atarazanas, la Caridad e la Maestranza.',
       zh: '一座面向河水的城市：黄金塔与它的名字、El Arenal 的大西洋港口、造船厂、慈善医院与斗牛场。',
+      pl: 'Miasto zwrócone ku wodzie: Torre del Oro i jej nazwa, atlantycki port El Arenal, stocznie Atarazanas, La Caridad i Maestranza.',
+      pt: 'Uma cidade virada para a água: a Torre del Oro e o seu nome, o porto atlântico do Arenal, os estaleiros das Atarazanas, a Caridad e a Maestranza.',
     },
     alt: {
       es: 'La Torre del Oro a orillas del Guadalquivir, con barcos en el río',
@@ -263,6 +301,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Die Torre del Oro am Ufer des Guadalquivir mit Booten auf dem Fluss',
       it: 'La Torre del Oro sulle rive del Guadalquivir, con barche sul fiume',
       zh: '瓜达尔基维尔河畔的黄金塔，河上停泊着船只',
+      pl: 'Torre del Oro nad brzegiem Gwadalkiwiru, z łodziami na rzece',
+      pt: 'A Torre del Oro na margem do Guadalquivir, com barcos no rio',
     },
   },
   '11': {
@@ -275,6 +315,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Ein Viertel an einer alten Grenze: wie die Stampflehmmauer entstand, ihre Tore, was die Stadt bewahrte, und die Basilika der Esperanza.',
       it: 'Un quartiere lungo un’antica frontiera: come fu costruita la cinta in terra battuta, le sue porte, ciò che la città ha deciso di conservare e la basilica della Esperanza.',
       zh: '紧邻古老边界的街区：夯土城墙如何筑起、城门、城市选择保留的部分，以及 Esperanza 圣殿。',
+      pl: 'Dzielnica przy dawnej granicy: jak zbudowano mur z ubitej ziemi, jego bramy, co miasto postanowiło zachować i bazylika La Esperanza.',
+      pt: 'Um bairro junto a uma antiga fronteira: como se ergueu a muralha de taipa, as suas portas, o que a cidade decidiu conservar e a Basílica da Esperanza.',
     },
     alt: {
       es: 'Tramo de las murallas de la Macarena, con torre almenada, visto desde intramuros',
@@ -283,6 +325,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Abschnitt der Macarena-Stadtmauer mit Zinnenturm, von innen gesehen',
       it: 'Tratto delle mura della Macarena con torre merlata, visto dall’interno',
       zh: '从城内望去的 Macarena 城墙与带垛口的塔楼',
+      pl: 'Fragment murów Macareny z blankowaną wieżą, widziany od strony miasta',
+      pt: 'Troço das muralhas da Macarena com uma torre ameada, visto de dentro da cidade',
     },
   },
   '12': {
@@ -295,6 +339,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Zwei Arten, sich zu begegnen: römische Säulen mit Renaissance-Botschaft auf der Alameda und in San Lorenzo eine Kirche aus vielen Epochen und die Verehrung des Gran Poder.',
       it: 'Due modi di incontrarsi: colonne romane con un messaggio rinascimentale sull’Alameda e, a San Lorenzo, una chiesa costruita per tappe e la devozione al Gran Poder.',
       zh: '两种相聚的方式：林荫广场上带着文艺复兴寓意的罗马石柱，以及圣洛伦索分阶段建成的教堂和对 Gran Poder 的信仰。',
+      pl: 'Dwa sposoby spotkania: rzymskie kolumny z renesansowym przesłaniem na Alamedzie oraz, w San Lorenzo, kościół budowany etapami i kult Gran Poder.',
+      pt: 'Duas formas de encontro: colunas romanas com mensagem renascentista na Alameda e, em San Lorenzo, uma igreja construída por etapas e a devoção ao Gran Poder.',
     },
     alt: {
       es: 'Columnas romanas de la Alameda de Hércules coronadas por Hércules y Julio César',
@@ -303,6 +349,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Römische Säulen der Alameda de Hércules mit Herkules und Julius Cäsar',
       it: 'Colonne romane dell’Alameda de Hércules sormontate da Ercole e Giulio Cesare',
       zh: '赫拉克勒斯林荫广场上的罗马石柱，顶端是赫拉克勒斯与凯撒像',
+      pl: 'Rzymskie kolumny na Alameda de Hércules zwieńczone posągami Herkulesa i Juliusza Cezara',
+      pt: 'Colunas romanas da Alameda de Hércules coroadas por Hércules e Júlio César',
     },
   },
   '13': {
@@ -315,6 +363,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Von der Calle Quevedo zur Plaza de la Encarnación: ein verschwundenes Kloster, ein Markt, der 37 Jahre wartete, Las Setas, das Antiquarium und die Calle Regina.',
       it: 'Da calle Quevedo a plaza de la Encarnación: un convento scomparso, un mercato che ha atteso 37 anni, Las Setas, l’Antiquarium e calle Regina.',
       zh: '从 Quevedo 街到 Encarnación 广场：消失的修道院、等待了 37 年的市场、Las Setas、Antiquarium 与 Regina 街。',
+      pl: 'Od ulicy Quevedo do Plaza de la Encarnación: zniknięty klasztor, targ, który czekał 37 lat, Las Setas, Antiquarium i ulica Regina.',
+      pt: 'Da rua Quevedo à Plaza de la Encarnación: um convento desaparecido, um mercado que esperou 37 anos, as Setas, o Antiquarium e a rua Regina.',
     },
     alt: {
       es: 'Estructura de madera de Las Setas (Metropol Parasol) en la plaza de la Encarnación',
@@ -323,6 +373,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Die Holzkonstruktion von Las Setas (Metropol Parasol) auf der Plaza de la Encarnación',
       it: 'La struttura in legno di Las Setas (Metropol Parasol) in plaza de la Encarnación',
       zh: 'Encarnación 广场上 Las Setas（都市阳伞）的木结构',
+      pl: 'Drewniana konstrukcja Las Setas (Metropol Parasol) na Plaza de la Encarnación',
+      pt: 'A estrutura de madeira das Setas (Metropol Parasol) na Plaza de la Encarnación',
     },
   },
   '14': {
@@ -335,6 +387,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Von der Calle Conde de Ibarra aus: die Kirche San Bartolomé, in Etappen erbaut, die Erinnerung an die Judería und an 1391, Mercedarias, Levíes und der Mañara-Palast.',
       it: 'Da calle Conde de Ibarra: la chiesa di San Bartolomé, costruita per tappe, la memoria della judería e del 1391, Mercedarias, Levíes e il palazzo di Mañara.',
       zh: '从 Conde de Ibarra 街出发：分阶段建成的圣巴托洛梅教堂、犹太区与 1391 年的记忆、Mercedarias、Levíes 与 Mañara 宫。',
+      pl: 'Od ulicy Conde de Ibarra: kościół San Bartolomé budowany etapami, pamięć o dzielnicy żydowskiej i roku 1391, Mercedarias, Levíes i pałac Mañara.',
+      pt: 'Da rua Conde de Ibarra: a igreja de San Bartolomé, construída por etapas, a memória da judiaria e de 1391, as Mercedarias, Levíes e o palácio de Mañara.',
     },
     alt: {
       es: 'Portada y torre de la iglesia de San Bartolomé vistas desde la calle San Bartolomé',
@@ -343,6 +397,8 @@ const EXTRA: Record<string, GuideExtra> = {
       de: 'Portal und Glockenturm der Kirche San Bartolomé von der Calle San Bartolomé aus',
       it: 'Portale e campanile della chiesa di San Bartolomé visti da calle San Bartolomé',
       zh: '从 San Bartolomé 街望去的圣巴托洛梅教堂大门与钟楼',
+      pl: 'Portal i dzwonnica kościoła San Bartolomé widziane z ulicy San Bartolomé',
+      pt: 'Portal e campanário da igreja de San Bartolomé vistos da rua San Bartolomé',
     },
   },
 };
@@ -355,8 +411,34 @@ export interface Guide extends GuideExtra {
   sourceUrl: string;
 }
 
+// Rocío grabó las audioguías en 6 idiomas (AUDIO_LANGS). En el resto de idiomas de la app
+// los textos sí están traducidos, y el audio se ofrece en el idioma más cercano.
+const AUDIO_FALLBACK: Partial<Record<Language, Language[]>> = { pl: ['en', 'es'], pt: ['es', 'en'] };
+export const hasRecordedAudio = (lang: Language) => AUDIO_LANGS.includes(lang);
+export const preferredAudioLang = (appLang: Language): Language =>
+  hasRecordedAudio(appLang) ? appLang : AUDIO_FALLBACK[appLang]?.[0] ?? 'en';
+
+// Títulos en los idiomas sin grabación (el catálogo generado solo trae los 6 grabados).
+const EXTRA_TITLES: Partial<Record<Language, Record<string, string>>> = {
+  pl: {
+    '01': 'Katedra i Giralda', '02': 'Królewski Alcázar', '03': 'Plaza de España i Park Marii Luizy',
+    '04': 'Casa de Pilatos', '05': 'Pałac Dueñas: dom o wielu życiach', '06': 'Kościół El Salvador',
+    '07': 'Muzeum Sztuk Pięknych', '08': 'Dzielnica Santa Cruz', '09': 'Triana',
+    '10': 'El Arenal i Torre del Oro', '11': 'La Macarena i jej mury', '12': 'Alameda de Hércules i San Lorenzo',
+    '13': 'Encarnación–Regina i Las Setas — Capricho de Quevedo', '14': 'San Bartolomé i dawna dzielnica żydowska — Capricho de Ibarra',
+  },
+  pt: {
+    '01': 'A Catedral e a Giralda', '02': 'Real Alcázar', '03': 'Plaza de España e Parque de María Luisa',
+    '04': 'Casa de Pilatos', '05': 'Palacio de las Dueñas: uma casa com muitas vidas', '06': 'Igreja do Salvador',
+    '07': 'Museu de Belas Artes', '08': 'Bairro de Santa Cruz', '09': 'Triana',
+    '10': 'O Arenal e a Torre del Oro', '11': 'A Macarena e as suas muralhas', '12': 'Alameda de Hércules e San Lorenzo',
+    '13': 'Encarnación–Regina e as Setas — Capricho de Quevedo', '14': 'San Bartolomé e a antiga judiaria — Capricho de Ibarra',
+  },
+};
+
 export const GUIDES: Guide[] = Object.values(catalog.guides).map((g) => ({
   ...g,
+  titles: { ...g.titles, pl: EXTRA_TITLES.pl![g.id] ?? g.titles.en, pt: EXTRA_TITLES.pt![g.id] ?? g.titles.en },
   ...EXTRA[g.id],
   sourceUrl: commons(EXTRA[g.id].credit.file),
 }));
@@ -399,6 +481,8 @@ export const NEIGHBOURHOOD_INTRO: Record<Apartment, L6> = {
     de: 'Capricho de Quevedo liegt in der Calle Quevedo 11. Von deiner Haustür aus begleitet dich Rocío zur Plaza de la Encarnación, zu Las Setas und in die Calle Regina.',
     it: 'Capricho de Quevedo si trova in calle Quevedo 11. Dalla tua porta, Rocío ti accompagna in plaza de la Encarnación, a Las Setas e in calle Regina.',
     zh: 'Capricho de Quevedo 位于 Quevedo 街 11 号。Rocío 从你家门口出发，带你前往 Encarnación 广场、Las Setas 和 Regina 街。',
+    pl: 'Capricho de Quevedo mieści się przy ulicy Quevedo 11. Spod twoich drzwi Rocío zabiera cię na Plaza de la Encarnación, do Las Setas i na ulicę Regina.',
+    pt: 'O Capricho de Quevedo fica na rua Quevedo, 11. A partir da sua porta, a Rocío leva-o à Plaza de la Encarnación, às Setas e à rua Regina.',
   },
   ibarra: {
     es: 'Capricho de Ibarra está en la calle Conde de Ibarra 11–13. Desde tu puerta, Rocío te descubre San Bartolomé y la antigua Judería.',
@@ -407,6 +491,8 @@ export const NEIGHBOURHOOD_INTRO: Record<Apartment, L6> = {
     de: 'Capricho de Ibarra liegt in der Calle Conde de Ibarra 11–13. Von deiner Haustür aus zeigt dir Rocío San Bartolomé und das alte jüdische Viertel.',
     it: 'Capricho de Ibarra si trova in calle Conde de Ibarra 11–13. Dalla tua porta, Rocío ti fa scoprire San Bartolomé e l’antica Judería.',
     zh: 'Capricho de Ibarra 位于 Conde de Ibarra 街 11–13 号。Rocío 从你家门口出发，带你认识 San Bartolomé 与旧犹太街区。',
+    pl: 'Capricho de Ibarra mieści się przy ulicy Conde de Ibarra 11–13. Spod twoich drzwi Rocío pokazuje ci San Bartolomé i dawną dzielnicę żydowską.',
+    pt: 'O Capricho de Ibarra fica na rua Conde de Ibarra, 11–13. A partir da sua porta, a Rocío apresenta-lhe San Bartolomé e a antiga judiaria.',
   },
 };
 
@@ -734,14 +820,106 @@ export const AUDIO_UI: Record<Language, AudioUI> = {
     walkFromApartment: '距公寓约 {d} · 步行约 {n} 分钟',
     directions: '路线',
   },
+  pl: {
+    sectionTitle: 'Odkryj Sewillę z Rocío',
+    sectionIntro: '14 audioprzewodników kulturalnych z narracją Rocío. Słuchaj we własnym tempie i zatrzymuj, kiedy chcesz popatrzeć, pospacerować lub odpocząć.',
+    menuTitle: 'Odkryj Sewillę z Rocío',
+    menuDesc: 'Audioprzewodniki kulturalne',
+    neighbourhood: 'Poznaj swoją okolicę',
+    explore: 'Odkrywaj Sewillę',
+    exploreIntro: 'Pozostałe 13 audioprzewodników z kolekcji.',
+    listen: 'Posłuchaj audioprzewodnika',
+    pause: 'Pauza',
+    resume: 'Wznów',
+    play: 'Odtwórz',
+    read: 'Przeczytaj przewodnik',
+    audioLanguage: 'Język nagrania',
+    notYet: 'Wkrótce',
+    durationNote: 'Długość nagrania. Zwiedzanie lub spacer trwa dłużej.',
+    elapsed: 'Upłynęło',
+    remaining: 'Pozostało',
+    seek: 'Pozycja w audioprzewodniku',
+    chapters: 'Rozdziały',
+    close: 'Zamknij',
+    back10: 'Cofnij o 10 sekund',
+    forward10: 'Do przodu o 10 sekund',
+    sources: 'Źródła',
+    loadingScript: 'Wczytywanie przewodnika…',
+    scriptError: 'Nie udało się wczytać tekstu. Spróbuj ponownie.',
+    audioError: 'Nie udało się wczytać nagrania. Sprawdź połączenie i spróbuj ponownie.',
+    photo: 'Zdjęcie',
+    photoChanges: 'przycięte i przeskalowane',
+    featured: 'Twoja okolica',
+    nowPlaying: 'Teraz odtwarzane',
+    aboutAudio: 'Narracja głosem syntetycznym z oryginalną muzyką. Fakty i legendy są wyraźnie rozdzielone.',
+    mapShow: 'Pokaż mapę audioprzewodników',
+    mapHide: 'Ukryj mapę',
+    mapTitle: 'Mapa audioprzewodników',
+    yourApartment: 'Twój apartament',
+    viewCard: 'Zobacz kartę',
+    locate: 'Gdzie jestem',
+    locating: 'Ustalanie twojej lokalizacji…',
+    youAreHere: 'Jesteś tutaj',
+    locationDenied: 'Nie mamy uprawnień do twojej lokalizacji. Możesz na nie zezwolić w ustawieniach przeglądarki.',
+    locationError: 'Nie udało się ustalić twojej lokalizacji. Spróbuj ponownie.',
+    walkFromYou: '≈ {d} · {n} min pieszo od miejsca, w którym jesteś',
+    walkFromApartment: '≈ {d} · {n} min pieszo od twojego apartamentu',
+    directions: 'Jak dojść',
+  },
+  pt: {
+    sectionTitle: 'Descubra Sevilha com a Rocío',
+    sectionIntro: '14 audioguias culturais narradas pela Rocío. Ouça ao seu ritmo e pause sempre que quiser olhar, caminhar ou descansar.',
+    menuTitle: 'Descubra Sevilha com a Rocío',
+    menuDesc: 'Audioguias culturais',
+    neighbourhood: 'Conheça o seu bairro',
+    explore: 'Explore Sevilha',
+    exploreIntro: 'As outras 13 audioguias da coleção.',
+    listen: 'Ouvir a audioguia',
+    pause: 'Pausa',
+    resume: 'Retomar',
+    play: 'Reproduzir',
+    read: 'Ler o guia',
+    audioLanguage: 'Idioma do áudio',
+    notYet: 'Em breve',
+    durationNote: 'Duração do áudio. A visita ou o passeio levam mais tempo.',
+    elapsed: 'Decorrido',
+    remaining: 'Restante',
+    seek: 'Posição na audioguia',
+    chapters: 'Capítulos',
+    close: 'Fechar',
+    back10: 'Recuar 10 segundos',
+    forward10: 'Avançar 10 segundos',
+    sources: 'Fontes',
+    loadingScript: 'Carregando o guia…',
+    scriptError: 'Não foi possível carregar o texto. Tente de novo.',
+    audioError: 'Não foi possível carregar o áudio. Verifique a ligação e tente de novo.',
+    photo: 'Foto',
+    photoChanges: 'recortada e redimensionada',
+    featured: 'O seu bairro',
+    nowPlaying: 'A tocar agora',
+    aboutAudio: 'Narração com voz sintética e música original. Factos e lendas são contados claramente separados.',
+    mapShow: 'Ver o mapa das audioguias',
+    mapHide: 'Ocultar mapa',
+    mapTitle: 'Mapa das audioguias',
+    yourApartment: 'O seu apartamento',
+    viewCard: 'Ver ficha',
+    locate: 'Onde estou',
+    locating: 'Localizando você…',
+    youAreHere: 'Você está aqui',
+    locationDenied: 'Não temos permissão para ver a sua localização. Pode permiti-la nas definições do navegador.',
+    locationError: 'Não foi possível obter a sua localização. Tente de novo.',
+    walkFromYou: '≈ {d} · {n} min a pé de onde você está',
+    walkFromApartment: '≈ {d} · {n} min a pé do seu apartamento',
+    directions: 'Como chegar',
+  },
 };
 
-export const LANG_LABEL: Record<Language, string> = { es: 'Español', en: 'English', fr: 'Français', de: 'Deutsch', it: 'Italiano', zh: '中文' };
-export const LANG_SHORT: Record<Language, string> = { es: 'ES', en: 'EN', fr: 'FR', de: 'DE', it: 'IT', zh: '中文' };
+export const LANG_LABEL: Record<Language, string> = { es: 'Español', en: 'English', fr: 'Français', de: 'Deutsch', it: 'Italiano', zh: '中文', pl: 'Polski', pt: 'Português' };
+export const LANG_SHORT: Record<Language, string> = { es: 'ES', en: 'EN', fr: 'FR', de: 'DE', it: 'IT', zh: '中文', pl: 'PL', pt: 'PT' };
 
-// Idioma inicial del audio: el de la app si existe la versión; si no, inglés y después español.
+// Idioma inicial del audio: el de la app si existe la versión; si no, el de respaldo (polaco → inglés, portugués → español) y después inglés/español.
 export function defaultAudioLang(guide: Guide, appLang: Language): Language {
-  for (const l of [appLang, 'en', 'es'] as Language[]) if (guide.audio[l]) return l;
+  for (const l of [appLang, ...(AUDIO_FALLBACK[appLang] ?? ['en', 'es'])] as Language[]) if (guide.audio[l]) return l;
   return AUDIO_LANGS.find((l) => guide.audio[l]) ?? 'es';
 }
 

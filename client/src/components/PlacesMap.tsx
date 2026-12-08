@@ -14,6 +14,8 @@ const UI: Record<Language, { home: string; go: string; see: string; min: (n: num
   de: { home: 'Deine Wohnung', go: 'Route', see: 'Details', min: (n) => `${n} Min. zu Fuß` },
   it: { home: 'Il tuo appartamento', go: 'Indicazioni', see: 'Vedi scheda', min: (n) => `${n} min a piedi` },
   zh: { home: '你的公寓', go: '路线', see: '查看详情', min: (n) => `步行 ${n} 分钟` },
+  pl: { home: 'Twój apartament', go: 'Jak dojść', see: 'Zobacz szczegóły', min: (n) => `${n} min pieszo` },
+  pt: { home: 'O seu apartamento', go: 'Como chegar', see: 'Ver detalhes', min: (n) => `${n} min a pé` },
 };
 
 const badge = (html: string, size = 28, bg = '#ea7a3b', radius = '9999px') =>
