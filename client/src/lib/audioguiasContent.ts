@@ -33,7 +33,7 @@ import foto12s from '@assets/audioguias/guia-12-480.webp';
 import foto13s from '@assets/audioguias/guia-13-480.webp';
 import foto14s from '@assets/audioguias/guia-14-480.webp';
 
-export const AUDIO_LANGS: Language[] = ['es', 'en', 'fr', 'de', 'it', 'zh'];
+export const AUDIO_LANGS: Language[] = ['es', 'en', 'fr', 'de', 'it', 'zh', 'pl', 'pt'];
 
 // Dónde están publicados los MP3. Por defecto, en la propia web (client/public/audio/audioguias).
 // Si algún día se mueven a otro almacenamiento (p. ej. Cloudflare R2), basta con VITE_AUDIOGUIAS_BASE_URL.
@@ -411,34 +411,15 @@ export interface Guide extends GuideExtra {
   sourceUrl: string;
 }
 
-// Rocío grabó las audioguías en 6 idiomas (AUDIO_LANGS). En el resto de idiomas de la app
-// los textos sí están traducidos, y el audio se ofrece en el idioma más cercano.
+// Rocío grabó las audioguías en los 8 idiomas de la app (AUDIO_LANGS; portugués de Brasil).
+// Si algún día falta una versión, el audio se ofrece en el idioma más cercano.
 const AUDIO_FALLBACK: Partial<Record<Language, Language[]>> = { pl: ['en', 'es'], pt: ['es', 'en'] };
 export const hasRecordedAudio = (lang: Language) => AUDIO_LANGS.includes(lang);
 export const preferredAudioLang = (appLang: Language): Language =>
   hasRecordedAudio(appLang) ? appLang : AUDIO_FALLBACK[appLang]?.[0] ?? 'en';
 
-// Títulos en los idiomas sin grabación (el catálogo generado solo trae los 6 grabados).
-const EXTRA_TITLES: Partial<Record<Language, Record<string, string>>> = {
-  pl: {
-    '01': 'Katedra i Giralda', '02': 'Królewski Alcázar', '03': 'Plaza de España i Park Marii Luizy',
-    '04': 'Casa de Pilatos', '05': 'Pałac Dueñas: dom o wielu życiach', '06': 'Kościół El Salvador',
-    '07': 'Muzeum Sztuk Pięknych', '08': 'Dzielnica Santa Cruz', '09': 'Triana',
-    '10': 'El Arenal i Torre del Oro', '11': 'La Macarena i jej mury', '12': 'Alameda de Hércules i San Lorenzo',
-    '13': 'Encarnación–Regina i Las Setas — Capricho de Quevedo', '14': 'San Bartolomé i dawna dzielnica żydowska — Capricho de Ibarra',
-  },
-  pt: {
-    '01': 'A Catedral e a Giralda', '02': 'Real Alcázar', '03': 'Plaza de España e Parque de María Luisa',
-    '04': 'Casa de Pilatos', '05': 'Palacio de las Dueñas: uma casa com muitas vidas', '06': 'Igreja do Salvador',
-    '07': 'Museu de Belas Artes', '08': 'Bairro de Santa Cruz', '09': 'Triana',
-    '10': 'O Arenal e a Torre del Oro', '11': 'A Macarena e as suas muralhas', '12': 'Alameda de Hércules e San Lorenzo',
-    '13': 'Encarnación–Regina e as Setas — Capricho de Quevedo', '14': 'San Bartolomé e a antiga judiaria — Capricho de Ibarra',
-  },
-};
-
 export const GUIDES: Guide[] = Object.values(catalog.guides).map((g) => ({
   ...g,
-  titles: { ...g.titles, pl: EXTRA_TITLES.pl![g.id] ?? g.titles.en, pt: EXTRA_TITLES.pt![g.id] ?? g.titles.en },
   ...EXTRA[g.id],
   sourceUrl: commons(EXTRA[g.id].credit.file),
 }));

@@ -86,7 +86,7 @@ function GuideCard({ guide, appLang, ui, featured = false, compact = false, high
   // Idioma: el que suena, o el elegido arriba si existe esa versión.
   const lang: Language = activeLang ?? (guide.audio[preferLang] ? preferLang : defaultAudioLang(guide, appLang));
   const version = guide.audio[lang];
-  // En idiomas sin grabación (polaco, portugués) el título va en el idioma de la app, no en el del audio.
+  // Si la app está en un idioma sin grabación, el título va en el idioma de la app, no en el del audio.
   const appTitle = !hasRecordedAudio(appLang) ? guide.titles[appLang] : undefined;
   const title = appTitle ?? version?.title ?? guide.titles[appLang] ?? guide.titles.es;
   const titleLang = appTitle ? appLang : version ? lang : undefined;
@@ -374,12 +374,6 @@ function ScriptDialog({ target, ui, onClose }: { target: { guide: Guide; lang: L
 
 /* ───────────────────────── Sección completa ───────────────────────── */
 
-// Las audioguías están grabadas en 6 idiomas; en polaco y portugués se explica por qué el audio va en otro idioma.
-const NO_RECORDING_NOTE: Partial<Record<Language, string>> = {
-  pl: 'Rocío nagrała audioprzewodniki w 6 językach, ale nie po polsku. Opisy są po polsku, a nagranie domyślnie po angielsku; możesz wybrać inny język powyżej.',
-  pt: 'A Rocío gravou as audioguias em 6 idiomas, mas não em português. As descrições estão em português e o áudio toca por padrão em espanhol; pode escolher outro idioma acima.',
-};
-
 export default function Audioguides({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const ui = AUDIO_UI[lang] ?? AUDIO_UI.en;
   const playerState = usePlayerState();
@@ -480,9 +474,6 @@ export default function Audioguides({ apartment, lang }: { apartment: Apartment;
           ui={ui}
           idPrefix="audioguides"
         />
-        {!hasRecordedAudio(lang) && NO_RECORDING_NOTE[lang] && (
-          <p className="text-xs text-muted-foreground" data-testid="audio-fallback-note">{NO_RECORDING_NOTE[lang]}</p>
-        )}
       </div>
 
       <section aria-labelledby="audioguides-neighbourhood" className="space-y-3">

@@ -11,7 +11,9 @@ los idiomas ya integrados se conservan.
 Qué hace:
   - Comprueba cada MP3 contra manifest.json y contra el inventario
     (scripts/audioguias/inventario.csv): id, idioma, nombre, SHA-256 y duración real (ffprobe).
-  - Copia los MP3 SIN modificarlos a client/public/audio/audioguias/ (una sola biblioteca compartida).
+  - Publica los MP3 en client/public/audio/audioguias/ (una sola biblioteca compartida),
+    recodificados a MP3 mono 64 kb/s como el resto de la biblioteca (voz: mismo resultado y la mitad de peso).
+    El SHA-256 del catálogo es el del original entregado.
   - Publica cada guion (capítulos + fuentes) como JSON en client/public/audio/audioguias/guiones/.
   - Regenera client/src/lib/audioguias.generated.json con el catálogo que usa la app.
 """
@@ -22,7 +24,7 @@ PUBLIC = os.path.join(ROOT, 'client', 'public', 'audio', 'audioguias')
 SCRIPTS_OUT = os.path.join(PUBLIC, 'guiones')
 CATALOG = os.path.join(ROOT, 'client', 'src', 'lib', 'audioguias.generated.json')
 INVENTORY = os.path.join(ROOT, 'scripts', 'audioguias', 'inventario.csv')
-LANGS = ['es', 'en', 'fr', 'de', 'it', 'zh']
+LANGS = ['es', 'en', 'fr', 'de', 'it', 'zh', 'pl', 'pt']
 IDS = ['%02d' % i for i in range(1, 15)]
 
 
@@ -50,8 +52,8 @@ def main(packs):
     with open(INVENTORY, newline='', encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
             inventory[(row['id'], row['language'])] = row
-    if len(inventory) != 84:
-        fail(f'el inventario debería tener 84 filas y tiene {len(inventory)}')
+    if len(inventory) != 14 * len(LANGS):
+        fail(f'el inventario debería tener {14 * len(LANGS)} filas y tiene {len(inventory)}')
 
     catalog = {'guides': {}}
     if os.path.exists(CATALOG):
@@ -82,23 +84,35 @@ def main(packs):
             if abs(real - g['duration_seconds']) > 1.5:
                 fail(f'{expected}: duración real {real:.1f}s ≠ manifest {g["duration_seconds"]}s')
 
-            # Audio: copia exacta, sin recodificar
+            # Audio: MP3 mono 64 kb/s (igual que el resto de la biblioteca). Si ya está publicado, no se toca.
             dst = os.path.join(PUBLIC, expected)
-            if not (os.path.exists(dst) and sha256(dst) == g['sha256']):
-                shutil.copyfile(src, dst)
+            if not os.path.exists(dst):
+                tmp = dst + '.tmp.mp3'
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-map_metadata', '-1', '-ac', '1',
+                                '-ar', '44100', '-b:a', '64k', tmp], check=True)
+                if abs(probe_seconds(tmp) - real) > 1.5:
+                    os.remove(tmp)
+                    fail(f'{expected}: la versión recodificada no dura lo mismo que el original')
+                os.replace(tmp, dst)
 
-            # Guion para «Leer la guía»
-            with open(os.path.join(pack, 'guiones', expected.replace('.mp3', '.json')), encoding='utf-8') as f:
-                script = json.load(f)
-            if script['id'] != gid or script['language'] != lang:
-                fail(f'{expected}: el guion no corresponde')
-            used = {i for ch in script['chapters'] for i in ch.get('source_ids', [])}
-            with open(os.path.join(SCRIPTS_OUT, expected.replace('.mp3', '.json')), 'w', encoding='utf-8') as f:
-                json.dump({
-                    'title': script['title'],
-                    'chapters': [{'title': c['title'], 'paragraphs': c['paragraphs']} for c in script['chapters']],
-                    'sources': [s for s in script['sources'] if s['id'] in used] or script['sources'],
-                }, f, ensure_ascii=False, separators=(',', ':'))
+            # Guion para «Leer la guía». Si el paquete aún no trae guiones/, el audio se publica igual
+            # (se avisa) y basta con volver a ejecutar el script cuando lleguen.
+            script_src = os.path.join(pack, 'guiones', expected.replace('.mp3', '.json'))
+            script_dst = os.path.join(SCRIPTS_OUT, expected.replace('.mp3', '.json'))
+            if os.path.exists(script_src):
+                with open(script_src, encoding='utf-8') as f:
+                    script = json.load(f)
+                if script['id'] != gid or script['language'] != lang:
+                    fail(f'{expected}: el guion no corresponde')
+                used = {i for ch in script['chapters'] for i in ch.get('source_ids', [])}
+                with open(script_dst, 'w', encoding='utf-8') as f:
+                    json.dump({
+                        'title': script['title'],
+                        'chapters': [{'title': c['title'], 'paragraphs': c['paragraphs']} for c in script['chapters']],
+                        'sources': [s for s in script['sources'] if s['id'] in used] or script['sources'],
+                    }, f, ensure_ascii=False, separators=(',', ':'))
+            elif not os.path.exists(script_dst):
+                print(f'AVISO: {expected} sin guion; «Leer la guía» no funcionará hasta añadirlo')
 
             entry = catalog['guides'].setdefault(gid, {'id': gid, 'slug': slug, 'audio': {}})
             if entry['slug'] != slug:
@@ -117,7 +131,7 @@ def main(packs):
 
     catalog['guides'] = {k: catalog['guides'][k] for k in sorted(catalog['guides'])}
     for gid, g in catalog['guides'].items():
-        # Títulos oficiales de las 84 versiones (del inventario), aunque falte algún MP3
+        # Títulos oficiales de todas las versiones (del inventario), aunque falte algún MP3
         g['titles'] = {l: inventory[(gid, l)]['title'] for l in LANGS}
         g['audio'] = {l: g['audio'][l] for l in LANGS if l in g['audio']}
     with open(CATALOG, 'w', encoding='utf-8') as f:

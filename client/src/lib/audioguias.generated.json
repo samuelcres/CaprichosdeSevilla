@@ -243,6 +243,86 @@
       }
      ],
      "sha256": "de4e694c13d017a94fb34901d0b5b2c3cae9fe9ff446687f5a0d11f93c11eeb1"
+    },
+    "pl": {
+     "title": "Katedra i Giralda",
+     "file": "pl-01-catedral-giralda.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Jedna wieża, wiele epok",
+       "start": 3.0
+      },
+      {
+       "title": "Dziedziniec, który przypomina o meczecie",
+       "start": 91.37
+      },
+      {
+       "title": "Budowanie katedry z kamienia i światła",
+       "start": 224.32
+      },
+      {
+       "title": "Retabulum: jak oglądać opowieść",
+       "start": 342.89
+      },
+      {
+       "title": "Budynek, w którym również się słucha",
+       "start": 480.21
+      },
+      {
+       "title": "Pamięć o królach i podróżach",
+       "start": 614.13
+      },
+      {
+       "title": "Giralda od zewnątrz i od środka",
+       "start": 751.65
+      },
+      {
+       "title": "To, co zostaje w spojrzeniu",
+       "start": 885.94
+      }
+     ],
+     "sha256": "b392868e31dd3e47a7b112d14230d70da6a895817835534ea277ec0b130600b1"
+    },
+    "pt": {
+     "title": "Catedral e Giralda",
+     "file": "pt-01-catedral-giralda.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Uma torre, muitas etapas",
+       "start": 3.0
+      },
+      {
+       "title": "O pátio que lembra a mesquita",
+       "start": 66.76
+      },
+      {
+       "title": "Construir uma catedral de pedra e luz",
+       "start": 197.02
+      },
+      {
+       "title": "O retábulo: aprender a olhar uma história",
+       "start": 332.51
+      },
+      {
+       "title": "Um edifício onde também se escuta",
+       "start": 465.25
+      },
+      {
+       "title": "Memórias de reis e viagens",
+       "start": 600.49
+      },
+      {
+       "title": "A Giralda, por dentro e por fora",
+       "start": 730.04
+      },
+      {
+       "title": "O que fica no olhar",
+       "start": 876.1
+      }
+     ],
+     "sha256": "93a8e97400a17e37d1e2f1d83af5e8c3a0fc661cebd30b996aa63c135031b4c4"
     }
    },
    "titles": {
@@ -251,7 +331,9 @@
     "fr": "La Cathédrale et la Giralda",
     "de": "Kathedrale und Giralda",
     "it": "La Cattedrale e la Giralda",
-    "zh": "塞维利亚大教堂与 Giralda 塔"
+    "zh": "塞维利亚大教堂与 Giralda 塔",
+    "pl": "Katedra i Giralda",
+    "pt": "Catedral e Giralda"
    }
   },
   "02": {
@@ -497,6 +579,86 @@
       }
      ],
      "sha256": "24c91ce9da5ce1f6b0ddbb5bb89fd8e5aff60102f3fe5dd0c2b2ad8b0c58c16b"
+    },
+    "pl": {
+     "title": "Real Alcázar",
+     "file": "pl-02-real-alcazar.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Pałac, który nigdy nie przestał się zmieniać",
+       "start": 3.0
+      },
+      {
+       "title": "Ślady islamu i Sala de la Justicia",
+       "start": 81.65
+      },
+      {
+       "title": "Pedro Pierwszy i fasada jego pałacu",
+       "start": 211.73
+      },
+      {
+       "title": "Patio de las Doncellas: dziedziniec z odzyskanym ogrodem",
+       "start": 339.99
+      },
+      {
+       "title": "Salón de Embajadores i Patio de las Muñecas: dwie skale pałacu",
+       "start": 482.48
+      },
+      {
+       "title": "Palacio Gótico i ogród poniżej poziomu dziedzińca",
+       "start": 595.06
+      },
+      {
+       "title": "Casa de la Contratación i obraz świata Atlantyku",
+       "start": 723.49
+      },
+      {
+       "title": "Ogrody i spojrzenie na dalszą część wizyty",
+       "start": 861.39
+      }
+     ],
+     "sha256": "4c9a760c7680c2dd8830a769c078eff54f477955227505e5c1fa81a5a1319258"
+    },
+    "pt": {
+     "title": "Real Alcázar",
+     "file": "pt-02-real-alcazar.mp3",
+     "duration": 924.1,
+     "chapters": [
+      {
+       "title": "Um palácio que nunca deixou de mudar",
+       "start": 3.0
+      },
+      {
+       "title": "Os vestígios islâmicos e a Sala de la Justicia",
+       "start": 80.81
+      },
+      {
+       "title": "Pedro Primeiro e a fachada de seu palácio",
+       "start": 201.15
+      },
+      {
+       "title": "Las Doncellas: um pátio que recuperou seu jardim",
+       "start": 314.87
+      },
+      {
+       "title": "Embajadores e Muñecas: duas escalas de palácio",
+       "start": 467.57
+      },
+      {
+       "title": "O Palacio Gótico e o jardim sob a terra",
+       "start": 580.83
+      },
+      {
+       "title": "A Casa de la Contratación e uma pintura do Atlântico",
+       "start": 697.04
+      },
+      {
+       "title": "Os jardins e um olhar para continuar",
+       "start": 824.41
+      }
+     ],
+     "sha256": "a6f19e6b28daad3ad061516379764cf39978fbaf5a3c7e6f6fc1287e8092d4b8"
     }
    },
    "titles": {
@@ -505,7 +667,9 @@
     "fr": "Le Real Alcázar",
     "de": "Real Alcázar – Der Königspalast von Sevilla",
     "it": "Real Alcázar: il palazzo reale di Siviglia",
-    "zh": "塞维利亚王宫：不断演变的宫殿"
+    "zh": "塞维利亚王宫：不断演变的宫殿",
+    "pl": "Real Alcázar",
+    "pt": "Real Alcázar"
    }
   },
   "03": {
@@ -751,6 +915,86 @@
       }
      ],
      "sha256": "0ec72861f7d7538965c8b0191ef34e4f16132790b8c1346f9b3acb5067dde18a"
+    },
+    "pl": {
+     "title": "Plaza de España i Parque de María Luisa",
+     "file": "pl-03-plaza-espana-parque-maria-luisa.mp3",
+     "duration": 953.2,
+     "chapters": [
+      {
+       "title": "Otwarty plac i ogród, który warto poznać",
+       "start": 3.0
+      },
+      {
+       "title": "Od ogrodów San Telmo do parku publicznego",
+       "start": 82.02
+      },
+      {
+       "title": "Wystawa, która miała pokazać nową Sewillę",
+       "start": 209.38
+      },
+      {
+       "title": "Jak przyjrzeć się architekturze ogromnego placu",
+       "start": 334.71
+      },
+      {
+       "title": "Opowieść o kraju zapisana w ceramice",
+       "start": 462.63
+      },
+      {
+       "title": "Forestier i sztuka komponowania cienia",
+       "start": 593.38
+      },
+      {
+       "title": "Drzewo, poeta i trzy pawilony",
+       "start": 724.55
+      },
+      {
+       "title": "Spojrzenie, które zostanie z tobą",
+       "start": 880.21
+      }
+     ],
+     "sha256": "ca498b36eb9e4afdc7835606578108f3cd2efef14652ad953e8e4a610c82c183"
+    },
+    "pt": {
+     "title": "Plaza de España e Parque de María Luisa",
+     "file": "pt-03-plaza-espana-parque-maria-luisa.mp3",
+     "duration": 933.9,
+     "chapters": [
+      {
+       "title": "Uma praça aberta, um jardim para descobrir",
+       "start": 3.0
+      },
+      {
+       "title": "Dos jardins de San Telmo ao parque público",
+       "start": 71.61
+      },
+      {
+       "title": "A exposição que queria apresentar uma nova Sevilla",
+       "start": 189.02
+      },
+      {
+       "title": "Como observar a arquitetura em uma praça tão grande",
+       "start": 324.36
+      },
+      {
+       "title": "Um país contado em cerâmica",
+       "start": 446.42
+      },
+      {
+       "title": "Forestier e a arte de organizar a sombra",
+       "start": 585.31
+      },
+      {
+       "title": "Uma árvore, um poeta e três pavilhões",
+       "start": 713.32
+      },
+      {
+       "title": "Um novo olhar para levar com você",
+       "start": 864.58
+      }
+     ],
+     "sha256": "1cf6c6aadd1b04b186f9fbf553c843b5effe5f1a4be957332dd348887f1b11c2"
     }
    },
    "titles": {
@@ -759,7 +1003,9 @@
     "fr": "Plaza de España et parc de María Luisa",
     "de": "Plaza de España und Parque de María Luisa",
     "it": "Plaza de España e Parco di María Luisa",
-    "zh": "西班牙广场与 María Luisa 公园"
+    "zh": "西班牙广场与 María Luisa 公园",
+    "pl": "Plaza de España i Parque de María Luisa",
+    "pt": "Plaza de España e Parque de María Luisa"
    }
   },
   "04": {
@@ -1005,6 +1251,86 @@
       }
      ],
      "sha256": "0995356c30c0bb9e00b40c054f078c34e4475c0c0464b542441ec8e8c5dc2812"
+    },
+    "pl": {
+     "title": "Casa de Pilatos",
+     "file": "pl-04-casa-pilatos.mp3",
+     "duration": 938.2,
+     "chapters": [
+      {
+       "title": "Dom, który przyswajał nowe formy",
+       "start": 3.0
+      },
+      {
+       "title": "Założyciele, woda i codzienne życie",
+       "start": 96.35
+      },
+      {
+       "title": "Fadrique i podróż, która zmieniła pałac",
+       "start": 208.93
+      },
+      {
+       "title": "Dziedziniec i widoczne różnice",
+       "start": 335.66
+      },
+      {
+       "title": "Azulejos, czyli piękno tworzone za pomocą form",
+       "start": 455.91
+      },
+      {
+       "title": "Kaplica i schody: dwa spojrzenia w górę",
+       "start": 579.82
+      },
+      {
+       "title": "Rzeźby, ogrody i spotkania ze starożytnością",
+       "start": 720.09
+      },
+      {
+       "title": "Co warto zachować z tego spojrzenia",
+       "start": 858.07
+      }
+     ],
+     "sha256": "fed5cf30da1147230ce1b3da560f504b8b6c4b02ebff2a6c210109544342deca"
+    },
+    "pt": {
+     "title": "Casa de Pilatos",
+     "file": "pt-04-casa-pilatos.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Uma casa que aprendeu novas formas",
+       "start": 3.0
+      },
+      {
+       "title": "Os fundadores, a água e a vida doméstica",
+       "start": 76.33
+      },
+      {
+       "title": "Fadrique: uma viagem que mudou o palácio",
+       "start": 195.66
+      },
+      {
+       "title": "O pátio: descobrir as diferenças",
+       "start": 329.19
+      },
+      {
+       "title": "Azulejos: beleza produzida com moldes",
+       "start": 459.88
+      },
+      {
+       "title": "A capela e a escadaria: duas maneiras de olhar para cima",
+       "start": 593.26
+      },
+      {
+       "title": "Esculturas, jardins e diálogos com a Antiguidade",
+       "start": 744.55
+      },
+      {
+       "title": "Levar consigo uma maneira de olhar",
+       "start": 878.03
+      }
+     ],
+     "sha256": "6e8ce512904ab563bd0f3c6b253ec415b542ac42786c9ce35a294fdff91cdf89"
     }
    },
    "titles": {
@@ -1013,7 +1339,9 @@
     "fr": "La Casa de Pilatos",
     "de": "Casa de Pilatos – Ein Palast im Wandel",
     "it": "Casa de Pilatos",
-    "zh": "彼拉多宫：一座不断生长的塞维利亚宅邸"
+    "zh": "彼拉多宫：一座不断生长的塞维利亚宅邸",
+    "pl": "Casa de Pilatos",
+    "pt": "Casa de Pilatos"
    }
   },
   "05": {
@@ -1259,6 +1587,86 @@
       }
      ],
      "sha256": "f4e77aff30737c14bd5841fb7fbb68ee81550179a870a6a037fce9d366c8705a"
+    },
+    "pl": {
+     "title": "Pałac Las Dueñas",
+     "file": "pl-05-palacio-duenas.mp3",
+     "duration": 884.2,
+     "chapters": [
+      {
+       "title": "Dom, który miał wiele żyć",
+       "start": 3.0
+      },
+      {
+       "title": "Nazwa, którą pozostawił klasztor",
+       "start": 93.87
+      },
+      {
+       "title": "Jak odczytywać dziedziniec",
+       "start": 206.7
+      },
+      {
+       "title": "Ogród także ma swoją historię",
+       "start": 329.63
+      },
+      {
+       "title": "Dzieła, którym warto przyjrzeć się z bliska",
+       "start": 444.1
+      },
+      {
+       "title": "Machado i dom z mieszkaniami na wynajem",
+       "start": 558.57
+      },
+      {
+       "title": "Przywracać przestrzeń, mieszkać i udostępniać",
+       "start": 685.39
+      },
+      {
+       "title": "Co zabieramy ze sobą z Las Dueñas",
+       "start": 812.75
+      }
+     ],
+     "sha256": "99ad3f24c81a721e9812ccb2b256ba3c0a9222833ade80075ae39bc2bbae4222"
+    },
+    "pt": {
+     "title": "Palacio de las Dueñas",
+     "file": "pt-05-palacio-duenas.mp3",
+     "duration": 944.4,
+     "chapters": [
+      {
+       "title": "Uma casa com muitas vidas",
+       "start": 3.0
+      },
+      {
+       "title": "O nome deixado por um mosteiro",
+       "start": 67.38
+      },
+      {
+       "title": "Aprender a observar o pátio",
+       "start": 189.87
+      },
+      {
+       "title": "O jardim também tem história",
+       "start": 329.71
+      },
+      {
+       "title": "Obras para observar de perto",
+       "start": 465.71
+      },
+      {
+       "title": "Machado e a casa de inquilinos",
+       "start": 603.69
+      },
+      {
+       "title": "Recuperar, habitar e compartilhar",
+       "start": 744.63
+      },
+      {
+       "title": "O que levamos de Las Dueñas",
+       "start": 876.68
+      }
+     ],
+     "sha256": "9eb3f7f5d9c148462542c8c92f18d52f2f43b940e9e1ea8a13886015db00497e"
     }
    },
    "titles": {
@@ -1267,7 +1675,9 @@
     "fr": "Le palais de las Dueñas",
     "de": "Der Palacio de las Dueñas",
     "it": "Palazzo di Las Dueñas",
-    "zh": "杜埃尼亚斯宫"
+    "zh": "杜埃尼亚斯宫",
+    "pl": "Pałac Las Dueñas",
+    "pt": "Palacio de las Dueñas"
    }
   },
   "06": {
@@ -1513,6 +1923,86 @@
       }
      ],
      "sha256": "09b2bcd6e552faa19638d3e0d7980ab34790bd9cbbd1c82af7efa219a4ce7d48"
+    },
+    "pl": {
+     "title": "Iglesia del Salvador — kościół Zbawiciela",
+     "file": "pl-06-iglesia-salvador.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Jeden plac, wiele historii",
+       "start": 3.0
+      },
+      {
+       "title": "Dziedziniec, który przypomina o meczecie",
+       "start": 78.19
+      },
+      {
+       "title": "Świątynia, którą trzeba było zbudować ponownie",
+       "start": 201.46
+      },
+      {
+       "title": "Konstrukcja i światło",
+       "start": 331.35
+      },
+      {
+       "title": "Jak odczytać główną nastawę ołtarzową",
+       "start": 455.31
+      },
+      {
+       "title": "Wejście poświęcone Eucharystii i rzeźba do kontemplacji",
+       "start": 607.64
+      },
+      {
+       "title": "Dawne wizerunki w zmieniającym się kościele",
+       "start": 751.53
+      },
+      {
+       "title": "Pożegnanie z nowym spojrzeniem",
+       "start": 886.14
+      }
+     ],
+     "sha256": "7aebad347538653ee205b9f6976c4ae4d4d891fa3cfd24a43f1e7720422c37db"
+    },
+    "pt": {
+     "title": "Igreja do Salvador",
+     "file": "pt-06-iglesia-salvador.mp3",
+     "duration": 925.3,
+     "chapters": [
+      {
+       "title": "Uma praça, muitas histórias",
+       "start": 3.0
+      },
+      {
+       "title": "O pátio que guarda a memória da mesquita",
+       "start": 85.24
+      },
+      {
+       "title": "O templo que precisou recomeçar",
+       "start": 205.54
+      },
+      {
+       "title": "A estrutura e a luz",
+       "start": 326.39
+      },
+      {
+       "title": "Como ler o retábulo principal",
+       "start": 453.14
+      },
+      {
+       "title": "Um portal para a Eucaristia e uma imagem para contemplar",
+       "start": 585.71
+      },
+      {
+       "title": "Imagens antigas em uma igreja que se transforma",
+       "start": 718.45
+      },
+      {
+       "title": "Sair com um novo olhar",
+       "start": 852.04
+      }
+     ],
+     "sha256": "41cab96f1a12acc0a0445f6feff8f327ad7132cea76a3613fb16b3a069fc5dbb"
     }
    },
    "titles": {
@@ -1521,7 +2011,9 @@
     "fr": "Église du Salvador",
     "de": "Die Kirche El Salvador",
     "it": "Chiesa del Salvador",
-    "zh": "萨尔瓦多教堂"
+    "zh": "萨尔瓦多教堂",
+    "pl": "Iglesia del Salvador — kościół Zbawiciela",
+    "pt": "Igreja do Salvador"
    }
   },
   "07": {
@@ -1767,6 +2259,86 @@
       }
      ],
      "sha256": "770ac0907f445bb770f66e4ce950f34435fd9893774d576458df646536708b9f"
+    },
+    "pl": {
+     "title": "Muzeum Sztuk Pięknych",
+     "file": "pl-07-museo-bellas-artes.mp3",
+     "duration": 937.5,
+     "chapters": [
+      {
+       "title": "Klasztor, który stał się muzeum",
+       "start": 3.0
+      },
+      {
+       "title": "Od przejęcia majątków do publicznej kolekcji",
+       "start": 99.73
+      },
+      {
+       "title": "Dziedzińce i codzienne życie wspólnoty",
+       "start": 231.85
+      },
+      {
+       "title": "Kościół i skala barokowego malarstwa",
+       "start": 354.29
+      },
+      {
+       "title": "Zurbarán i cisza przy stole",
+       "start": 470.49
+      },
+      {
+       "title": "Murillo, okno i legenda",
+       "start": 583.33
+      },
+      {
+       "title": "Robotnice Fabryki Tytoniu i inna Sewilla",
+       "start": 724.02
+      },
+      {
+       "title": "Sposób patrzenia, który zostaje z tobą",
+       "start": 857.77
+      }
+     ],
+     "sha256": "50bff77295f261136c19a64846c77c98b0c941798e9e836a9994d798152e230e"
+    },
+    "pt": {
+     "title": "Museu de Belas Artes",
+     "file": "pt-07-museo-bellas-artes.mp3",
+     "duration": 932.4,
+     "chapters": [
+      {
+       "title": "Um convento que se tornou museu",
+       "start": 3.0
+      },
+      {
+       "title": "Da desamortização à coleção pública",
+       "start": 68.17
+      },
+      {
+       "title": "Pátios que revelam uma forma de viver",
+       "start": 196.46
+      },
+      {
+       "title": "A igreja e a escala do Barroco",
+       "start": 317.83
+      },
+      {
+       "title": "Zurbarán e o silêncio de uma mesa",
+       "start": 439.77
+      },
+      {
+       "title": "Murillo, uma janela e uma lenda",
+       "start": 585.04
+      },
+      {
+       "title": "Las cigarreras: outra Sevilla entra no quadro",
+       "start": 721.98
+      },
+      {
+       "title": "Um olhar para levar com você",
+       "start": 849.6
+      }
+     ],
+     "sha256": "b82c833df8c883a657dba3fc0ec7a5ed495383c978fbd4873028a930733dd5e6"
     }
    },
    "titles": {
@@ -1775,7 +2347,9 @@
     "fr": "Musée des Beaux-Arts de Séville",
     "de": "Museum der Schönen Künste von Sevilla",
     "it": "Museo di Belle Arti di Siviglia",
-    "zh": "塞维利亚美术博物馆"
+    "zh": "塞维利亚美术博物馆",
+    "pl": "Muzeum Sztuk Pięknych",
+    "pt": "Museu de Belas Artes"
    }
   },
   "08": {
@@ -2021,6 +2595,86 @@
       }
      ],
      "sha256": "af5b069f6ce322c386603abfa962c62cdbcd81cafd68c0cc21d64e8b1758574b"
+    },
+    "pl": {
+     "title": "Dzielnica Santa Cruz",
+     "file": "pl-08-santa-cruz.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Dzielnica, którą poznajesz, patrząc",
+       "start": 3.0
+      },
+      {
+       "title": "Dawna dzielnica żydowska sięgała poza Santa Cruz",
+       "start": 86.3
+      },
+      {
+       "title": "Doña Elvira i kształtowanie wizerunku dzielnicy",
+       "start": 239.65
+      },
+      {
+       "title": "Plac Santa Cruz i krzyż, który zmieniał miejsce",
+       "start": 383.16
+      },
+      {
+       "title": "Murillo: od ulicy do wnętrza domu",
+       "start": 517.15
+      },
+      {
+       "title": "Los Venerables: budynek służący opiece",
+       "start": 632.73
+      },
+      {
+       "title": "Jardines de Murillo: od terenów królewskich do publicznego ogrodu",
+       "start": 754.11
+      },
+      {
+       "title": "Co zostaje w pamięci po spacerze",
+       "start": 881.03
+      }
+     ],
+     "sha256": "4e022b90991840f949d638348a05a6bee8600dd9ef5f6592f92d9b6b46182c68"
+    },
+    "pt": {
+     "title": "Bairro de Santa Cruz",
+     "file": "pt-08-santa-cruz.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Um bairro que se aprende a conhecer pelo olhar",
+       "start": 3.0
+      },
+      {
+       "title": "A judería: uma história mais ampla que Santa Cruz",
+       "start": 76.84
+      },
+      {
+       "title": "Doña Elvira e a construção de uma imagem",
+       "start": 217.7
+      },
+      {
+       "title": "A plaza de Santa Cruz e uma cruz que mudou de lugar",
+       "start": 348.22
+      },
+      {
+       "title": "Murillo: da rua à casa",
+       "start": 488.97
+      },
+      {
+       "title": "Os Venerables: construir também era cuidar",
+       "start": 611.83
+      },
+      {
+       "title": "Jardines de Murillo: do recinto real ao espaço público",
+       "start": 759.14
+      },
+      {
+       "title": "O que fica depois de olhar as ruas",
+       "start": 887.57
+      }
+     ],
+     "sha256": "6169e7f9f1d0bd28c2d741d3e9ace5f77a901870edd776c350b9147f5e3c4106"
     }
    },
    "titles": {
@@ -2029,7 +2683,9 @@
     "fr": "Le quartier de Santa Cruz",
     "de": "Das Viertel Santa Cruz",
     "it": "Il quartiere di Santa Cruz",
-    "zh": "圣十字街区：在行走中读懂 Santa Cruz"
+    "zh": "圣十字街区：在行走中读懂 Santa Cruz",
+    "pl": "Dzielnica Santa Cruz",
+    "pt": "Bairro de Santa Cruz"
    }
   },
   "09": {
@@ -2275,6 +2931,86 @@
       }
      ],
      "sha256": "4bc223153dfd8d59e6b51105b98f3fc8358cdc976a7d137202fb3af0fb70a710"
+    },
+    "pl": {
+     "title": "Triana",
+     "file": "pl-09-triana.mp3",
+     "duration": 935.4,
+     "chapters": [
+      {
+       "title": "Drugi brzeg i wspólna historia",
+       "start": 3.0
+      },
+      {
+       "title": "Most, który się zmienił, zachowując swój wygląd",
+       "start": 98.75
+      },
+      {
+       "title": "Altozano i pamięć pod targiem",
+       "start": 209.11
+      },
+      {
+       "title": "Glina i ślady pracy rzemieślników",
+       "start": 329.85
+      },
+      {
+       "title": "Santa Ana, kościół wielu epok",
+       "start": 462.47
+      },
+      {
+       "title": "Kaplice i rzeka, czyli więzi między brzegami",
+       "start": 604.34
+      },
+      {
+       "title": "Flamenco poza obrazem z pocztówki",
+       "start": 716.07
+      },
+      {
+       "title": "Spojrzenie, które zostaje na dłużej",
+       "start": 861.16
+      }
+     ],
+     "sha256": "5f2d2067312f084849c1495c32b19ecd5ab6d276e0ab44dd9f4332515363f3ce"
+    },
+    "pt": {
+     "title": "Triana",
+     "file": "pt-09-triana.mp3",
+     "duration": 955.2,
+     "chapters": [
+      {
+       "title": "A outra margem, uma história compartilhada",
+       "start": 3.0
+      },
+      {
+       "title": "A ponte que mudou sem perder sua imagem",
+       "start": 76.3
+      },
+      {
+       "title": "O Altozano e a memória sob o mercado",
+       "start": 203.38
+      },
+      {
+       "title": "O barro, um ofício que podemos compreender",
+       "start": 322.14
+      },
+      {
+       "title": "Santa Ana, uma igreja de várias épocas",
+       "start": 463.74
+      },
+      {
+       "title": "Capelas e rio: a ligação entre as margens",
+       "start": 603.5
+      },
+      {
+       "title": "O flamenco não cabe em um cartão-postal",
+       "start": 731.04
+      },
+      {
+       "title": "Levar consigo um olhar mais atento",
+       "start": 880.78
+      }
+     ],
+     "sha256": "9b5614870efae451b6bdc90d4a68eceae67226eee6914da2464782ba3eff0305"
     }
    },
    "titles": {
@@ -2283,7 +3019,9 @@
     "fr": "Triana",
     "de": "Triana – das Viertel am anderen Ufer",
     "it": "Triana",
-    "zh": "Triana：河岸、手艺与生活的记忆"
+    "zh": "Triana：河岸、手艺与生活的记忆",
+    "pl": "Triana",
+    "pt": "Triana"
    }
   },
   "10": {
@@ -2529,6 +3267,86 @@
       }
      ],
      "sha256": "9218a579b6796445c1a3e2436ec6b63f8deddd9e7d441cab2edd01b096c9ffe1"
+    },
+    "pl": {
+     "title": "El Arenal i Torre del Oro",
+     "file": "pl-10-arenal-torre-oro.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Miasto zwrócone ku wodzie",
+       "start": 3.0
+      },
+      {
+       "title": "Wieża, która nie stała samotnie",
+       "start": 85.99
+      },
+      {
+       "title": "Materiały wieży i znaczenie jej nazwy",
+       "start": 212.51
+      },
+      {
+       "title": "El Arenal, port świata atlantyckiego",
+       "start": 351.71
+      },
+      {
+       "title": "Atarazanas, budynek do budowy statków",
+       "start": 498.36
+      },
+      {
+       "title": "La Caridad, pomoc obok pracy i niedostatku",
+       "start": 640.75
+      },
+      {
+       "title": "Dwie Maestranzas i dwie przemiany dzielnicy",
+       "start": 785.97
+      },
+      {
+       "title": "Jeszcze jedno spojrzenie na brzeg",
+       "start": 895.06
+      }
+     ],
+     "sha256": "bc9f76ebc99ee2bb49ab5dfe6c334adee0086bd6b2cd900b8a391ef744e7170d"
+    },
+    "pt": {
+     "title": "El Arenal e a Torre del Oro",
+     "file": "pt-10-arenal-torre-oro.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Uma cidade voltada para a água",
+       "start": 3.0
+      },
+      {
+       "title": "A torre que não estava sozinha",
+       "start": 69.26
+      },
+      {
+       "title": "Ler os materiais, entender o nome",
+       "start": 207.65
+      },
+      {
+       "title": "El Arenal, porto de um mundo atlântico",
+       "start": 356.19
+      },
+      {
+       "title": "Atarazanas: o edifício que construía barcos",
+       "start": 499.68
+      },
+      {
+       "title": "La Caridad, perto do trabalho e da necessidade",
+       "start": 626.28
+      },
+      {
+       "title": "Duas Maestranzas, duas formas de transformar o bairro",
+       "start": 769.54
+      },
+      {
+       "title": "Olhar novamente para a margem",
+       "start": 887.47
+      }
+     ],
+     "sha256": "8a037f021fa4f37a973cbacd3660996ed1f246c281b36216e32ddf208b6b0a3c"
     }
    },
    "titles": {
@@ -2537,7 +3355,9 @@
     "fr": "El Arenal et la Torre del Oro",
     "de": "El Arenal und die Torre del Oro",
     "it": "El Arenal e la Torre del Oro",
-    "zh": "El Arenal 街区与黄金塔"
+    "zh": "El Arenal 街区与黄金塔",
+    "pl": "El Arenal i Torre del Oro",
+    "pt": "El Arenal e a Torre del Oro"
    }
   },
   "11": {
@@ -2783,6 +3603,86 @@
       }
      ],
      "sha256": "de30075fab67fdb0e2db17d6b954b9ddc1a8ca10e5b6edf6fa46b0f3bf28df53"
+    },
+    "pl": {
+     "title": "La Macarena i jej mury",
+     "file": "pl-11-macarena-murallas.mp3",
+     "duration": 955.5,
+     "chapters": [
+      {
+       "title": "Dzielnica przy dawnej granicy miasta",
+       "start": 3.0
+      },
+      {
+       "title": "Mur złożony z wielu epok",
+       "start": 92.99
+      },
+      {
+       "title": "Jak powstaje mur w technice tapial",
+       "start": 219.1
+      },
+      {
+       "title": "Obrona w głąb, a nie tylko wzwyż",
+       "start": 326.69
+      },
+      {
+       "title": "Dwie bramy i dwie historie przemian",
+       "start": 465.2
+      },
+      {
+       "title": "To, co miasto postanowiło zachować",
+       "start": 603.75
+      },
+      {
+       "title": "Esperanza i bazylika z dwudziestego wieku",
+       "start": 723.42
+      },
+      {
+       "title": "Spojrzeć ponownie i zadać inne pytania",
+       "start": 872.65
+      }
+     ],
+     "sha256": "04fd93eb6ed06bcb13257ae26e6bf61602f47e907606303c0b521420f4ce572d"
+    },
+    "pt": {
+     "title": "La Macarena e suas muralhas",
+     "file": "pt-11-macarena-murallas.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Um bairro junto a uma antiga fronteira",
+       "start": 3.0
+      },
+      {
+       "title": "Uma muralha de várias épocas",
+       "start": 77.47
+      },
+      {
+       "title": "Como se constrói um muro de taipa",
+       "start": 193.86
+      },
+      {
+       "title": "Uma defesa em profundidade, além da altura",
+       "start": 316.72
+      },
+      {
+       "title": "Duas portas, duas maneiras de contar o passado",
+       "start": 442.43
+      },
+      {
+       "title": "O que a cidade decidiu conservar",
+       "start": 589.3
+      },
+      {
+       "title": "La Esperanza e uma basílica do século vinte",
+       "start": 723.66
+      },
+      {
+       "title": "Olhar de novo, com outras perguntas",
+       "start": 885.31
+      }
+     ],
+     "sha256": "537ad49a2c1aa90844b1daaf38f3d9f32c1b481dc560a047207daf96b713bf81"
     }
    },
    "titles": {
@@ -2791,7 +3691,9 @@
     "fr": "La Macarena et ses remparts",
     "de": "La Macarena und ihre Stadtmauern",
     "it": "La Macarena e le sue mura",
-    "zh": "Macarena 街区与城墙"
+    "zh": "Macarena 街区与城墙",
+    "pl": "La Macarena i jej mury",
+    "pt": "La Macarena e suas muralhas"
    }
   },
   "12": {
@@ -3037,6 +3939,86 @@
       }
      ],
      "sha256": "dff299fc6e347e8496ddffe8d60615ee12e04540eca8b7ed3d5ac0cfb24d12f4"
+    },
+    "pl": {
+     "title": "Alameda de Hércules i San Lorenzo",
+     "file": "pl-12-alameda-san-lorenzo.mp3",
+     "duration": 897.2,
+     "chapters": [
+      {
+       "title": "Dwa miejsca spotkań",
+       "start": 3.0
+      },
+      {
+       "title": "Jak zmieniono podmokły teren",
+       "start": 83.79
+      },
+      {
+       "title": "Rzymskie kolumny i renesansowe przesłanie",
+       "start": 201.58
+      },
+      {
+       "title": "Promenada, która zachowuje także głosy",
+       "start": 332.64
+      },
+      {
+       "title": "San Lorenzo, kościół budowany etapami",
+       "start": 486.83
+      },
+      {
+       "title": "Jak czytać nastawę ołtarzową",
+       "start": 595.98
+      },
+      {
+       "title": "Gran Poder i ciągłość kultu",
+       "start": 717.53
+      },
+      {
+       "title": "Co się zmienia, a co pozostaje",
+       "start": 834.12
+      }
+     ],
+     "sha256": "e58f849830613d8e575946a98f42ce65e9030d267711fdea2b1a72a49461c905"
+    },
+    "pt": {
+     "title": "Alameda de Hércules e San Lorenzo",
+     "file": "pt-12-alameda-san-lorenzo.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Duas formas de se encontrar",
+       "start": 3.0
+      },
+      {
+       "title": "A água e a transformação do terreno",
+       "start": 74.34
+      },
+      {
+       "title": "Colunas romanas, mensagem renascentista",
+       "start": 205.31
+      },
+      {
+       "title": "Um passeio que também preserva vozes",
+       "start": 348.95
+      },
+      {
+       "title": "San Lorenzo, uma igreja construída em etapas",
+       "start": 487.52
+      },
+      {
+       "title": "Como observar um retábulo",
+       "start": 616.18
+      },
+      {
+       "title": "O Gran Poder e a continuidade de uma devoção",
+       "start": 757.92
+      },
+      {
+       "title": "O que muda e o que permanece",
+       "start": 882.93
+      }
+     ],
+     "sha256": "c7f791df5320264170cf048545ea4b27b5af42111fa850b2d17d6c0e5ccdc1df"
     }
    },
    "titles": {
@@ -3045,7 +4027,9 @@
     "fr": "L’Alameda de Hércules et San Lorenzo",
     "de": "Alameda de Hércules und San Lorenzo",
     "it": "Alameda de Hércules e San Lorenzo",
-    "zh": "赫拉克勒斯林荫广场与圣洛伦索"
+    "zh": "赫拉克勒斯林荫广场与圣洛伦索",
+    "pl": "Alameda de Hércules i San Lorenzo",
+    "pt": "Alameda de Hércules e San Lorenzo"
    }
   },
   "13": {
@@ -3291,6 +4275,86 @@
       }
      ],
      "sha256": "814166d97c27d328df6a06bc4cfe9e89742908e12a254dc883e530c304840692"
+    },
+    "pl": {
+     "title": "Encarnación–Regina i Las Setas — Capricho de Quevedo",
+     "file": "pl-13-encarnacion-regina-setas.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Powitanie wśród ulic i wysoko ponad nimi",
+       "start": 3.0
+      },
+      {
+       "title": "Encarnación przed powstaniem Las Setas",
+       "start": 103.26
+      },
+      {
+       "title": "Wędrująca fontanna i targ, który długo czekał",
+       "start": 228.93
+      },
+      {
+       "title": "Jak oglądać architekturę, która nie naśladuje przeszłości",
+       "start": 362.18
+      },
+      {
+       "title": "Plac na różnych poziomach",
+       "start": 502.57
+      },
+      {
+       "title": "Antiquarium: dawne pozostałości z różnych epok",
+       "start": 607.29
+      },
+      {
+       "title": "Regina: nazwa po nieistniejącym klasztorze",
+       "start": 741.55
+      },
+      {
+       "title": "Jeszcze jedno spojrzenie na dzielnicę",
+       "start": 878.07
+      }
+     ],
+     "sha256": "ee1386ff36449a90ad58cda9d041f4cb71cb3a0ef742cc68a517432a23cdd284"
+    },
+    "pt": {
+     "title": "Encarnación–Regina e Las Setas — Capricho de Quevedo",
+     "file": "pt-13-encarnacion-regina-setas.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Boas-vindas entre ruas e alturas",
+       "start": 3.0
+      },
+      {
+       "title": "A Encarnación antes de Las Setas",
+       "start": 102.98
+      },
+      {
+       "title": "Uma fonte que mudou de lugar e um mercado que esperou",
+       "start": 223.58
+      },
+      {
+       "title": "Como observar uma arquitetura que não imita o passado",
+       "start": 346.79
+      },
+      {
+       "title": "Uma praça organizada em diferentes alturas",
+       "start": 479.03
+      },
+      {
+       "title": "Antiquarium: nem tudo o que é antigo pertence à mesma época",
+       "start": 595.53
+      },
+      {
+       "title": "Regina: um nome que preserva uma ausência",
+       "start": 739.87
+      },
+      {
+       "title": "Olhar novamente para o bairro",
+       "start": 881.48
+      }
+     ],
+     "sha256": "7d71a1af2351a3a09838018828adca79b2fa15a9cfd8275786015c6c4884ce9f"
     }
    },
    "titles": {
@@ -3299,7 +4363,9 @@
     "fr": "Encarnación–Regina et Las Setas — Capricho de Quevedo",
     "de": "Encarnación–Regina und Las Setas — Capricho de Quevedo",
     "it": "Encarnación–Regina e Las Setas — Capricho de Quevedo",
-    "zh": "Encarnación–Regina 与 Las Setas：Capricho de Quevedo 周边文化漫步"
+    "zh": "Encarnación–Regina 与 Las Setas：Capricho de Quevedo 周边文化漫步",
+    "pl": "Encarnación–Regina i Las Setas — Capricho de Quevedo",
+    "pt": "Encarnación–Regina e Las Setas — Capricho de Quevedo"
    }
   },
   "14": {
@@ -3545,6 +4611,86 @@
       }
      ],
      "sha256": "c2425279896d4d5ea8a0993009f6242ed96a700c649f7122e03111f858d2e9c4"
+    },
+    "pl": {
+     "title": "San Bartolomé i dawna dzielnica żydowska — Capricho de Ibarra",
+     "file": "pl-14-san-bartolome-antigua-juderia.mp3",
+     "duration": 959.1,
+     "chapters": [
+      {
+       "title": "Powitanie przy ulicy Conde de Ibarra",
+       "start": 3.0
+      },
+      {
+       "title": "Dzisiejsza dzielnica i średniowieczna Judería",
+       "start": 139.85
+      },
+      {
+       "title": "Tysiąc trzysta dziewięćdziesiąty pierwszy rok: gwałtowne zerwanie",
+       "start": 257.24
+      },
+      {
+       "title": "San Bartolomé: kościół budowany etapami",
+       "start": 378.03
+      },
+      {
+       "title": "Wnętrze świątyni: przestrzeń, dzieła i nabożeństwo",
+       "start": 504.67
+      },
+      {
+       "title": "Mercedarias, Levíes i nazwy związane z rzemiosłem",
+       "start": 630.39
+      },
+      {
+       "title": "Pałac Mañara: fasada i legenda",
+       "start": 748.85
+      },
+      {
+       "title": "Powrót do dzielnicy z uważniejszym spojrzeniem",
+       "start": 875.92
+      }
+     ],
+     "sha256": "cb4bd9c97e0efb330d7769b0cabe8bca878f24f4cb787ae844b11f91e6bc2ae5"
+    },
+    "pt": {
+     "title": "San Bartolomé e a antiga judiaria — Capricho de Ibarra",
+     "file": "pt-14-san-bartolome-antigua-juderia.mp3",
+     "duration": 960.0,
+     "chapters": [
+      {
+       "title": "Boas-vindas na Conde de Ibarra",
+       "start": 3.0
+      },
+      {
+       "title": "Um bairro atual e uma judiaria medieval",
+       "start": 125.81
+      },
+      {
+       "title": "Mil trezentos e noventa e um: uma ruptura violenta",
+       "start": 251.41
+      },
+      {
+       "title": "San Bartolomé: uma igreja construída em etapas",
+       "start": 384.61
+      },
+      {
+       "title": "Dentro do templo: espaço, imagens e devoção",
+       "start": 503.32
+      },
+      {
+       "title": "Mercedarias, Levíes e os nomes do trabalho",
+       "start": 634.21
+      },
+      {
+       "title": "O palácio de Mañara: uma fachada e uma lenda",
+       "start": 757.88
+      },
+      {
+       "title": "Voltar ao bairro com um olhar mais atento",
+       "start": 881.28
+      }
+     ],
+     "sha256": "78bc181b7460abedc42021017eb94a07deff83fd289bd0e0797c292580213b7b"
     }
    },
    "titles": {
@@ -3553,7 +4699,9 @@
     "fr": "San Bartolomé et l’ancienne Judería — Capricho de Ibarra",
     "de": "San Bartolomé und das alte jüdische Viertel — Capricho de Ibarra",
     "it": "San Bartolomé e l'antica Judería — Capricho de Ibarra",
-    "zh": "San Bartolomé 与旧犹太街区——Capricho de Ibarra"
+    "zh": "San Bartolomé 与旧犹太街区——Capricho de Ibarra",
+    "pl": "San Bartolomé i dawna dzielnica żydowska — Capricho de Ibarra",
+    "pt": "San Bartolomé e a antiga judiaria — Capricho de Ibarra"
    }
   }
  }

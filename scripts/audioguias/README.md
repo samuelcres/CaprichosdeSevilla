@@ -7,12 +7,12 @@ No sustituye los audios cortos de bienvenida de `client/public/audio/rocio/`.
 
 | Qué | Dónde |
 |---|---|
-| MP3 (biblioteca única compartida por los dos apartamentos, sin modificar) | `client/public/audio/audioguias/IDIOMA-ID-SLUG.mp3` |
+| MP3 (biblioteca única compartida por los dos apartamentos, mono 64 kb/s) | `client/public/audio/audioguias/IDIOMA-ID-SLUG.mp3` |
 | Guiones para «Leer la guía» (capítulos y fuentes) | `client/public/audio/audioguias/guiones/*.json` |
 | Catálogo generado (títulos, duraciones reales, capítulos, SHA-256) | `client/src/lib/audioguias.generated.json` |
-| Descripciones, textos alternativos, créditos y textos de la interfaz (6 idiomas) | `client/src/lib/audioguiasContent.ts` |
+| Descripciones, textos alternativos, créditos y textos de la interfaz (8 idiomas) | `client/src/lib/audioguiasContent.ts` |
 | Fotos optimizadas y créditos | `attached_assets/audioguias/` (`CREDITOS.md`) |
-| Inventario de las 84 versiones | `scripts/audioguias/inventario.csv` |
+| Inventario de las 112 versiones (8 idiomas) | `scripts/audioguias/inventario.csv` |
 
 Guía destacada: **13 → Capricho de Quevedo** (calle Quevedo) y **14 → Capricho de Ibarra** (calle Conde de Ibarra),
 definido en `NEIGHBOURHOOD_GUIDE`.
@@ -22,7 +22,7 @@ definido en `NEIGHBOURHOOD_GUIDE`.
 1. Descomprime el ZIP del idioma en una carpeta.
 2. `python3 -I scripts/audioguias/build.py /ruta/al/paquete_de /ruta/al/paquete_it`
    El script comprueba cada MP3 contra `manifest.json` y el inventario (nombre, idioma, SHA-256 y duración real con ffprobe),
-   copia los MP3 sin tocarlos, publica los guiones y regenera el catálogo. Si algo no cuadra, se detiene sin publicar.
+   publica los MP3 en mono 64 kb/s, publica los guiones y regenera el catálogo. Si algo no cuadra, se detiene sin publicar.
 3. Haz commit y push: los botones de ese idioma dejan de mostrarse como «Próximamente».
 
 ## Almacenamiento
