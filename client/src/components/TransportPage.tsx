@@ -6,6 +6,7 @@ import {
   Clock, Euro, MapPin, Footprints, ExternalLink, Zap, Maximize2,
 } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
+import FlightCard from './FlightCard';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -173,6 +174,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
   const AirportOptions = ({ dir }: { dir: Direction }) => (
     <div className="space-y-3">
       <RouteStrip p="airport" dir={dir} />
+      <FlightCard dir={dir} apartment={apartment} lang={currentLanguage} />
       <TaxiCard price={T.taxi.price} dest={dir === 'arrival' ? address : PLACE_QUERY.airport} />
       <OptionCard
         icon={Bus}
