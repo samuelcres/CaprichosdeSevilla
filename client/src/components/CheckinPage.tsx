@@ -177,14 +177,14 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
                       <button
                         type="button"
                         onClick={() => setZoom(index)}
-                        className="relative shrink-0 w-28 sm:w-40 aspect-[3/4] rounded-xl overflow-hidden bg-muted group"
+                        className={`relative shrink-0 w-28 sm:w-40 aspect-[3/4] rounded-xl overflow-hidden bg-muted group ${index === 1 ? 'self-start' : ''}`}
                         aria-label={`${t.checkin.step} ${index + 1}`}
                         data-testid={`img-step-${index + 1}`}
                       >
                         <img
                           src={stepImages[index]}
                           alt={`${t.checkin.step} ${index + 1}`}
-                          className={`w-full h-full ${index === 1 ? 'object-contain bg-[#1c1d1f]' : index === 2 || index === 4 ? 'object-cover object-right bg-[#efefef]' : 'object-cover'}`}
+                          className={`w-full h-full ${index === 1 ? 'object-cover bg-[#1c1d1f]' : index === 2 || index === 4 ? 'object-cover object-right bg-[#efefef]' : 'object-cover'}`}
                           loading={index > 1 ? 'lazy' : undefined}
                         />
                         <span className="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center">
