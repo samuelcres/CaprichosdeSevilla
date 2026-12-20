@@ -16,7 +16,6 @@ import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { Headphones, ClipboardCheck } from 'lucide-react';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
 import { stayPhase } from '@/components/Extras';
-import DigitalKeyCard from '@/components/DigitalKeyCard';
 
 const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
@@ -341,7 +340,6 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
           <ArrivalChip lang={lang} onGo={() => onToday('llegada')} />
         </div>
       </div>
-      <DigitalKeyCard lang={lang} apartment={apartment} variant="home" />
       <TodayCard lang={lang} onGo={onToday} />
       <div className="flex items-center gap-2 max-w-2xl mx-auto w-full">
         <div className="flex-1 min-w-0 [&>button]:max-w-none"><SearchBox apartment={apartment} lang={lang} /></div>

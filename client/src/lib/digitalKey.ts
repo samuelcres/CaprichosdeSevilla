@@ -77,7 +77,7 @@ function drop() { try { localStorage.removeItem(KEY_STORE); } catch { /* */ } }
 export type KeyState =
   | { state: 'none' }                       // no hay llave en este móvil
   | { state: 'soon'; from: string }         // llave guardada, aún no es el día de llegada
-  | { state: 'early'; url: string }         // día de llegada, antes de las 15:00
+  | { state: 'early'; from: string }        // día de llegada, antes de las 15:00
   | { state: 'active'; url: string; to: string }; // de las 15:00 de la llegada a las 11:00 de la salida
 
 export function digitalKey(now: Date = new Date()): KeyState {
@@ -87,6 +87,6 @@ export function digitalKey(now: Date = new Date()): KeyState {
   if (t >= `${s.to}T${KEY_UNTIL}`) { drop(); return { state: 'none' }; }
   const url = BAINTEX_PREFIX + s.token;
   if (t < `${s.from}T00:00`) return { state: 'soon', from: s.from };
-  if (t < `${s.from}T${KEY_FROM}`) return { state: 'early', url };
+  if (t < `${s.from}T${KEY_FROM}`) return { state: 'early', from: s.from };
   return { state: 'active', url, to: s.to };
 }
