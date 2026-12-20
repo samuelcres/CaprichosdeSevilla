@@ -5,6 +5,7 @@ import { ARRIVAL, registrationDone } from '@/lib/arrivalContent';
 import { useLocation } from 'wouter';
 import { ClipboardCheck } from 'lucide-react';
 import DigitalKeyCard from './DigitalKeyCard';
+import { APT_NAME, DOOR_STEP, baintexStepImage } from '@/lib/doorStep';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -16,13 +17,11 @@ import { Apartment, Language } from '@/lib/i18n';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 import ibarraStep1 from '@assets/1puerta_1760088503543.webp';
-import ibarraStep2 from '@assets/2enlace_1760088503553.webp';
 import ibarraStep3 from '@assets/3puerta-recorte.webp';
 import ibarraStep4 from '@assets/4apartamento_1760088503552.webp';
 import ibarraStep5 from '@assets/6apertura-recorte.webp';
 import ibarraStep6 from '@assets/7aperturainterior_1760088503550.webp';
 import quevedoStep1 from '@assets/1puerta_1760093251206.webp';
-import quevedoStep2 from '@assets/3enlace_1760093251206.webp';
 import quevedoStep3 from '@assets/4botonportal-recorte.webp';
 import quevedoStep4 from '@assets/6puertabajo_1760093251205.webp';
 import quevedoStep5 from '@assets/7enlaceapartamento-recorte.webp';
@@ -72,9 +71,11 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
   
   const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(apartmentAddress)}`;
 
+  // Paso 2: abrir con la llave digital (botón de la guía o enlace de Booking) y la pantalla de Baintex.
+  const D = DOOR_STEP[currentLanguage] || DOOR_STEP.en;
   const allSteps = [
     steps.step1,
-    steps.step2,
+    { title: D.title, description: D.text(APT_NAME[apartment]) },
     steps.step3,
     steps.step4,
     steps.step5,
@@ -83,14 +84,14 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
 
   const stepImages = apartment === 'ibarra' ? [
     ibarraStep1,
-    ibarraStep2,
+    baintexStepImage('ibarra'),
     ibarraStep3,
     ibarraStep4,
     ibarraStep5,
     ibarraStep6,
   ] : [
     quevedoStep1,
-    quevedoStep2,
+    baintexStepImage('quevedo'),
     quevedoStep3,
     quevedoStep4,
     quevedoStep5,
@@ -183,7 +184,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
                         <img
                           src={stepImages[index]}
                           alt={`${t.checkin.step} ${index + 1}`}
-                          className={`w-full h-full ${index === 2 || index === 4 ? 'object-cover object-right bg-[#efefef]' : 'object-cover'}`}
+                          className={`w-full h-full ${index === 1 ? 'object-contain bg-[#1c1d1f]' : index === 2 || index === 4 ? 'object-cover object-right bg-[#efefef]' : 'object-cover'}`}
                           loading={index > 1 ? 'lazy' : undefined}
                         />
                         <span className="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-black/55 text-white flex items-center justify-center">
@@ -198,6 +199,17 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
                       </p>
                       <h3 className="font-bold text-[15px] leading-snug text-foreground">{step.title}</h3>
                       <p className="text-[13px] text-muted-foreground leading-snug">{step.description}</p>
+                      {index === 1 && (
+                        <button
+                          type="button"
+                          onClick={() => document.getElementById('digital-key')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                          className="inline-flex items-center gap-1.5 mt-1 rounded-full bg-emerald-600/10 text-emerald-700 text-xs font-semibold px-3 py-1.5"
+                          data-testid="button-go-key"
+                        >
+                          <DoorOpen className="w-3.5 h-3.5" />
+                          {D.goKey}
+                        </button>
+                      )}
                       {index === 0 && (
                         <a
                           href={googleMapsUrl}

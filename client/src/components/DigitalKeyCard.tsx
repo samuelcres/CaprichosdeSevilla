@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { KeyRound, ExternalLink, Clock, ShieldCheck, ClipboardCheck, DoorOpen } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { onlineCheckinUrl } from '@/lib/reservation';
+import { APT_NAME, DOOR_STEP, baintexScreen } from '@/lib/doorStep';
 import { SiWhatsapp } from 'react-icons/si';
 import { digitalKey, KEY_FROM, KEY_UNTIL, type KeyState } from '@/lib/digitalKey';
 import { stayPhase } from '@/components/Extras';
@@ -296,6 +297,10 @@ export default function DigitalKeyCard({ lang, apartment, variant = 'full' }: { 
             >
               <KeyRound className="w-5 h-5" />{K.atDoorConfirm}<ExternalLink className="w-4 h-4 opacity-80" />
             </a>
+            <div className="flex gap-3 items-center" data-testid="baintex-preview">
+              <img src={baintexScreen(apartment)} alt="" className="w-28 shrink-0 rounded-lg" />
+              <p className="text-xs text-muted-foreground">{(DOOR_STEP[lang] || DOOR_STEP.en).screen(APT_NAME[apartment])}</p>
+            </div>
             <p className="text-xs text-muted-foreground flex gap-2"><ShieldCheck className="w-4 h-4 shrink-0" />{K.personal}</p>
             {backup}
           </>
