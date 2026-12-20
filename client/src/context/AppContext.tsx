@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 import { Language, Apartment } from '@/lib/i18n';
 // Guarda la reserva (?tag=) en cuanto carga la app, antes de cualquier redirección.
 import '@/lib/reservation';
+// Llave digital (#key=) del mensaje post check-in de Kross: se lee y se quita de la URL al cargar.
+import '@/lib/digitalKey';
 
 interface AppContextType {
   language: Language;

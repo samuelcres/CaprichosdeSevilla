@@ -4,6 +4,7 @@ import { ArrivalTimeCard, LockCard, CheckoutCard, consumeScrollTarget } from './
 import { ARRIVAL, registrationDone } from '@/lib/arrivalContent';
 import { useLocation } from 'wouter';
 import { ClipboardCheck } from 'lucide-react';
+import DigitalKeyCard from './DigitalKeyCard';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -140,6 +141,8 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
             <div className="leading-tight"><p className="text-[11px] text-muted-foreground">Check-out</p><p className="font-bold">11:00 h</p></div>
           </div>
         </div>
+
+        <DigitalKeyCard lang={currentLanguage} apartment={apartment} />
 
         {!registrationDone() && (
           <button
