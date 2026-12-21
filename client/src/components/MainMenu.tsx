@@ -217,7 +217,8 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                   className="absolute inset-0 w-full h-full object-cover brightness-[1.12] saturate-[1.05] transition-transform duration-500 group-hover:scale-105"
                   style={{ objectPosition: (option.id === 'checkin' && apartment === 'quevedo') ? '30% center' : (MENU_PHOTO_POSITION[option.id] || 'center') }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent from-50% to-black/70" />
+                {/* Difuminado de negro a transparente bajo el título, para que se lea sobre cualquier foto. */}
+                <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
                 <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
                   {option.icon}
                 </span>
