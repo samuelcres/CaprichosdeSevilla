@@ -223,9 +223,10 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                   {option.icon}
                 </span>
                 <span className="absolute left-3 right-3 bottom-2.5 sm:left-4 sm:bottom-4 text-white">
-                  <span className="block font-bold text-[15px] sm:text-xl leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
+                  <span className="block font-bold text-[clamp(13px,3.8vw,15px)] sm:text-xl leading-tight sm:leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
+                  {/* Siempre reserva 2 líneas: así los títulos quedan a la misma altura en todas las tarjetas. */}
                   {option.description && (
-                    <span className="block text-[11px] sm:text-sm leading-snug opacity-95 mt-0.5 line-clamp-1 sm:line-clamp-2 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{option.description}</span>
+                    <span className="text-[11px] sm:text-sm leading-snug sm:leading-snug opacity-95 mt-0.5 min-h-[2lh] line-clamp-2 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{option.description}</span>
                   )}
                 </span>
               </button>
