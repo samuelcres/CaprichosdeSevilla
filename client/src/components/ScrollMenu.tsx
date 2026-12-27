@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { ArrowRight, LayoutGrid } from 'lucide-react';
+import { ArrowRight, List } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
 import { HOST, type HostStep } from '@/lib/hostTourContent';
 import { rememberChapter, takeChapter, VIEW_LABEL } from '@/lib/menuView';
@@ -18,13 +18,13 @@ interface ScrollMenuProps {
   apartment: Apartment;
   lang: Language;
   onSelect: (id: string) => void;
-  onShowGrid: () => void;
+  onShowList: () => void;
 }
 
 const chapterEl = (id: string) => document.getElementById(`chapter-${id}`);
 
 /** Menú con scroll: cada sección ocupa casi toda la pantalla, con su foto, una frase y un botón. */
-export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShowGrid }: ScrollMenuProps) {
+export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShowList }: ScrollMenuProps) {
   const V = VIEW_LABEL[lang] || VIEW_LABEL.en;
   const H = HOST[lang] || HOST.en;
   const [active, setActive] = useState<string | null>(null);
@@ -95,7 +95,7 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
         </section>
       ))}
 
-      <ViewSwitch icon={<LayoutGrid className="w-4 h-4" />} label={V.toGrid} onClick={onShowGrid} testId="button-view-grid-end" />
+      <ViewSwitch icon={<List className="w-4 h-4" />} label={V.toList} onClick={onShowList} testId="button-view-list-end" />
 
       <BottomNav activeId={active} onSelect={(id) => chapterEl(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
     </div>

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical, LayoutGrid } from 'lucide-react';
-import { useOneLineTitles } from '@/hooks/use-one-line-titles';
+import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical, List } from 'lucide-react';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
@@ -13,6 +12,7 @@ import { TodayCard, requestScrollTo } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
 import ScrollMenu, { ViewSwitch } from '@/components/ScrollMenu';
+import ListMenu from '@/components/ListMenu';
 import { getMenuView, saveMenuView, VIEW_LABEL, type MenuView } from '@/lib/menuView';
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
@@ -86,8 +86,6 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
   const scrollView = view === 'scroll';
   const V = VIEW_LABEL[currentLanguage] || VIEW_LABEL.en;
   const changeView = (next: MenuView) => { saveMenuView(next); setView(next); window.scrollTo(0, 0); };
-  // La vista forma parte de la clave: al volver a las tarjetas hay que medir los títulos otra vez.
-  const titlesRef = useOneLineTitles<HTMLDivElement>([view, ...options.map((o) => o.title)].join('|'));
   const [hostOpen, setHostOpen] = useState(false);
 
   // La primera vez que se abre la web, Rocío presenta la app.
@@ -99,19 +97,34 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
   const currentLang = languages.find(l => l.code === currentLanguage);
   const apartmentBgUrl = apartment === 'ibarra' ? ibarraImageUrl : quevedoImageUrl;
+  const chapters = options.map((o) => ({
+    ...o,
+    photo: getMenuPhoto(o.id, apartment) || apartmentBgUrl,
+    photoPosition: getMenuPhotoPosition(o.id, apartment),
+  }));
+  const goToday = (target: TodayTarget) => {
+    if (target === 'checkout') { requestScrollTo('checkout'); onSelect('checkin'); }
+    else if (target === 'review') { requestScrollTo('review'); onSelect('contact'); }
+    else onSelect(target);
+  };
 
 
   return (
-    <div className={`${scrollView ? 'min-h-screen' : 'h-[100dvh] overflow-hidden sm:h-auto sm:min-h-screen sm:overflow-visible'} bg-background flex flex-col relative`}>
-      <div 
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-30 pointer-events-none"
-        style={{ backgroundImage: `url(${apartmentBgUrl})` }}
-      />
-      <div className="fixed inset-0 flex items-center justify-center pointer-events-none opacity-5">
-        <p className="text-9xl font-bold text-foreground transform -rotate-45">
-          {apartmentName}
-        </p>
-      </div>
+    <div className={`min-h-screen flex flex-col relative ${scrollView ? 'bg-background' : 'bg-[#F6EFE8] dark:bg-background'}`}>
+      {/* La lista va sobre fondo liso; el scroll conserva la foto del apartamento. */}
+      {scrollView && (
+        <>
+          <div 
+            className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-30 pointer-events-none"
+            style={{ backgroundImage: `url(${apartmentBgUrl})` }}
+          />
+          <div className="fixed inset-0 flex items-center justify-center pointer-events-none opacity-5">
+            <p className="text-9xl font-bold text-foreground transform -rotate-45">
+              {apartmentName}
+            </p>
+          </div>
+        </>
+      )}
 
       <header className="sticky top-0 z-40 shrink-0 px-1.5 py-2 sm:p-4 border-b border-border flex items-center justify-between gap-1 sm:gap-2 bg-white dark:bg-card">
         {showBackButton ? (
@@ -200,60 +213,31 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
       <div className="relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4 md:p-6">
         <div className="max-w-4xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3 sm:block sm:space-y-6">
-          <HomeTop
-            apartment={apartment}
-            apartmentName={apartmentName}
-            lang={currentLanguage}
-            onAudioguides={() => onSelect('audioguias')}
-            onToday={(target) => {
-              if (target === 'checkout') { requestScrollTo('checkout'); onSelect('checkin'); }
-              else if (target === 'review') { requestScrollTo('review'); onSelect('contact'); }
-              else onSelect(target);
-            }}
-          />
-
           {scrollView ? (
             <>
-              <ViewSwitch icon={<LayoutGrid className="w-4 h-4" />} label={V.toGrid} onClick={() => changeView('grid')} testId="button-view-grid" />
-              <ScrollMenu
-                chapters={options.map((o) => ({
-                  ...o,
-                  photo: getMenuPhoto(o.id, apartment) || apartmentBgUrl,
-                  photoPosition: getMenuPhotoPosition(o.id, apartment),
-                }))}
+              <HomeTop
                 apartment={apartment}
+                apartmentName={apartmentName}
                 lang={currentLanguage}
-                onSelect={onSelect}
-                onShowGrid={() => changeView('grid')}
+                onAudioguides={() => onSelect('audioguias')}
+                onToday={goToday}
               />
+              <ViewSwitch icon={<List className="w-4 h-4" />} label={V.toList} onClick={() => changeView('list')} testId="button-view-list" />
+              <ScrollMenu chapters={chapters} apartment={apartment} lang={currentLanguage} onSelect={onSelect} onShowList={() => changeView('list')} />
             </>
           ) : (
             <>
-              <div ref={titlesRef} className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
-                {options.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className="group relative min-h-0 sm:h-56 overflow-hidden rounded-2xl text-left shadow-lg hover:shadow-2xl transition-shadow duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 bg-muted"
-                    onClick={() => onSelect(option.id)}
-                    data-testid={`card-menu-${option.id}`}
-                  >
-                    <img
-                      src={getMenuPhoto(option.id, apartment) || apartmentBgUrl}
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-cover brightness-[1.12] saturate-[1.05] transition-transform duration-500 group-hover:scale-105"
-                      style={{ objectPosition: getMenuPhotoPosition(option.id, apartment) }}
-                    />
-                    {/* Difuminado de negro a transparente bajo el título, para que se lea sobre cualquier foto. */}
-                    <div className="absolute inset-x-0 bottom-0 h-2/5 min-h-20 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
-                    <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
-                      {option.icon}
-                    </span>
-                    <span className="absolute left-2.5 right-1.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 text-white">
-                      <span data-fit-title className="block font-bold text-[clamp(14px,4.35vw,18px)] sm:text-2xl leading-tight sm:leading-tight tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
-                    </span>
-                  </button>
-                ))}
+              <ListMenu
+                options={chapters}
+                apartment={apartment}
+                apartmentName={apartmentName}
+                lang={currentLanguage}
+                onSelect={onSelect}
+                chips={<HomeChips apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
+                today={<TodayCard lang={currentLanguage} onGo={goToday} />}
+              />
+              <div data-tour="tools">
+                <SearchRow apartment={apartment} lang={currentLanguage} onAudioguides={() => onSelect('audioguias')} />
               </div>
               <ViewSwitch icon={<GalleryVertical className="w-4 h-4" />} label={V.toScroll} onClick={() => changeView('scroll')} testId="button-view-scroll" />
             </>
@@ -350,41 +334,57 @@ function ArrivalChip({ lang, onGo }: { lang: Language; onGo: () => void }) {
   );
 }
 
+type TodayTarget = 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review';
+
+function HomeChips({ apartment, lang, onArrival }: { apartment: Apartment; lang: Language; onArrival: () => void }) {
+  return (
+    <>
+      <WeatherChip apartment={apartment} lang={lang} />
+      <MapChip apartment={apartment} lang={lang} />
+      <ArrivalChip lang={lang} onGo={onArrival} />
+    </>
+  );
+}
+
 function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
-  onToday: (target: 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review') => void;
+  onToday: (target: TodayTarget) => void;
 }) {
-  const AU = AUDIO_UI[lang] || AUDIO_UI.en;
-  const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览', pl: 'Audioprzewodniki', pt: 'Audioguias' };
-
-  // A · Fila compacta: buscador + tarjeta pequeña de Rocío
   return (
     <div className="menu-top shrink-0 space-y-2" data-tour="tools">
       <div className="text-center">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
         <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
-          <WeatherChip apartment={apartment} lang={lang} />
-          <MapChip apartment={apartment} lang={lang} />
-          <ArrivalChip lang={lang} onGo={() => onToday('llegada')} />
+          <HomeChips apartment={apartment} lang={lang} onArrival={() => onToday('llegada')} />
         </div>
       </div>
       <TodayCard lang={lang} onGo={onToday} />
-      <div className="flex items-center gap-2 max-w-2xl mx-auto w-full">
-        <div className="flex-1 min-w-0 [&>button]:max-w-none"><SearchBox apartment={apartment} lang={lang} /></div>
-        <button
-          type="button"
-          onClick={onAudioguides}
-          className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-card border border-primary/40 shadow-sm pl-1 pr-3 py-0.5 hover:border-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
-          aria-label={AU.menuTitle}
-          title={AU.menuTitle}
-          data-testid="card-menu-audioguias"
-        >
-          <HostCharacter className="w-8 h-9" />
-          <span className="text-xs font-bold text-primary leading-tight text-left">
-            <Headphones className="inline w-3.5 h-3.5 -mt-0.5 mr-0.5" aria-hidden="true" />{shortLabel[lang]}
-          </span>
-        </button>
-      </div>
+      <SearchRow apartment={apartment} lang={lang} onAudioguides={onAudioguides} />
+    </div>
+  );
+}
+
+// Fila compacta: buscador + tarjeta pequeña de Rocío
+function SearchRow({ apartment, lang, onAudioguides }: { apartment: Apartment; lang: Language; onAudioguides: () => void }) {
+  const AU = AUDIO_UI[lang] || AUDIO_UI.en;
+  const shortLabel: Record<Language, string> = { es: 'Audioguías', en: 'Audio guides', fr: 'Audioguides', de: 'Audioguides', it: 'Audioguide', zh: '语音导览', pl: 'Audioprzewodniki', pt: 'Audioguias' };
+
+  return (
+    <div className="flex items-center gap-2 max-w-2xl mx-auto w-full">
+      <div className="flex-1 min-w-0 [&>button]:max-w-none"><SearchBox apartment={apartment} lang={lang} /></div>
+      <button
+        type="button"
+        onClick={onAudioguides}
+        className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-card border border-primary/40 shadow-sm pl-1 pr-3 py-0.5 hover:border-primary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+        aria-label={AU.menuTitle}
+        title={AU.menuTitle}
+        data-testid="card-menu-audioguias"
+      >
+        <HostCharacter className="w-8 h-9" />
+        <span className="text-xs font-bold text-primary leading-tight text-left">
+          <Headphones className="inline w-3.5 h-3.5 -mt-0.5 mr-0.5" aria-hidden="true" />{shortLabel[lang]}
+        </span>
+      </button>
     </div>
   );
 }
