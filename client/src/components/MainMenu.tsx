@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun } from 'lucide-react';
+import { useOneLineTitles } from '@/hooks/use-one-line-titles';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
@@ -77,6 +78,7 @@ interface MainMenuProps {
 export default function MainMenu({ options, onSelect, onBack, apartment, apartmentName, currentLanguage, onLanguageChange, t, showBackButton = true }: MainMenuProps) {
   const whatsappLink = hostWhatsAppLink(apartment, currentLanguage);
   const [guideOpen, setGuideOpen] = useState(false);
+  const titlesRef = useOneLineTitles<HTMLDivElement>(options.map((o) => o.title).join('|'));
   const [hostOpen, setHostOpen] = useState(false);
 
   // La primera vez que se abre la web, Rocío presenta la app.
@@ -201,7 +203,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
             }}
           />
 
-          <div className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
+          <div ref={titlesRef} className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
             {options.map((option) => (
               <button
                 key={option.id}
@@ -221,8 +223,8 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                 <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
                   {option.icon}
                 </span>
-                <span className="absolute left-3 right-3 bottom-2.5 sm:left-4 sm:bottom-4 text-white">
-                  <span className="block font-bold text-[clamp(13px,3.8vw,15px)] sm:text-xl leading-tight sm:leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
+                <span className="absolute left-2.5 right-1.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 text-white">
+                  <span data-fit-title className="block font-bold text-[clamp(14px,4.35vw,18px)] sm:text-2xl leading-tight sm:leading-tight tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
                 </span>
               </button>
             ))}
