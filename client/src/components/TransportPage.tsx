@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
 import FlightCard from './FlightCard';
+import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -412,6 +413,8 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
             ))}
           </div>
         )}
+
+        <TransportCredits lang={currentLanguage} />
       </div>
 
       {/* Dirección a pantalla completa para enseñar al taxista */}

@@ -26,7 +26,7 @@ const APARTMENT_ADDRESS: Record<Apartment, string> = {
 };
 const MAP_LABEL: Record<Language, string> = { es: 'Mapa', en: 'Map', fr: 'Carte', de: 'Karte', it: 'Mappa', zh: '地图', pl: 'Mapa', pt: 'Mapa' };
 import BrandLogo from '@/components/BrandLogo';
-import transportPhoto from '@assets/menu/transporte.webp';
+import { transportPhoto } from '@/components/TransportPhotos';
 import checkinIbarraPhoto from '@assets/menu/checkin-ibarra.webp';
 import checkinQuevedoPhoto from '@assets/menu/checkin-quevedo.webp';
 import wifiIbarraPhoto from '@assets/menu/wifi-ibarra.webp';
@@ -57,7 +57,7 @@ function getMenuPhoto(id: string, apartment: Apartment): string | undefined {
   };
   return photos[id];
 }
-const MENU_PHOTO_POSITION: Record<string, string> = { transport: '55% center', checkin: 'center 35%', events: 'center 30%' };
+const MENU_PHOTO_POSITION: Record<string, string> = { transport: 'left bottom', checkin: 'center 35%', events: 'center 30%' };
 const getMenuPhotoPosition = (id: string, apartment: Apartment) =>
   (id === 'checkin' && apartment === 'quevedo') ? '30% center' : (MENU_PHOTO_POSITION[id] || 'center');
 

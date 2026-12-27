@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, List } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
+import { TransportCredits, TransportMosaic } from '@/components/TransportPhotos';
 import { HOST, type HostStep } from '@/lib/hostTourContent';
 import { rememberChapter, takeChapter, VIEW_LABEL } from '@/lib/menuView';
 import type { Apartment, Language } from '@/lib/i18n';
@@ -68,13 +69,13 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
           className="menu-chapter flex flex-col sm:flex-row sm:even:flex-row-reverse overflow-hidden rounded-3xl bg-card border border-border shadow-lg min-h-[calc(100dvh-11rem)] sm:min-h-[26rem]"
         >
           <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => open(c.id)} className="relative flex-1 min-h-56 sm:w-1/2 overflow-hidden bg-muted">
-            <img
+            {c.id === 'transport' ? <TransportMosaic /> : <img
               src={c.photo}
               alt=""
               loading={i === 0 ? 'eager' : 'lazy'}
               className="absolute inset-0 w-full h-full object-cover brightness-[1.08]"
               style={{ objectPosition: c.photoPosition }}
-            />
+            />}
           </button>
           <div className="sm:w-1/2 p-5 sm:p-8 flex flex-col justify-center gap-3 sm:gap-4" data-testid={`card-menu-${c.id}`}>
             <div className="flex items-center gap-3">
@@ -96,6 +97,8 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
       ))}
 
       <ViewSwitch icon={<List className="w-4 h-4" />} label={V.toList} onClick={onShowList} testId="button-view-list-end" />
+
+      <TransportCredits lang={lang} />
 
       <StepButtons ids={chapters.map((c) => c.id)} up={V.up} down={V.down} />
 
