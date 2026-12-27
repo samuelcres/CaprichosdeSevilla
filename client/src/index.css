@@ -427,3 +427,11 @@
 .dark .bg-emerald-100, .dark .bg-green-100 { background-color: rgb(16 185 129 / 0.18) !important; }
 .dark .bg-red-100, .dark .bg-rose-100 { background-color: rgb(239 68 68 / 0.18) !important; }
 .dark .bg-violet-100, .dark .bg-purple-100, .dark .bg-indigo-100 { background-color: rgb(139 92 246 / 0.18) !important; }
+
+/* Menú con scroll: una sección cada vez, por debajo de la cabecera fija. */
+/* La portada también es un punto de ajuste: sin él, el scroll saltaría siempre a la primera sección. */
+.menu-top { scroll-snap-align: start; scroll-margin-top: 100px; }
+.menu-chapter { scroll-snap-align: start; scroll-margin-top: 76px; }
+@media (min-width: 640px) { .menu-chapter { scroll-margin-top: 108px; } }
+@media (min-width: 768px) { .menu-chapter { scroll-margin-top: 156px; } }
+@media (max-width: 639px) { html.menu-snap { scroll-snap-type: y proximity; } }

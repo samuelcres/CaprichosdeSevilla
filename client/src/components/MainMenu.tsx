@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun } from 'lucide-react';
+import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical, LayoutGrid } from 'lucide-react';
 import { useOneLineTitles } from '@/hooks/use-one-line-titles';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
@@ -12,6 +12,8 @@ import { WeatherChip } from '@/components/Extras';
 import { TodayCard, requestScrollTo } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
+import ScrollMenu, { ViewSwitch } from '@/components/ScrollMenu';
+import { getMenuView, saveMenuView, VIEW_LABEL, type MenuView } from '@/lib/menuView';
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { Headphones, ClipboardCheck } from 'lucide-react';
@@ -56,6 +58,8 @@ function getMenuPhoto(id: string, apartment: Apartment): string | undefined {
   return photos[id];
 }
 const MENU_PHOTO_POSITION: Record<string, string> = { transport: '55% center', checkin: 'center 35%', events: 'center 30%' };
+const getMenuPhotoPosition = (id: string, apartment: Apartment) =>
+  (id === 'checkin' && apartment === 'quevedo') ? '30% center' : (MENU_PHOTO_POSITION[id] || 'center');
 
 interface MenuOption {
   id: string;
@@ -78,7 +82,12 @@ interface MainMenuProps {
 export default function MainMenu({ options, onSelect, onBack, apartment, apartmentName, currentLanguage, onLanguageChange, t, showBackButton = true }: MainMenuProps) {
   const whatsappLink = hostWhatsAppLink(apartment, currentLanguage);
   const [guideOpen, setGuideOpen] = useState(false);
-  const titlesRef = useOneLineTitles<HTMLDivElement>(options.map((o) => o.title).join('|'));
+  const [view, setView] = useState<MenuView>(getMenuView);
+  const scrollView = view === 'scroll';
+  const V = VIEW_LABEL[currentLanguage] || VIEW_LABEL.en;
+  const changeView = (next: MenuView) => { saveMenuView(next); setView(next); window.scrollTo(0, 0); };
+  // La vista forma parte de la clave: al volver a las tarjetas hay que medir los títulos otra vez.
+  const titlesRef = useOneLineTitles<HTMLDivElement>([view, ...options.map((o) => o.title)].join('|'));
   const [hostOpen, setHostOpen] = useState(false);
 
   // La primera vez que se abre la web, Rocío presenta la app.
@@ -93,7 +102,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
 
   return (
-    <div className="h-[100dvh] overflow-hidden sm:h-auto sm:min-h-screen sm:overflow-visible bg-background flex flex-col relative">
+    <div className={`${scrollView ? 'min-h-screen' : 'h-[100dvh] overflow-hidden sm:h-auto sm:min-h-screen sm:overflow-visible'} bg-background flex flex-col relative`}>
       <div 
         className="fixed inset-0 bg-cover bg-center bg-no-repeat opacity-30 pointer-events-none"
         style={{ backgroundImage: `url(${apartmentBgUrl})` }}
@@ -203,32 +212,52 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
             }}
           />
 
-          <div ref={titlesRef} className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
-            {options.map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                className="group relative min-h-0 sm:h-56 overflow-hidden rounded-2xl text-left shadow-lg hover:shadow-2xl transition-shadow duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 bg-muted"
-                onClick={() => onSelect(option.id)}
-                data-testid={`card-menu-${option.id}`}
-              >
-                <img
-                  src={getMenuPhoto(option.id, apartment) || apartmentBgUrl}
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover brightness-[1.12] saturate-[1.05] transition-transform duration-500 group-hover:scale-105"
-                  style={{ objectPosition: (option.id === 'checkin' && apartment === 'quevedo') ? '30% center' : (MENU_PHOTO_POSITION[option.id] || 'center') }}
-                />
-                {/* Difuminado de negro a transparente bajo el título, para que se lea sobre cualquier foto. */}
-                <div className="absolute inset-x-0 bottom-0 h-2/5 min-h-20 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
-                <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
-                  {option.icon}
-                </span>
-                <span className="absolute left-2.5 right-1.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 text-white">
-                  <span data-fit-title className="block font-bold text-[clamp(14px,4.35vw,18px)] sm:text-2xl leading-tight sm:leading-tight tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          {scrollView ? (
+            <>
+              <ViewSwitch icon={<LayoutGrid className="w-4 h-4" />} label={V.toGrid} onClick={() => changeView('grid')} testId="button-view-grid" />
+              <ScrollMenu
+                chapters={options.map((o) => ({
+                  ...o,
+                  photo: getMenuPhoto(o.id, apartment) || apartmentBgUrl,
+                  photoPosition: getMenuPhotoPosition(o.id, apartment),
+                }))}
+                apartment={apartment}
+                lang={currentLanguage}
+                onSelect={onSelect}
+                onShowGrid={() => changeView('grid')}
+              />
+            </>
+          ) : (
+            <>
+              <div ref={titlesRef} className="grid grid-cols-2 grid-rows-3 flex-1 min-h-0 gap-3 sm:grid-rows-none lg:grid-cols-3 sm:gap-4 md:gap-6 max-w-6xl mx-auto w-full">
+                {options.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className="group relative min-h-0 sm:h-56 overflow-hidden rounded-2xl text-left shadow-lg hover:shadow-2xl transition-shadow duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 bg-muted"
+                    onClick={() => onSelect(option.id)}
+                    data-testid={`card-menu-${option.id}`}
+                  >
+                    <img
+                      src={getMenuPhoto(option.id, apartment) || apartmentBgUrl}
+                      alt=""
+                      className="absolute inset-0 w-full h-full object-cover brightness-[1.12] saturate-[1.05] transition-transform duration-500 group-hover:scale-105"
+                      style={{ objectPosition: getMenuPhotoPosition(option.id, apartment) }}
+                    />
+                    {/* Difuminado de negro a transparente bajo el título, para que se lea sobre cualquier foto. */}
+                    <div className="absolute inset-x-0 bottom-0 h-2/5 min-h-20 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
+                    <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
+                      {option.icon}
+                    </span>
+                    <span className="absolute left-2.5 right-1.5 bottom-2.5 sm:left-4 sm:right-4 sm:bottom-4 text-white">
+                      <span data-fit-title className="block font-bold text-[clamp(14px,4.35vw,18px)] sm:text-2xl leading-tight sm:leading-tight tracking-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <ViewSwitch icon={<GalleryVertical className="w-4 h-4" />} label={V.toScroll} onClick={() => changeView('scroll')} testId="button-view-scroll" />
+            </>
+          )}
         </div>
       </div>
 
@@ -330,7 +359,7 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
 
   // A · Fila compacta: buscador + tarjeta pequeña de Rocío
   return (
-    <div className="shrink-0 space-y-2" data-tour="tools">
+    <div className="menu-top shrink-0 space-y-2" data-tour="tools">
       <div className="text-center">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
         <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">

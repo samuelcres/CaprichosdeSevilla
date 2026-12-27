@@ -17,7 +17,14 @@ const NAV_SHORT: Record<string, { wifi: string; tourism: string; events?: string
   pt: { wifi: 'Wi-Fi', tourism: 'Comer e ver', events: 'Eventos' },
 };
 
-export default function BottomNav() {
+interface BottomNavProps {
+  /** Menú con scroll: sección visible, en lugar de la página actual. */
+  activeId?: string | null;
+  /** Menú con scroll: desplaza hasta la sección en lugar de abrirla. */
+  onSelect?: (id: string) => void;
+}
+
+export default function BottomNav({ activeId, onSelect }: BottomNavProps = {}) {
   const { language } = useApp();
   const t = useTranslation(language);
   const [location, setLocation] = useLocation();
@@ -46,16 +53,16 @@ export default function BottomNav() {
     >
       <ul className="grid grid-cols-6">
         {items.map(({ id, icon: Icon, label }) => {
-          const active = location === `/${id}`;
+          const active = onSelect ? activeId === id : location === `/${id}`;
           return (
             <li key={id}>
               <button
                 type="button"
-                onClick={() => { if (!active) setLocation(`/${id}`); }}
+                onClick={() => { if (onSelect) onSelect(id); else if (!active) setLocation(`/${id}`); }}
                 className={`w-full flex flex-col items-center justify-center gap-0.5 pt-2 pb-1.5 transition-colors ${
                   active ? 'text-primary' : 'text-muted-foreground active:text-primary'
                 }`}
-                aria-current={active ? 'page' : undefined}
+                aria-current={active ? (onSelect ? 'true' : 'page') : undefined}
                 data-testid={`bottomnav-${id}`}
               >
                 <span className={`flex items-center justify-center w-11 h-7 rounded-full transition-colors ${active ? 'bg-primary/15' : ''}`}>
