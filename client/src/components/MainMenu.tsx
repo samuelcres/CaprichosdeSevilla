@@ -7,8 +7,8 @@ import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
 import HostTour, { hostTourSeen } from '@/components/HostTour';
 import InstallBanner from '@/components/InstallBanner';
-import { WeatherChip } from '@/components/Extras';
-import { TodayCard, requestScrollTo } from '@/components/StayHelp';
+import { WeatherStrip } from '@/components/Extras';
+import { TodayCard, hasTodayCard, requestScrollTo, stayGreeting } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
 import ScrollMenu, { ViewSwitch } from '@/components/ScrollMenu';
@@ -24,7 +24,7 @@ const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
   quevedo: 'Calle Quevedo, 11, 41003 Sevilla',
 };
-const MAP_LABEL: Record<Language, string> = { es: 'Mapa', en: 'Map', fr: 'Carte', de: 'Karte', it: 'Mappa', zh: '地图', pl: 'Mapa', pt: 'Mapa' };
+const LOCATION_LABEL: Record<Language, string> = { es: 'Ubicación del apartamento', en: 'Apartment location', fr: 'Où est l’appartement', de: 'Lage der Wohnung', it: 'Posizione dell’alloggio', zh: '公寓位置', pl: 'Lokalizacja apartamentu', pt: 'Localização do apartamento' };
 import BrandLogo from '@/components/BrandLogo';
 import { transportPhoto } from '@/components/TransportPhotos';
 import checkinIbarraPhoto from '@assets/menu/checkin-ibarra.webp';
@@ -233,8 +233,9 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                 apartmentName={apartmentName}
                 lang={currentLanguage}
                 onSelect={onSelect}
-                chips={<HomeChips compact apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
-                today={<TodayCard lang={currentLanguage} onGo={goToday} />}
+                shortcuts={<HomeShortcuts apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
+                greeting={stayGreeting(currentLanguage)}
+                today={hasTodayCard() ? <TodayCard lang={currentLanguage} onGo={goToday} /> : null}
               />
               <div data-tour="tools">
                 <SearchRow apartment={apartment} lang={currentLanguage} onAudioguides={() => onSelect('audioguias')} />
@@ -297,67 +298,51 @@ function NightToggle({ lang }: { lang: string }) {
 
 /* ───────── Portada: nombre, tiempo y mapa; buscador a la izquierda y Rocío (audioguías) a la derecha ───────── */
 
-function MapChip({ apartment, lang, iconOnly = false }: { apartment: Apartment; lang: Language; iconOnly?: boolean }) {
-  const label = MAP_LABEL[lang] || MAP_LABEL.en;
-  return (
-    <a
-      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APARTMENT_ADDRESS[apartment])}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      title={label}
-      className="inline-flex items-center gap-1 rounded-full bg-white/90 border border-border shadow-sm px-2.5 py-1 text-xs sm:text-sm font-semibold text-primary shrink-0"
-      data-testid="button-apartment-map"
-    >
-      <MapPin className="w-3.5 h-3.5" />
-      {!iconOnly && label}
-    </a>
-  );
-}
+const SHORTCUT = 'flex-1 min-w-0 min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl shadow-sm px-2.5 py-1 text-left text-sm [@media(max-height:620px)]:text-[13px] sm:text-base font-bold leading-tight [@media(max-height:620px)]:leading-none focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 [&_svg]:shrink-0';
 
-// Acceso a «Prepara tu llegada» (sin fechas en el enlace o el día de llegada), hasta completar la lista.
-function ArrivalChip({ lang, onGo }: { lang: Language; onGo: () => void }) {
+/** Accesos de la portada: el tiempo día a día y, debajo, la ubicación y la llegada (hasta el día en que llegan). */
+function HomeShortcuts({ apartment, lang, onArrival }: { apartment: Apartment; lang: Language; onArrival: () => void }) {
   const phase = stayPhase();
-  // Con fechas, la tarjeta «Hoy» ya lleva a esta página antes de la llegada.
-  if (!(phase === 'unknown' || phase === 'arrival') || arrivalPrepComplete()) return null;
-  const label = (ARRIVAL[lang] || ARRIVAL.en).menuChip;
+  const showArrival = phase === 'before' || ((phase === 'unknown' || phase === 'arrival') && !arrivalPrepComplete());
   return (
-    <button
-      type="button"
-      onClick={onGo}
-      className="inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground shadow-sm px-2.5 py-1 text-xs sm:text-sm font-semibold shrink-0"
-      data-testid="button-arrival-prep"
-    >
-      <ClipboardCheck className="w-3.5 h-3.5" />
-      {label}
-    </button>
+    <div className="space-y-1.5 sm:space-y-3 w-full max-w-2xl sm:max-w-none mx-auto" data-testid="home-shortcuts">
+      <WeatherStrip apartment={apartment} lang={lang} />
+      <div className="flex gap-1.5 sm:gap-4">
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APARTMENT_ADDRESS[apartment])}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${SHORTCUT} bg-white dark:bg-card text-foreground`}
+          data-testid="button-apartment-map"
+        >
+          <MapPin className="w-6 h-6 text-primary" />
+          {LOCATION_LABEL[lang] || LOCATION_LABEL.en}
+        </a>
+        {showArrival && (
+          <button type="button" onClick={onArrival} className={`${SHORTCUT} bg-primary text-primary-foreground`} data-testid="button-arrival-prep">
+            <ClipboardCheck className="w-6 h-6" />
+            {(ARRIVAL[lang] || ARRIVAL.en).title}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
 type TodayTarget = 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review';
 
-function HomeChips({ apartment, lang, onArrival, compact }: { apartment: Apartment; lang: Language; onArrival: () => void; compact?: boolean }) {
-  return (
-    <>
-      <WeatherChip apartment={apartment} lang={lang} compact={compact} />
-      <MapChip apartment={apartment} lang={lang} />
-      <ArrivalChip lang={lang} onGo={onArrival} />
-    </>
-  );
-}
-
 function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
   onToday: (target: TodayTarget) => void;
 }) {
+  const greeting = stayGreeting(lang);
   return (
     <div className="menu-top shrink-0 space-y-2" data-tour="tools">
       <div className="text-center">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
-        <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
-          <HomeChips apartment={apartment} lang={lang} onArrival={() => onToday('llegada')} />
-        </div>
+        {greeting && <p className="text-sm text-muted-foreground">{greeting}</p>}
       </div>
+      <HomeShortcuts apartment={apartment} lang={lang} onArrival={() => onToday('llegada')} />
       <TodayCard lang={lang} onGo={onToday} />
       <SearchRow apartment={apartment} lang={lang} onAudioguides={onAudioguides} />
     </div>

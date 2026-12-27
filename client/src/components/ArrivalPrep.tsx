@@ -1,19 +1,24 @@
-// «Prepara tu llegada»: lista de pasos antes del viaje (registro de viajeros, hora de llegada,
-// cómo llegar, cómo entrar, consignas y guardar la app). Cada paso se marca en el móvil del huésped.
+// «Planifica tu llegada»: lista de pasos antes del viaje (registro de viajeros, hora de llegada,
+// reservar visitas, itinerarios, cómo llegar, cómo entrar, consignas y guardar la app). Cada paso se marca en el móvil del huésped.
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper } from 'lucide-react';
+import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Ticket, Map as MapIcon, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { ArrivalTimeCard, requestScrollTo } from './StayHelp';
 import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, writeDone } from '@/lib/arrivalContent';
 import type { Apartment, Language } from '@/lib/i18n';
+import { visitDetails } from '@/lib/visitData';
 import { onlineCheckinUrl } from '@/lib/reservation';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
+const visitUrl = (id: string) => visitDetails.find((v) => v.id === id)?.website;
+
 const ICONS: Record<PrepItemId, JSX.Element> = {
   registration: <ClipboardCheck className="w-5 h-5" />,
   arrival: <Clock className="w-5 h-5" />,
+  visits: <Ticket className="w-5 h-5" />,
+  itinerary: <MapIcon className="w-5 h-5" />,
   route: <Bus className="w-5 h-5" />,
   entry: <DoorOpen className="w-5 h-5" />,
   luggage: <Luggage className="w-5 h-5" />,
@@ -81,6 +86,16 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
         );
       case 'arrival':
         return <ArrivalTimeCard apartment={apartment} lang={lang} />;
+      case 'visits':
+        return (
+          <>
+            <a href={visitUrl('alcazar')} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="link-book-alcazar">{A.visitAlcazar}<ExternalLink className="w-4 h-4" /></a>
+            <a href={visitUrl('catedral')} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="link-book-catedral">{A.visitCathedral}<ExternalLink className="w-4 h-4" /></a>
+            <button type="button" onClick={() => go('/tourism?tab=visits')} className="w-full inline-flex items-center justify-center gap-1 text-sm font-semibold text-primary py-1" data-testid="button-all-visits">{I.cta}<ChevronRight className="w-4 h-4" /></button>
+          </>
+        );
+      case 'itinerary':
+        return <button type="button" onClick={() => go('/tourism?tab=itinerary')} className={linkBtn} data-testid="button-itineraries">{I.cta}<ChevronRight className="w-4 h-4" /></button>;
       case 'route':
         return <button type="button" onClick={() => go('/transport')} className={linkBtn}>{I.cta}<ChevronRight className="w-4 h-4" /></button>;
       case 'entry':

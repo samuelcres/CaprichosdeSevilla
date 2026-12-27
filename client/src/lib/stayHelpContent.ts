@@ -20,7 +20,7 @@ export interface StayHelpText {
   issues: Issue[];
   // Portada «Hoy»
   hello: (name: string) => string;
-  today: Record<'before' | 'arrival' | 'during' | 'lastDay' | 'after', { title: string; text: string; cta: string }>;
+  today: Record<'arrival' | 'during' | 'lastDay' | 'after', { title: string; text: string; cta: string }>;
 }
 
 export const STAY_HELP: Record<Language, StayHelpText> = {
@@ -52,7 +52,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `¡Hola, ${n}!`,
     today: {
-      before: { title: 'Prepara tu llegada', text: 'Registro de viajeros, hora de llegada y cómo entrar.', cta: 'Preparar' },
       arrival: { title: 'Hoy llegas', text: 'El enlace de la puerta funciona desde las 15:00.', cta: 'Ver check-in' },
       during: { title: '¿Qué hacemos hoy?', text: 'Dónde comer cerca, visitas y audioguías.', cta: 'Comer y visitar' },
       lastDay: { title: 'Hoy es tu salida', text: 'Salida a las 11:00. Consigna y lista de salida.', cta: 'Ver salida' },
@@ -87,7 +86,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Hi, ${n}!`,
     today: {
-      before: { title: 'Get ready for your arrival', text: 'Guest registration, arrival time and how to get in.', cta: 'Get ready' },
       arrival: { title: 'You arrive today', text: 'The door link works from 15:00.', cta: 'See check-in' },
       during: { title: 'What shall we do today?', text: 'Where to eat nearby, sights and audio guides.', cta: 'Eat & visit' },
       lastDay: { title: 'Today you check out', text: 'Check-out at 11:00. Luggage storage and checklist.', cta: 'See check-out' },
@@ -122,7 +120,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Bonjour ${n} !`,
     today: {
-      before: { title: 'Préparez votre arrivée', text: 'Enregistrement, heure d’arrivée et comment entrer.', cta: 'Préparer' },
       arrival: { title: 'Vous arrivez aujourd’hui', text: 'Le lien de la porte fonctionne dès 15h00.', cta: 'Voir le check-in' },
       during: { title: 'On fait quoi aujourd’hui ?', text: 'Où manger près d’ici, visites et audioguides.', cta: 'Manger et visiter' },
       lastDay: { title: 'C’est votre départ', text: 'Départ à 11h00. Consigne et liste de départ.', cta: 'Voir le départ' },
@@ -157,7 +154,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Hallo ${n}!`,
     today: {
-      before: { title: 'Bereiten Sie Ihre Anreise vor', text: 'Gästeregistrierung, Ankunftszeit und Zugang.', cta: 'Vorbereiten' },
       arrival: { title: 'Heute kommen Sie an', text: 'Der Türlink funktioniert ab 15:00 Uhr.', cta: 'Zum Check-in' },
       during: { title: 'Was machen wir heute?', text: 'Essen in der Nähe, Sehenswürdigkeiten und Audioguides.', cta: 'Essen & Sehen' },
       lastDay: { title: 'Heute reisen Sie ab', text: 'Check-out um 11:00 Uhr. Gepäckaufbewahrung und Checkliste.', cta: 'Zur Abreise' },
@@ -192,7 +188,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Ciao, ${n}!`,
     today: {
-      before: { title: 'Prepara il tuo arrivo', text: 'Registrazione, orario di arrivo e come entrare.', cta: 'Prepara' },
       arrival: { title: 'Oggi arrivi', text: 'Il link della porta funziona dalle 15:00.', cta: 'Vedi check-in' },
       during: { title: 'Cosa facciamo oggi?', text: 'Dove mangiare vicino, visite e audioguide.', cta: 'Mangiare e visitare' },
       lastDay: { title: 'Oggi è la tua partenza', text: 'Check-out alle 11:00. Deposito bagagli e lista.', cta: 'Vedi partenza' },
@@ -227,7 +222,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `${n}，您好！`,
     today: {
-      before: { title: '准备您的到达', text: '住客登记、到达时间和进门方式。', cta: '去准备' },
       arrival: { title: '今天到达', text: '开门链接 15:00 起可用。', cta: '查看入住' },
       during: { title: '今天做什么？', text: '附近美食、景点和语音导览。', cta: '吃喝玩' },
       lastDay: { title: '今天退房', text: '11:00 退房。行李寄存和离开清单。', cta: '查看退房' },
@@ -262,7 +256,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Cześć, ${n}!`,
     today: {
-      before: { title: 'Przygotuj się do przyjazdu', text: 'Rejestracja gości, godzina przyjazdu i jak wejść.', cta: 'Przygotuj się' },
       arrival: { title: 'Przyjeżdżasz dziś', text: 'Link do drzwi działa od 15:00.', cta: 'Zobacz zameldowanie' },
       during: { title: 'Co dziś robimy?', text: 'Gdzie zjeść w pobliżu, zabytki i audioprzewodniki.', cta: 'Jedz i zwiedzaj' },
       lastDay: { title: 'Dziś się wymeldowujesz', text: 'Wymeldowanie o 11:00. Przechowalnia bagażu i lista kontrolna.', cta: 'Zobacz wymeldowanie' },
@@ -297,7 +290,6 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     ],
     hello: (n) => `Olá, ${n}!`,
     today: {
-      before: { title: 'Prepare a sua chegada', text: 'Registro de hóspedes, hora de chegada e como entrar.', cta: 'Preparar' },
       arrival: { title: 'Chega hoje', text: 'O link da porta funciona a partir das 15:00.', cta: 'Ver check-in' },
       during: { title: 'O que fazemos hoje?', text: 'Onde comer por perto, o que visitar e audioguias.', cta: 'Comer e visitar' },
       lastDay: { title: 'Hoje é o seu check-out', text: 'Check-out às 11:00. Guarda-volumes e lista de verificação.', cta: 'Ver check-out' },

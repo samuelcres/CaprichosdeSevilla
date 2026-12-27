@@ -235,14 +235,26 @@ export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: La
 }
 
 // Tarjeta «Hoy» de la portada: solo si el enlace trae las fechas de la estancia.
-export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review') => void }) {
+/** Saludo con el nombre y las fechas antes de la llegada, p. ej. «¡Hola, Laura! · 30 ene – 2 feb». */
+export function stayGreeting(lang: Language): string | null {
+  if (stayPhase() !== 'before') return null;
+  const name = guestName();
+  return [name && (STAY_HELP[lang] || STAY_HELP.en).hello(name), stayRangeLabel(lang)].filter(Boolean).join(' · ') || null;
+}
+
+/** La tarjeta «Hoy» sale desde el día de llegada; antes basta el botón «Planifica tu llegada». */
+export function hasTodayCard(): boolean {
+  const phase = stayPhase();
+  return phase !== 'unknown' && phase !== 'before';
+}
+
+export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'checkin' | 'tourism' | 'checkout' | 'review') => void }) {
   const S = STAY_HELP[lang] || STAY_HELP.en;
   const phase = stayPhase();
-  if (phase === 'unknown') return null;
+  if (phase === 'unknown' || phase === 'before') return null;
   const T = S.today[phase];
   const name = guestName();
-  const range = stayRangeLabel(lang);
-  const target = phase === 'before' ? 'llegada' : phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
+  const target = phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
   return (
     <button
       type="button"
@@ -252,9 +264,9 @@ export function TodayCard({ lang, onGo }: { lang: Language; onGo: (target: 'lleg
     >
       <span className="flex-1 min-w-0">
         <span className="block text-sm font-bold leading-tight truncate">{name ? `${S.hello(name)} ` : ''}{T.title}</span>
-        <span className="block text-xs opacity-90 leading-tight truncate">{phase === 'before' && range ? `${range} · ` : ''}{T.text}</span>
+        <span className="block text-xs opacity-90 leading-tight truncate">{T.text}</span>
       </span>
-      <span className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold bg-white/20 rounded-full px-2.5 py-1">{T.cta}<ChevronRight className="w-3.5 h-3.5" /></span>
+      <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-0.5 text-xs font-semibold bg-white/20 rounded-full px-2.5 py-1">{T.cta}<ChevronRight className="w-3.5 h-3.5" /></span>
     </button>
   );
 }

@@ -22,8 +22,10 @@ interface ListMenuProps {
   apartmentName: string;
   lang: Language;
   onSelect: (id: string) => void;
-  /** Tiempo, mapa y llegada, sobre la foto. */
-  chips: React.ReactNode;
+  /** Tiempo, ubicación y llegada, bajo la foto. */
+  shortcuts: React.ReactNode;
+  /** Saludo con el nombre y las fechas; sin él, «Bienvenidos». */
+  greeting: string | null;
   /** Aviso del día de la estancia, entre la foto y la lista. */
   today: React.ReactNode;
 }
@@ -33,27 +35,28 @@ interface ListMenuProps {
  * En móvil la foto y las filas parten de su altura mínima y crecen hasta llenar la pantalla,
  * para que todo (también el buscador y el cambio de vista) se vea sin desplazarse.
  */
-export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, chips, today }: ListMenuProps) {
+export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, shortcuts, greeting, today }: ListMenuProps) {
   const T = TEXT[lang] || TEXT.en;
   const subtitle = (id: string) => (id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra : T[id]);
 
   return (
     <div className="flex-1 flex flex-col gap-2 sm:block sm:space-y-5" data-testid="menu-list">
-      <div className="relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden grow-[3] basis-[7.25rem] [@media(max-height:620px)]:basis-[4.5rem] max-h-64 sm:max-h-none sm:h-80 flex flex-col justify-end">
+      <div className={`${today ? '[@media(max-height:650px)]:hidden' : ''} relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden grow-[2] basis-[4.25rem] [@media(min-height:621px)_and_(max-height:700px)]:basis-11 [@media(max-height:620px)]:basis-10 max-h-36 sm:max-h-none sm:h-80 flex flex-col justify-end`}>
         <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'center 40%' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 via-55% to-transparent" />
-        <div className="relative px-4 py-2.5 [@media(max-height:620px)]:py-1.5 sm:p-6 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(max-height:620px)]:hidden">{T.welcome}</p>
+        <div className="relative px-4 py-2.5 [@media(min-height:621px)_and_(max-height:700px)]:py-1.5 sm:p-6 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(min-height:621px)_and_(max-height:700px)]:hidden">{greeting || T.welcome}</p>
           <h1 className="text-[1.6rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 [text-shadow:none]">{chips}</div>
         </div>
       </div>
+
+      {shortcuts}
 
       {today}
 
       <ul className="grow-[6] flex flex-col gap-1.5 sm:grid sm:grid-cols-2 sm:gap-4">
         {options.map((o) => (
-          <li key={o.id} className="flex-1 basis-11 [@media(max-height:620px)]:basis-[2.125rem] max-h-[4.5rem] sm:max-h-none flex">
+          <li key={o.id} className="flex-1 basis-11 [@media(min-height:621px)_and_(max-height:700px)]:basis-10 [@media(max-height:620px)]:basis-[2.125rem] max-h-[4.5rem] sm:max-h-none flex">
             <button
               type="button"
               onClick={() => onSelect(o.id)}

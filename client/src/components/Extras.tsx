@@ -411,27 +411,53 @@ function loadForecast(apartment: Apartment) {
   return forecastPromise;
 }
 
-export function WeatherChip({ apartment, lang, compact = false }: { apartment: Apartment; lang: Language; compact?: boolean }) {
+// Días que caben a lo ancho; con más, la franja se desplaza en horizontal y asoma el siguiente.
+const STRIP_DAYS = 5;
+
+/**
+ * Franja de la portada: el tiempo de cada día de la estancia (o de los próximos días, si no hay fechas).
+ * Durante la estancia empieza por hoy.
+ */
+export function WeatherStrip({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const W = WEATHER[lang] || WEATHER.en;
+  const locale = LOCALES[lang] || enUS;
   const [open, setOpen] = useState(false);
   const [daily, setDaily] = useState<Daily | null | undefined>(undefined);
   useEffect(() => { loadForecast(apartment).then(setDaily); }, [apartment]);
-  const todayIdx = daily ? daily.time.indexOf(iso(new Date())) : -1;
+
+  const phase = stayPhase();
+  const title = phase === 'unknown' || phase === 'after' ? W.city : W.chip;
+  const stay = initialStay();
+  const today = iso(new Date());
+  const days = daily
+    ? daily.time
+        .map((d, i) => ({ d, i }))
+        .filter(({ d }) => d >= today && d >= stay.from && d <= stay.to)
+    : [];
+  const tooFar = differenceInCalendarDays(parseISO(stay.from), new Date()) >= 16;
+
   return (
     <>
-      <button
-        type="button"
+      <div
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-border shadow-sm px-3 py-1 text-xs sm:text-sm font-medium text-foreground"
-        aria-label={compact ? W.chip : undefined}
-        data-testid="weather-chip"
+        className="w-full min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl bg-white dark:bg-card shadow-sm px-2.5 py-1 text-foreground cursor-pointer"
+        data-testid="weather-strip"
       >
-        {daily && todayIdx >= 0 ? (
-          <span className="font-semibold">{wmoEmoji(daily.weather_code[todayIdx])} {Math.round(daily.temperature_2m_max[todayIdx])}°</span>
-        ) : <span>🌤️</span>}
-        {/* Compacto: en móvil basta con la temperatura, si ya se conoce. */}
-        <span className={`text-muted-foreground ${compact && todayIdx >= 0 ? 'hidden sm:inline' : ''}`}>· {W.chip}</span>
-      </button>
+        {/* El clic sube al contenedor. */}
+        <button type="button" className={`text-left text-[13px] sm:text-base font-bold leading-tight rounded focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 ${days.length ? 'w-[5.4rem] sm:w-44 shrink-0' : 'flex-1'}`}>
+          {!days.length && <span aria-hidden="true">🌤️ </span>}{title}
+        </button>
+        {days.length > 0 ? (
+          <div className="flex-1 min-w-0 flex overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="weather-days">
+            {days.map(({ d, i }) => (
+              <div key={d} className={`${days.length > STRIP_DAYS ? 'shrink-0 basis-[22%]' : 'flex-1 min-w-0'} text-center text-xs sm:text-sm leading-tight whitespace-nowrap`}>
+                <div><span className="text-muted-foreground">{format(parseISO(d), 'EEEEEE', { locale })}</span> {wmoEmoji(daily!.weather_code[i])}</div>
+                <div><b>{Math.round(daily!.temperature_2m_max[i])}°</b> <span className="text-muted-foreground">{Math.round(daily!.temperature_2m_min[i])}°</span></div>
+              </div>
+            ))}
+          </div>
+        ) : tooFar && <span className="flex-1 text-[11px] sm:text-sm leading-tight text-muted-foreground">{W.soon}</span>}
+      </div>
       {open && <WeatherSheet apartment={apartment} lang={lang} daily={daily} onClose={() => setOpen(false)} />}
     </>
   );
