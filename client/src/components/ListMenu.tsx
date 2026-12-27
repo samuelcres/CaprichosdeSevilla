@@ -28,40 +28,47 @@ interface ListMenuProps {
   today: React.ReactNode;
 }
 
-/** Portada con lista: foto de Sevilla con el nombre del apartamento y las secciones en filas. */
+/**
+ * Portada con lista: foto de Sevilla con el nombre del apartamento y las secciones en filas.
+ * En móvil la foto y las filas parten de su altura mínima y crecen hasta llenar la pantalla,
+ * para que todo (también el buscador y el cambio de vista) se vea sin desplazarse.
+ */
 export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, chips, today }: ListMenuProps) {
   const T = TEXT[lang] || TEXT.en;
   const subtitle = (id: string) => (id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra : T[id]);
 
   return (
-    <div className="space-y-3 sm:space-y-5" data-testid="menu-list">
-      <div className="relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden h-52 sm:h-80 flex flex-col justify-end">
+    <div className="flex-1 flex flex-col gap-2 sm:block sm:space-y-5" data-testid="menu-list">
+      <div className="relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden grow-[3] basis-[7.25rem] [@media(max-height:620px)]:basis-[4.5rem] max-h-64 sm:max-h-none sm:h-80 flex flex-col justify-end">
         <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'center 40%' }} />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 via-55% to-transparent" />
-        <div className="relative p-4 sm:p-6 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest">{T.welcome}</p>
-          <h1 className="text-[1.75rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 [text-shadow:none]">{chips}</div>
+        <div className="relative px-4 py-2.5 [@media(max-height:620px)]:py-1.5 sm:p-6 text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(max-height:620px)]:hidden">{T.welcome}</p>
+          <h1 className="text-[1.6rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 [text-shadow:none]">{chips}</div>
         </div>
       </div>
 
       {today}
 
-      <ul className="space-y-2 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
+      <ul className="grow-[6] flex flex-col gap-1.5 sm:grid sm:grid-cols-2 sm:gap-4">
         {options.map((o) => (
-          <li key={o.id}>
+          <li key={o.id} className="flex-1 basis-11 [@media(max-height:620px)]:basis-[2.125rem] max-h-[4.5rem] sm:max-h-none flex">
             <button
               type="button"
               onClick={() => onSelect(o.id)}
-              className="w-full flex items-center gap-3 rounded-2xl bg-white dark:bg-card shadow-sm p-2 pr-3 text-left hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+              className="w-full min-h-0 flex items-center gap-3 rounded-2xl bg-white dark:bg-card shadow-sm p-1 [@media(max-height:620px)]:py-0.5 pr-2 sm:p-2 sm:pr-3 text-left hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
               data-testid={`card-menu-${o.id}`}
             >
-              <img src={o.photo} alt="" className="shrink-0 w-14 h-14 sm:w-20 sm:h-20 rounded-xl object-cover" style={{ objectPosition: o.photoPosition }} />
-              <span className="flex-1 min-w-0">
-                <span className="block text-[17px] sm:text-xl font-bold text-foreground leading-tight">{o.title}</span>
-                <span className="block text-sm sm:text-base text-muted-foreground leading-snug">{subtitle(o.id)}</span>
+              {/* La foto se adapta a la fila; no debe imponerle su altura. */}
+              <span className="relative shrink-0 self-stretch w-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden">
+                <img src={o.photo} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: o.photoPosition }} />
               </span>
-              <span className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5" aria-hidden="true">{o.icon}</span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-base sm:text-xl font-bold text-foreground leading-tight truncate sm:whitespace-normal">{o.title}</span>
+                <span className="block text-[13px] sm:text-base text-muted-foreground leading-tight truncate sm:whitespace-normal [@media(max-height:620px)]:hidden">{subtitle(o.id)}</span>
+              </span>
+              <span className="shrink-0 w-9 h-9 [@media(max-height:620px)]:h-7 sm:w-10 sm:h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5" aria-hidden="true">{o.icon}</span>
             </button>
           </li>
         ))}

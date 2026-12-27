@@ -110,7 +110,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
 
   return (
-    <div className={`min-h-screen flex flex-col relative ${scrollView ? 'bg-background' : 'bg-[#F6EFE8] dark:bg-background'}`}>
+    <div className={`min-h-[100dvh] flex flex-col relative ${scrollView ? 'bg-background' : 'bg-[#F6EFE8] dark:bg-background'}`}>
       {/* La lista va sobre fondo liso; el scroll conserva la foto del apartamento. */}
       {scrollView && (
         <>
@@ -211,8 +211,8 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
         </div>
       </header>
 
-      <div className="relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4 md:p-6">
-        <div className="max-w-4xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-3 sm:block sm:space-y-6">
+      <div className={`relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4 md:p-6 ${scrollView ? '' : 'pb-2'}`}>
+        <div className="max-w-4xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-2 sm:block sm:space-y-6">
           {scrollView ? (
             <>
               <HomeTop
@@ -233,7 +233,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                 apartmentName={apartmentName}
                 lang={currentLanguage}
                 onSelect={onSelect}
-                chips={<HomeChips apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
+                chips={<HomeChips compact apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
                 today={<TodayCard lang={currentLanguage} onGo={goToday} />}
               />
               <div data-tour="tools">
@@ -336,10 +336,10 @@ function ArrivalChip({ lang, onGo }: { lang: Language; onGo: () => void }) {
 
 type TodayTarget = 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review';
 
-function HomeChips({ apartment, lang, onArrival }: { apartment: Apartment; lang: Language; onArrival: () => void }) {
+function HomeChips({ apartment, lang, onArrival, compact }: { apartment: Apartment; lang: Language; onArrival: () => void; compact?: boolean }) {
   return (
     <>
-      <WeatherChip apartment={apartment} lang={lang} />
+      <WeatherChip apartment={apartment} lang={lang} compact={compact} />
       <MapChip apartment={apartment} lang={lang} />
       <ArrivalChip lang={lang} onGo={onArrival} />
     </>

@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
-import { ArrowRight, List } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronUp, List } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
 import { HOST, type HostStep } from '@/lib/hostTourContent';
 import { rememberChapter, takeChapter, VIEW_LABEL } from '@/lib/menuView';
@@ -97,7 +97,65 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
 
       <ViewSwitch icon={<List className="w-4 h-4" />} label={V.toList} onClick={onShowList} testId="button-view-list-end" />
 
+      <StepButtons ids={chapters.map((c) => c.id)} up={V.up} down={V.down} />
+
       <BottomNav activeId={active} onSelect={(id) => chapterEl(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
+    </div>
+  );
+}
+
+/** Botones para subir o bajar una sección, además de deslizar con el dedo. */
+function StepButtons({ ids, up, down }: { ids: string[]; up: string; down: string }) {
+  const [edge, setEdge] = useState({ top: true, bottom: false });
+  // Destino del desplazamiento en curso: así dos toques seguidos avanzan dos secciones.
+  const pending = useRef<number | null>(null);
+
+  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+  // Paradas del recorrido: la portada y el inicio de cada sección, bajo la cabecera.
+  const stops = () => [0, ...ids.flatMap((id) => {
+    const el = chapterEl(id);
+    if (!el) return [];
+    const top = el.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(el).scrollMarginTop);
+    return [Math.min(top, maxScroll())];
+  })];
+
+  useEffect(() => {
+    let timer = 0;
+    const update = () => {
+      const all = stops();
+      const top = window.scrollY <= 8;
+      const bottom = window.scrollY >= all[all.length - 1] - 8;
+      setEdge((prev) => (prev.top === top && prev.bottom === bottom ? prev : { top, bottom }));
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { pending.current = null; }, 150);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [ids.join()]);
+
+  const step = (dir: 1 | -1) => {
+    const from = pending.current ?? window.scrollY;
+    const target = dir === 1 ? stops().find((y) => y > from + 8) : stops().reverse().find((y) => y < from - 8);
+    if (target === undefined) return;
+    pending.current = target;
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  };
+
+  const cls = 'w-11 h-11 rounded-full bg-white/95 dark:bg-card border border-primary/40 text-primary shadow-lg flex items-center justify-center transition-opacity disabled:opacity-40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50';
+  return (
+    <div className="fixed z-30 right-5 top-[38%] [@media(max-height:700px)]:top-[24%] sm:!top-auto sm:bottom-6 sm:right-6 flex flex-col gap-2" data-testid="scroll-steps">
+      <button type="button" className={cls} onClick={() => step(-1)} disabled={edge.top} aria-label={up} title={up} data-testid="button-scroll-up">
+        <ChevronUp className="w-6 h-6" />
+      </button>
+      <button type="button" className={cls} onClick={() => step(1)} disabled={edge.bottom} aria-label={down} title={down} data-testid="button-scroll-down">
+        <ChevronDown className="w-6 h-6" />
+      </button>
     </div>
   );
 }

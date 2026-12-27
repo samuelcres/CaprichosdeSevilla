@@ -411,7 +411,7 @@ function loadForecast(apartment: Apartment) {
   return forecastPromise;
 }
 
-export function WeatherChip({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+export function WeatherChip({ apartment, lang, compact = false }: { apartment: Apartment; lang: Language; compact?: boolean }) {
   const W = WEATHER[lang] || WEATHER.en;
   const [open, setOpen] = useState(false);
   const [daily, setDaily] = useState<Daily | null | undefined>(undefined);
@@ -423,12 +423,14 @@ export function WeatherChip({ apartment, lang }: { apartment: Apartment; lang: L
         type="button"
         onClick={() => setOpen(true)}
         className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-border shadow-sm px-3 py-1 text-xs sm:text-sm font-medium text-foreground"
+        aria-label={compact ? W.chip : undefined}
         data-testid="weather-chip"
       >
         {daily && todayIdx >= 0 ? (
           <span className="font-semibold">{wmoEmoji(daily.weather_code[todayIdx])} {Math.round(daily.temperature_2m_max[todayIdx])}°</span>
         ) : <span>🌤️</span>}
-        <span className="text-muted-foreground">· {W.chip}</span>
+        {/* Compacto: en móvil basta con la temperatura, si ya se conoce. */}
+        <span className={`text-muted-foreground ${compact && todayIdx >= 0 ? 'hidden sm:inline' : ''}`}>· {W.chip}</span>
       </button>
       {open && <WeatherSheet apartment={apartment} lang={lang} daily={daily} onClose={() => setOpen(false)} />}
     </>
