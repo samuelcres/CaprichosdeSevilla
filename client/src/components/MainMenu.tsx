@@ -60,7 +60,6 @@ interface MenuOption {
   id: string;
   icon: React.ReactNode;
   title: string;
-  description?: string;
 }
 
 interface MainMenuProps {
@@ -218,16 +217,12 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                   style={{ objectPosition: (option.id === 'checkin' && apartment === 'quevedo') ? '30% center' : (MENU_PHOTO_POSITION[option.id] || 'center') }}
                 />
                 {/* Difuminado de negro a transparente bajo el título, para que se lea sobre cualquier foto. */}
-                <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-2/5 min-h-20 bg-gradient-to-t from-black/90 via-black/60 via-45% to-transparent" />
                 <span className="absolute top-2.5 left-2.5 w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/95 text-primary shadow-md flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6 [&_svg]:stroke-[2.25]">
                   {option.icon}
                 </span>
                 <span className="absolute left-3 right-3 bottom-2.5 sm:left-4 sm:bottom-4 text-white">
                   <span className="block font-bold text-[clamp(13px,3.8vw,15px)] sm:text-xl leading-tight sm:leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.6)] break-words hyphens-auto">{option.title}</span>
-                  {/* Siempre reserva 2 líneas: así los títulos quedan a la misma altura en todas las tarjetas. */}
-                  {option.description && (
-                    <span className="text-[11px] sm:text-sm leading-snug sm:leading-snug opacity-95 mt-0.5 min-h-[2lh] line-clamp-2 [text-shadow:0_1px_3px_rgba(0,0,0,0.6)]">{option.description}</span>
-                  )}
                 </span>
               </button>
             ))}
