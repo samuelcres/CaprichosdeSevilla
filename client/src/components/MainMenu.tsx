@@ -8,7 +8,7 @@ import GuideDialog from '@/components/GuideDialog';
 import HostTour, { hostTourSeen } from '@/components/HostTour';
 import InstallBanner from '@/components/InstallBanner';
 import { WeatherStrip } from '@/components/Extras';
-import { TodayCard, hasTodayCard, requestScrollTo, stayGreeting } from '@/components/StayHelp';
+import { TodayButton, type TodayTarget, requestScrollTo, stayGreeting } from '@/components/StayHelp';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import SearchBox from '@/components/SearchBox';
 import ScrollMenu, { ViewSwitch } from '@/components/ScrollMenu';
@@ -102,7 +102,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
     photo: getMenuPhoto(o.id, apartment) || apartmentBgUrl,
     photoPosition: getMenuPhotoPosition(o.id, apartment),
   }));
-  const goToday = (target: TodayTarget) => {
+  const goToday = (target: HomeTarget) => {
     if (target === 'checkout') { requestScrollTo('checkout'); onSelect('checkin'); }
     else if (target === 'review') { requestScrollTo('review'); onSelect('contact'); }
     else onSelect(target);
@@ -233,9 +233,8 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                 apartmentName={apartmentName}
                 lang={currentLanguage}
                 onSelect={onSelect}
-                shortcuts={<HomeShortcuts apartment={apartment} lang={currentLanguage} onArrival={() => goToday('llegada')} />}
+                shortcuts={<HomeShortcuts apartment={apartment} lang={currentLanguage} onGo={goToday} />}
                 greeting={stayGreeting(currentLanguage)}
-                today={hasTodayCard() ? <TodayCard lang={currentLanguage} onGo={goToday} /> : null}
               />
               <div data-tour="tools">
                 <SearchRow apartment={apartment} lang={currentLanguage} onAudioguides={() => onSelect('audioguias')} />
@@ -298,12 +297,15 @@ function NightToggle({ lang }: { lang: string }) {
 
 /* ───────── Portada: nombre, tiempo y mapa; buscador a la izquierda y Rocío (audioguías) a la derecha ───────── */
 
-const SHORTCUT = 'flex-1 min-w-0 min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl shadow-sm px-2.5 py-1 text-left text-sm [@media(max-height:620px)]:text-[13px] sm:text-base font-bold leading-tight [@media(max-height:620px)]:leading-none focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 [&_svg]:shrink-0';
+type HomeTarget = 'llegada' | TodayTarget;
 
-/** Accesos de la portada: el tiempo día a día y, debajo, la ubicación y la llegada (hasta el día en que llegan). */
-function HomeShortcuts({ apartment, lang, onArrival }: { apartment: Apartment; lang: Language; onArrival: () => void }) {
+const SHORTCUT = 'flex-1 min-w-0 min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl shadow-sm px-2.5 py-1 text-left text-sm [@media(max-height:620px)]:text-[13px] sm:text-base font-bold leading-tight [@media(max-height:620px)]:leading-none focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 [&_svg]:shrink-0';
+const ORANGE = `${SHORTCUT} bg-primary text-primary-foreground`;
+
+/** Accesos de la portada: el tiempo día a día y, debajo, la ubicación y «Planifica tu llegada» (o «Hoy», desde el día de llegada). */
+function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: Language; onGo: (target: HomeTarget) => void }) {
   const phase = stayPhase();
-  const showArrival = phase === 'before' || ((phase === 'unknown' || phase === 'arrival') && !arrivalPrepComplete());
+  const showArrival = phase === 'before' || (phase === 'unknown' && !arrivalPrepComplete());
   return (
     <div className="space-y-1.5 sm:space-y-3 w-full max-w-2xl sm:max-w-none mx-auto" data-testid="home-shortcuts">
       <WeatherStrip apartment={apartment} lang={lang} />
@@ -319,21 +321,20 @@ function HomeShortcuts({ apartment, lang, onArrival }: { apartment: Apartment; l
           {LOCATION_LABEL[lang] || LOCATION_LABEL.en}
         </a>
         {showArrival && (
-          <button type="button" onClick={onArrival} className={`${SHORTCUT} bg-primary text-primary-foreground`} data-testid="button-arrival-prep">
+          <button type="button" onClick={() => onGo('llegada')} className={ORANGE} data-testid="button-arrival-prep">
             <ClipboardCheck className="w-6 h-6" />
             {(ARRIVAL[lang] || ARRIVAL.en).title}
           </button>
         )}
+        <TodayButton lang={lang} onGo={onGo} className={ORANGE} />
       </div>
     </div>
   );
 }
 
-type TodayTarget = 'llegada' | 'checkin' | 'tourism' | 'checkout' | 'review';
-
 function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   apartment: Apartment; apartmentName: string; lang: Language; onAudioguides: () => void;
-  onToday: (target: TodayTarget) => void;
+  onToday: (target: HomeTarget) => void;
 }) {
   const greeting = stayGreeting(lang);
   return (
@@ -342,8 +343,7 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
         <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
         {greeting && <p className="text-sm text-muted-foreground">{greeting}</p>}
       </div>
-      <HomeShortcuts apartment={apartment} lang={lang} onArrival={() => onToday('llegada')} />
-      <TodayCard lang={lang} onGo={onToday} />
+      <HomeShortcuts apartment={apartment} lang={lang} onGo={onToday} />
       <SearchRow apartment={apartment} lang={lang} onAudioguides={onAudioguides} />
     </div>
   );
