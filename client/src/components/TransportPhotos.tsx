@@ -1,7 +1,6 @@
 import plane from '@assets/menu/transporte/avion.webp';
 import tram from '@assets/menu/transporte/tranvia.webp';
-import bus from '@assets/menu/transporte/bus.webp';
-import uber from '@assets/menu/transporte/uber.webp';
+import taxi from '@assets/menu/transporte/taxi.webp';
 import bikes from '@assets/menu/transporte/bicis.webp';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import type { Language } from '@/lib/i18n';
@@ -11,16 +10,15 @@ export { tram as transportPhoto };
 
 const TILES = [
   { src: plane, position: 'left top', className: 'col-span-2' },
-  { src: tram, position: 'left bottom' },
-  { src: bus, position: '60% center' },
-  { src: uber, position: 'right top' },
+  { src: tram, position: 'left bottom', className: 'row-span-2' },
+  { src: taxi, position: 'left top' },
   { src: bikes, position: 'right bottom' },
 ];
 
 /** Mosaico de Transporte: la llegada a Sevilla y las formas de moverse por la ciudad. */
 export function TransportMosaic() {
   return (
-    <span className="absolute inset-0 grid grid-cols-2 grid-rows-[1.1fr_1fr_1fr] gap-1 bg-card">
+    <span className="absolute inset-0 grid grid-cols-2 grid-rows-[1.35fr_1fr_1fr] gap-1 bg-card">
       {TILES.map((t) => (
         <span key={t.src} className={`relative overflow-hidden ${t.className ?? ''}`}>
           <img src={t.src} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: t.position }} />
@@ -34,11 +32,11 @@ const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
 const CREDITS = [
   { author: 'Jose A.', url: `${COMMONS}Seville_(Spain)_-_48502164292.jpg`, license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
   { author: 'hrs51', url: `${COMMONS}Strassenbahn_Sevilla_Spanien_2022_-_52037463631.jpg`, license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
-  { author: 'Kk70088', url: `${COMMONS}8250FLH.jpg`, license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  { author: 'User3204', url: `${COMMONS}Spanish_taxis_in_M%C3%A1laga.jpg`, license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   { author: 'Francisco Anzola', url: `${COMMONS}Casa_consistorial_de_Sevilla-_51598280028.jpg`, license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
 ];
 
-/** Autores de las fotos de Transporte (lo exige su licencia; la del coche es de Unsplash y no lo pide). */
+/** Autores de las fotos de Transporte (lo exige su licencia). */
 export function TransportCredits({ lang }: { lang: Language }) {
   const ui = AUDIO_UI[lang] || AUDIO_UI.en;
   return (
