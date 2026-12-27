@@ -1,6 +1,7 @@
 import type { Language } from '@/lib/i18n';
 
 // Dos formas de ver el menú principal: todo en una pantalla (grid) o una sección cada vez (scroll).
+// Se empieza por el scroll; el huésped puede cambiar y se recuerda su elección.
 export type MenuView = 'grid' | 'scroll';
 
 const VIEW_KEY = 'cs.menuView';
@@ -13,7 +14,7 @@ const isView = (v: unknown): v is MenuView => v === 'grid' || v === 'scroll';
 let current: MenuView = (() => {
   const fromUrl = new URLSearchParams(window.location.search).get('vista');
   if (isView(fromUrl)) { store(fromUrl); return fromUrl; }
-  try { const v = localStorage.getItem(VIEW_KEY); return isView(v) ? v : 'grid'; } catch { return 'grid'; }
+  try { const v = localStorage.getItem(VIEW_KEY); return isView(v) ? v : 'scroll'; } catch { return 'scroll'; }
 })();
 
 function store(view: MenuView) { try { localStorage.setItem(VIEW_KEY, view); } catch { /* */ } }
