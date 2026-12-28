@@ -5,6 +5,7 @@ import { Clock, LogOut, Sparkles, LifeBuoy, ChevronDown, ChevronRight, Check, Ma
 import { SiWhatsapp } from 'react-icons/si';
 import type { Apartment, Language } from '@/lib/i18n';
 import { STAY_HELP } from '@/lib/stayHelpContent';
+import { knownArrival, saveToldArrival } from '@/lib/arrivalTime';
 import { HOST_WHATSAPP } from '@/lib/whatsapp';
 import PlansButton from '@/components/TodayPlans';
 import { stayPhase, stayRangeLabel } from '@/components/Extras';
@@ -58,19 +59,41 @@ const waBtn = 'w-full inline-flex items-center justify-center gap-2 rounded-xl b
 export function ArrivalTimeCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const S = STAY_HELP[lang] || STAY_HELP.en;
   const phase = stayPhase();
-  const [time, setTime] = useState('16:00');
+  // Lo que ya sabemos por Kross, por lo que envió desde aquí o por su vuelo.
+  const [known, setKnown] = useState(() => knownArrival(apartment));
+  const [time, setTime] = useState(known?.time ?? '16:00');
   if (!(phase === 'unknown' || phase === 'before' || phase === 'arrival')) return null;
   const hours = Array.from({ length: 19 }, (_, i) => `${String(15 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
+  if (known && !hours.includes(known.time)) {
+    // De madrugada va al final de la lista, no antes de las 15:00.
+    const rank = (h: string) => (h < '06:00' ? '3' : '1') + h;
+    hours.push(known.time);
+    hours.sort((a, b) => rank(a).localeCompare(rank(b)));
+  }
+  // «Ha cambiado» solo si el anfitrión ya tenía otra hora.
+  const msg = known?.source === 'flight' ? S.arrivalFirstMsg(time) : S.arrivalMsg(time);
+  // La tarjeta se actualiza después de abrir WhatsApp, para no cambiar el mensaje del enlace a mitad del clic.
+  const onSend = () => { saveToldArrival(time); setTimeout(() => setKnown({ time, source: 'told' }), 0); };
   return (
     <section className={card} data-testid="card-arrival-time">
-      <h3 className="font-semibold flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />{S.arrivalTitle}</h3>
-      <p className="text-sm text-muted-foreground">{S.arrivalText}</p>
+      <h3 className="font-semibold flex items-center gap-2"><Clock className="w-5 h-5 text-primary" />{known ? S.arrivalKnown : S.arrivalTitle}</h3>
+      {known ? (
+        <>
+          <div className="rounded-xl bg-primary/10 border border-primary/30 p-3 flex items-center gap-3" data-testid="arrival-known">
+            <span className="text-2xl font-bold text-primary tabular-nums">{known.time}</span>
+            <span className="text-sm">{S.arrivalFrom[known.source]}</span>
+          </div>
+          {known.source !== 'flight' && <p className="text-sm text-muted-foreground">{S.arrivalChange}</p>}
+        </>
+      ) : (
+        <p className="text-sm text-muted-foreground">{S.arrivalText}</p>
+      )}
       <div className="flex gap-2">
         <label className="sr-only" htmlFor="arrival-time">{S.arrivalPick}</label>
         <select id="arrival-time" value={time} onChange={(e) => setTime(e.target.value)} className="h-11 rounded-xl border border-border bg-white dark:bg-card px-3 font-semibold">
           {hours.map((h) => <option key={h} value={h}>{h}</option>)}
         </select>
-        <a href={waMessage(apartment, lang, S.arrivalMsg(time))} target="_blank" rel="noopener noreferrer" className={waBtn + ' flex-1'} data-testid="button-send-arrival">
+        <a href={waMessage(apartment, lang, msg)} target="_blank" rel="noopener noreferrer" onClick={onSend} className={waBtn + ' flex-1'} data-testid="button-send-arrival">
           <SiWhatsapp className="w-4 h-4" />{S.arrivalSend}
         </a>
       </div>

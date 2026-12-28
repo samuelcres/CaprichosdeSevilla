@@ -1,6 +1,7 @@
 // «Planifica tu llegada»: textos de la página /llegada en los 8 idiomas.
 import type { Language } from '@/lib/i18n';
 import { digitalKey } from '@/lib/digitalKey';
+import { arrivalTimeOnFile } from '@/lib/arrivalTime';
 
 // Enlace del servicio de check-in online (registro de viajeros para SES.Hospedajes).
 // Mientras esté vacío, el botón abre WhatsApp con un mensaje para enviar los datos.
@@ -36,7 +37,7 @@ export function registrationConfirmed() { return digitalKey().state !== 'none'; 
 export function registrationDone() { return registrationConfirmed() || readDone().includes('registration'); }
 export function arrivalPrepComplete() {
   const done = readDone();
-  return PREP_ORDER.every((id) => done.includes(id) || (id === 'app' && isStandalone()) || (id === 'registration' && registrationConfirmed()));
+  return PREP_ORDER.every((id) => done.includes(id) || (id === 'app' && isStandalone()) || (id === 'registration' && registrationConfirmed()) || (id === 'arrival' && arrivalTimeOnFile()));
 }
 
 export interface ArrivalText {

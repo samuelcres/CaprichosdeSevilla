@@ -6,6 +6,8 @@ export interface StayHelpText {
   // Hora de llegada
   arrivalTitle: string; arrivalText: string; arrivalPick: string; arrivalSend: string;
   arrivalMsg: (t: string) => string;
+  /** Cuando ya se sabe la hora: título, de dónde sale y cómo cambiarla. */
+  arrivalKnown: string; arrivalFrom: Record<'link' | 'told' | 'flight', string>; arrivalChange: string; arrivalFirstMsg: (t: string) => string;
   // Check-out
   checkoutTitle: string; checkoutIntro: string; checkoutList: string[];
   wasteTitle: string; wasteText: string; wasteMap: string; wasteTextQuevedo: string;
@@ -29,6 +31,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "La hora de llegada ya nos la indicaste en el check-in online. Si ha cambiado, avísanos aquí de la nueva hora.",
     arrivalPick: 'Hora aproximada', arrivalSend: 'Enviar por WhatsApp',
     arrivalMsg: (t) => `Ha cambiado nuestra hora de llegada: llegaremos sobre las ${t}.`,
+    arrivalKnown: "Tu hora de llegada",
+    arrivalFrom: { link: "Es la que nos indicaste en tu reserva o en el check-in online.", told: "Es la que elegiste aquí para enviárnosla por WhatsApp.", flight: "Calculada con el vuelo que guardaste, en taxi. Envíanosla para que lo sepamos." },
+    arrivalChange: "¿Ha cambiado? Elige la nueva hora y avísanos.", arrivalFirstMsg: (t) => `Llegaremos sobre las ${t}.`,
     checkoutTitle: 'Antes de salir',
     checkoutIntro: 'La salida es a las 11:00. Antes de irte:',
     checkoutList: ['Apaga el aire acondicionado y las luces.', 'Cierra las ventanas.', 'Saca la basura.', 'Revisa cargadores, armarios y la nevera.', 'Comprueba que la puerta queda bien cerrada.'],
@@ -63,6 +68,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "You already told us your arrival time in the online check-in. If it has changed, let us know the new time here.",
     arrivalPick: 'Approximate time', arrivalSend: 'Send on WhatsApp',
     arrivalMsg: (t) => `Our arrival time has changed: we will arrive around ${t}.`,
+    arrivalKnown: "Your arrival time",
+    arrivalFrom: { link: "This is the time you gave us in your booking or online check-in.", told: "This is the time you chose here to send us on WhatsApp.", flight: "Worked out from the flight you saved, by taxi. Send it to us so we know." },
+    arrivalChange: "Has it changed? Pick the new time and let us know.", arrivalFirstMsg: (t) => `We will arrive around ${t}.`,
     checkoutTitle: 'Before you leave',
     checkoutIntro: 'Check-out is at 11:00. Before you go:',
     checkoutList: ['Turn off the air conditioning and the lights.', 'Close the windows.', 'Take out the rubbish.', 'Check chargers, wardrobes and the fridge.', 'Make sure the door is properly closed.'],
@@ -97,6 +105,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "Vous nous avez déjà indiqué votre heure d’arrivée lors de l’enregistrement en ligne. Si elle a changé, indiquez-nous ici la nouvelle heure.",
     arrivalPick: 'Heure approximative', arrivalSend: 'Envoyer sur WhatsApp',
     arrivalMsg: (t) => `Notre heure d’arrivée a changé : nous arriverons vers ${t}.`,
+    arrivalKnown: "Votre heure d’arrivée",
+    arrivalFrom: { link: "C’est l’heure indiquée dans votre réservation ou lors de l’enregistrement en ligne.", told: "C’est l’heure que vous avez choisie ici pour nous l’envoyer sur WhatsApp.", flight: "Calculée d’après le vol que vous avez enregistré, en taxi. Envoyez-la-nous pour nous prévenir." },
+    arrivalChange: "Elle a changé ? Choisissez la nouvelle heure et prévenez-nous.", arrivalFirstMsg: (t) => `Nous arriverons vers ${t}.`,
     checkoutTitle: 'Avant de partir',
     checkoutIntro: 'Le départ est à 11h00. Avant de partir :',
     checkoutList: ['Éteignez la climatisation et les lumières.', 'Fermez les fenêtres.', 'Sortez les poubelles.', 'Vérifiez chargeurs, placards et réfrigérateur.', 'Vérifiez que la porte est bien fermée.'],
@@ -131,6 +142,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "Ihre Ankunftszeit haben Sie uns schon beim Online-Check-in mitgeteilt. Falls sie sich geändert hat, sagen Sie uns hier die neue Uhrzeit.",
     arrivalPick: 'Ungefähre Uhrzeit', arrivalSend: 'Per WhatsApp senden',
     arrivalMsg: (t) => `Unsere Ankunftszeit hat sich geändert: Wir kommen gegen ${t} Uhr an.`,
+    arrivalKnown: "Ihre Ankunftszeit",
+    arrivalFrom: { link: "Diese Zeit haben Sie bei der Buchung oder beim Online-Check-in angegeben.", told: "Diese Zeit haben Sie hier gewählt, um sie uns per WhatsApp zu senden.", flight: "Berechnet nach Ihrem gespeicherten Flug, mit dem Taxi. Senden Sie sie uns, damit wir Bescheid wissen." },
+    arrivalChange: "Hat sie sich geändert? Wählen Sie die neue Uhrzeit und sagen Sie uns Bescheid.", arrivalFirstMsg: (t) => `Wir kommen gegen ${t} Uhr an.`,
     checkoutTitle: 'Vor der Abreise',
     checkoutIntro: 'Check-out ist um 11:00 Uhr. Bevor Sie gehen:',
     checkoutList: ['Klimaanlage und Licht ausschalten.', 'Fenster schließen.', 'Müll hinausbringen.', 'Ladegeräte, Schränke und Kühlschrank prüfen.', 'Prüfen, dass die Tür richtig geschlossen ist.'],
@@ -165,6 +179,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "L’orario di arrivo ce l’hai già indicato nel check-in online. Se è cambiato, comunicaci qui il nuovo orario.",
     arrivalPick: 'Orario approssimativo', arrivalSend: 'Invia su WhatsApp',
     arrivalMsg: (t) => `Il nostro orario di arrivo è cambiato: arriveremo verso le ${t}.`,
+    arrivalKnown: "Il tuo orario di arrivo",
+    arrivalFrom: { link: "È quello che ci hai indicato nella prenotazione o nel check-in online.", told: "È quello che hai scelto qui per inviarcelo su WhatsApp.", flight: "Calcolato con il volo che hai salvato, in taxi. Inviacelo così lo sappiamo." },
+    arrivalChange: "È cambiato? Scegli il nuovo orario e avvisaci.", arrivalFirstMsg: (t) => `Arriveremo verso le ${t}.`,
     checkoutTitle: 'Prima di partire',
     checkoutIntro: 'Il check-out è alle 11:00. Prima di andare:',
     checkoutList: ['Spegni l’aria condizionata e le luci.', 'Chiudi le finestre.', 'Porta fuori la spazzatura.', 'Controlla caricabatterie, armadi e frigorifero.', 'Verifica che la porta sia ben chiusa.'],
@@ -199,6 +216,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "您已在在线入住登记中告诉我们到达时间。如有变化，请在这里告诉我们新的时间。",
     arrivalPick: '大约时间', arrivalSend: '通过 WhatsApp 发送',
     arrivalMsg: (t) => `我们的到达时间有变：大约 ${t} 到达。`,
+    arrivalKnown: "您的到达时间",
+    arrivalFrom: { link: "这是您在预订或在线入住登记中告诉我们的时间。", told: "这是您在此选择、准备通过 WhatsApp 发给我们的时间。", flight: "根据您保存的航班并按乘出租车计算。请发给我们，以便我们知悉。" },
+    arrivalChange: "时间有变？请选择新的时间并告诉我们。", arrivalFirstMsg: (t) => `我们大约 ${t} 到达。`,
     checkoutTitle: '离开之前',
     checkoutIntro: '退房时间为 11:00。离开前请：',
     checkoutList: ['关闭空调和灯。', '关好窗户。', '把垃圾带出去。', '检查充电器、衣柜和冰箱。', '确认门已关好。'],
@@ -233,6 +253,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "Godzinę przyjazdu podałeś już podczas odprawy online. Jeśli się zmieniła, podaj nam tutaj nową.",
     arrivalPick: 'Przybliżona godzina', arrivalSend: 'Wyślij na WhatsAppie',
     arrivalMsg: (t) => `Zmieniła się nasza godzina przyjazdu: przyjedziemy około ${t}.`,
+    arrivalKnown: "Godzina przyjazdu",
+    arrivalFrom: { link: "To godzina podana w rezerwacji lub podczas odprawy online.", told: "To godzina wybrana tutaj, aby wysłać ją nam na WhatsAppie.", flight: "Obliczona na podstawie zapisanego lotu, przy dojeździe taksówką. Wyślij ją nam, żebyśmy wiedzieli." },
+    arrivalChange: "Zmieniła się? Wybierz nową godzinę i daj nam znać.", arrivalFirstMsg: (t) => `Przyjedziemy około ${t}.`,
     checkoutTitle: 'Zanim wyjedziesz',
     checkoutIntro: 'Wymeldowanie jest o 11:00. Przed wyjściem:',
     checkoutList: ['Wyłącz klimatyzację i światła.', 'Zamknij okna.', 'Wynieś śmieci.', 'Sprawdź ładowarki, szafy i lodówkę.', 'Upewnij się, że drzwi są dobrze zamknięte.'],
@@ -267,6 +290,9 @@ export const STAY_HELP: Record<Language, StayHelpText> = {
     arrivalText: "Já nos indicou a hora de chegada no check-in online. Se mudou, diga-nos aqui a nova hora.",
     arrivalPick: 'Hora aproximada', arrivalSend: 'Enviar pelo WhatsApp',
     arrivalMsg: (t) => `A nossa hora de chegada mudou: vamos chegar por volta das ${t}.`,
+    arrivalKnown: "A sua hora de chegada",
+    arrivalFrom: { link: "É a que nos indicou na reserva ou no check-in online.", told: "É a que escolheu aqui para nos enviar pelo WhatsApp.", flight: "Calculada com o voo que guardou, de táxi. Envie-nos para ficarmos a saber." },
+    arrivalChange: "Mudou? Escolha a nova hora e avise-nos.", arrivalFirstMsg: (t) => `Vamos chegar por volta das ${t}.`,
     checkoutTitle: 'Antes de sair',
     checkoutIntro: 'O check-out é às 11:00. Antes de sair:',
     checkoutList: ['Desligue o ar-condicionado e as luzes.', 'Feche as janelas.', 'Leve o lixo.', 'Verifique carregadores, armários e a geladeira.', 'Confirme que a porta fica bem fechada.'],

@@ -6,7 +6,7 @@
 // - Se guarda en el móvil solo hasta la salida (11:00 del día de salida, hora de Sevilla) y luego se borra.
 
 // Kross manda las fechas como DD/MM/AAAA; aquí se trabaja con AAAA-MM-DD.
-function normalizeDate(s: string | null): string | null {
+export function normalizeDate(s: string | null): string | null {
   if (!s) return null;
   const v = s.trim();
   const m = v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);

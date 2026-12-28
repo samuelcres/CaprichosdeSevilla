@@ -18,7 +18,10 @@ const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{1
     try {
       const prev = localStorage.getItem(TAG_KEY);
       // Otra reserva en el mismo móvil: los pasos de la llegada empiezan de cero.
-      if (prev && prev !== tag.toLowerCase()) localStorage.removeItem('cs_arrival_prep');
+      if (prev && prev !== tag.toLowerCase()) {
+        localStorage.removeItem('cs_arrival_prep');
+        localStorage.removeItem('cs_arrival_time');
+      }
       localStorage.setItem(TAG_KEY, tag.toLowerCase());
     } catch { /* */ }
   }

@@ -4,6 +4,8 @@ import { Language, Apartment } from '@/lib/i18n';
 import '@/lib/reservation';
 // Llave digital (#key=) del mensaje post check-in de Kross: se lee y se quita de la URL al cargar.
 import '@/lib/digitalKey';
+// Hora de llegada que ya dio el huésped (?hora= o detrás de la llave).
+import '@/lib/arrivalTime';
 // Vista del menú (?vista=): también se lee antes de la redirección.
 import '@/lib/menuView';
 

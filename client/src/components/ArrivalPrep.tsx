@@ -8,6 +8,7 @@ import { ArrivalTimeCard, requestScrollTo } from './StayHelp';
 import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, registrationConfirmed, writeDone } from '@/lib/arrivalContent';
 import type { Apartment, Language } from '@/lib/i18n';
 import { visitDetails } from '@/lib/visitData';
+import { arrivalTimeOnFile, knownArrival } from '@/lib/arrivalTime';
 import { checkinOpened, clearCheckinOpened, markCheckinOpened, onlineCheckinUrl } from '@/lib/reservation';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -38,10 +39,13 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
   const [, setLocation] = useLocation();
   // La llave digital ya está en el móvil: Kross da por hecho el check-in online.
   const [confirmed] = useState(registrationConfirmed);
+  // La hora de llegada ya está en la reserva: no hay que volver a pedírsela.
+  const [timeOnFile] = useState(arrivalTimeOnFile);
   const [done, setDone] = useState<PrepItemId[]>(() => {
     const d = new Set(readDone());
     if (isStandalone()) d.add('app');
     if (confirmed) d.add('registration');
+    if (timeOnFile) d.add('arrival');
     return Array.from(d);
   });
   const [open, setOpen] = useState<PrepItemId | null>(() => ORDER.find((id) => !done.includes(id)) ?? null);
@@ -79,6 +83,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
     setLocation(path);
   };
 
+  const arrivalTime = knownArrival(apartment)?.time;
   const count = ORDER.filter((id) => done.includes(id)).length;
   const bg = apartment === 'ibarra' ? ibarraImageUrl : quevedoImageUrl;
   const linkBtn = 'w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm py-2.5 px-3';
@@ -188,6 +193,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
                   <span className="flex-1 min-w-0">
                     <span className="block text-[11px] text-muted-foreground">{i + 1} / {ORDER.length}</span>
                     <span className={`block font-semibold leading-snug ${isDone ? 'text-muted-foreground line-through' : ''}`}>{I.title}</span>
+                    {id === 'arrival' && arrivalTime && <span className="block text-sm font-semibold text-primary" data-testid="arrival-time-known">{arrivalTime}</span>}
                   </span>
                   <ChevronRight className={`w-4 h-4 shrink-0 text-muted-foreground transition-transform ${isOpen ? 'rotate-90' : ''}`} />
                 </button>
@@ -195,7 +201,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
                   <div className="px-4 pb-4 space-y-3">
                     {id !== 'arrival' && !(id === 'registration' && confirmed) && <p className="text-sm text-muted-foreground">{I.text}</p>}
                     {body(id)}
-                    {!(id === 'registration' && (confirmed || (asking && !isDone))) && <button
+                    {!(id === 'registration' && (confirmed || (asking && !isDone))) && !(id === 'arrival' && timeOnFile) && <button
                       type="button"
                       onClick={() => toggle(id)}
                       className={`w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 text-sm font-semibold py-2 ${isDone ? 'border-emerald-300 text-emerald-700' : 'border-border text-foreground'}`}
