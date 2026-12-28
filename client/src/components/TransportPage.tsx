@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import PageHeader from './PageHeader';
 import {
-  Bus, Car, Plane, ParkingCircle, Bike, Navigation, Train, Home, ArrowDown, Phone, Copy, Check, X,
+  Bus, Car, Plane, ParkingCircle, Navigation, Train, Home, ArrowDown, Phone, Copy, Check, X,
   Clock, Euro, MapPin, Footprints, ExternalLink, Zap, Maximize2,
 } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
 import FlightCard from './FlightCard';
+import MobilityCards from './MobilityCards';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -389,8 +390,6 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
             </div>
             {[
               { icon: Bus, color: 'bg-sky-100 text-sky-700', title: T.localTransport.busStops, map: nearbyUrl('parada+autobus'), web: { url: 'https://www.tussam.es', label: 'TUSSAM' } },
-              { icon: Bike, color: 'bg-red-100 text-red-700', title: T.localTransport.bikeStations, map: nearbyUrl('sevici'), web: { url: T.localTransport.seviciUrl, label: 'Sevici' } },
-              { icon: Zap, color: 'bg-teal-100 text-teal-700', title: T.localTransport.scooters, map: nearbyUrl('electric+scooter'), web: { url: T.localTransport.scooterUrl, label: 'VOI' } },
             ].map((o) => (
               <OptionCard
                 key={o.title}
@@ -411,6 +410,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
                 <p className="text-sm text-muted-foreground">{T.localTransport.description}</p>
               </OptionCard>
             ))}
+            <MobilityCards apartment={apartment} address={address} lang={currentLanguage} seviciUrl={T.localTransport.seviciUrl} />
           </div>
         )}
 
