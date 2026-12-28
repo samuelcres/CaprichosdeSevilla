@@ -325,7 +325,7 @@ function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: 
             {(ARRIVAL[lang] || ARRIVAL.en).title}
           </button>
         )}
-        <TodayButton lang={lang} onGo={onGo} className={ORANGE} />
+        <TodayButton apartment={apartment} lang={lang} onGo={onGo} className={ORANGE} />
       </div>
     </div>
   );

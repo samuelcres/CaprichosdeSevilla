@@ -52,7 +52,7 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
 
       <ul className="grow-[6] flex flex-col gap-1.5 sm:grid sm:grid-cols-2 sm:gap-4">
         {options.map((o) => (
-          <li key={o.id} className="flex-1 basis-11 [@media(min-height:621px)_and_(max-height:700px)]:basis-10 [@media(max-height:620px)]:basis-[2.125rem] max-h-[4.5rem] sm:max-h-none flex">
+          <li key={o.id} className="flex-1 basis-11 [@media(min-height:621px)_and_(max-height:700px)]:basis-10 [@media(max-height:620px)]:basis-8 max-h-[4.5rem] sm:max-h-none flex">
             <button
               type="button"
               onClick={() => onSelect(o.id)}

@@ -6,6 +6,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import type { Apartment, Language } from '@/lib/i18n';
 import { STAY_HELP } from '@/lib/stayHelpContent';
 import { HOST_WHATSAPP } from '@/lib/whatsapp';
+import PlansButton from '@/components/TodayPlans';
 import { stayPhase, stayRangeLabel } from '@/components/Extras';
 import wasteIbarra from '@assets/basura-ibarra.webp';
 import lockPhoto from '@assets/cerradura-apartamento.webp';
@@ -242,20 +243,20 @@ export function stayGreeting(lang: Language): string | null {
   return [name && (STAY_HELP[lang] || STAY_HELP.en).hello(name), phase === 'before' && stayRangeLabel(lang)].filter(Boolean).join(' · ') || null;
 }
 
-export type TodayTarget = 'checkin' | 'tourism' | 'checkout' | 'review';
+export type TodayTarget = 'checkin' | 'checkout' | 'review';
 
-/** Botón «Hoy» de la portada, desde el día de llegada: check-in, comer y visitar, salida u opinión. */
-export function TodayButton({ lang, onGo, className }: { lang: Language; onGo: (target: TodayTarget) => void; className: string }) {
+/** Botón «Hoy» de la portada, desde el día de llegada: check-in, planes del día, salida u opinión. */
+export function TodayButton({ apartment, lang, onGo, className }: { apartment: Apartment; lang: Language; onGo: (target: TodayTarget) => void; className: string }) {
   const phase = stayPhase();
   if (phase === 'unknown' || phase === 'before') return null;
+  if (phase === 'during') return <PlansButton lang={lang} apartment={apartment} className={className} />;
   const T = (STAY_HELP[lang] || STAY_HELP.en).today[phase];
-  const target = phase === 'arrival' ? 'checkin' : phase === 'during' ? 'tourism' : phase === 'lastDay' ? 'checkout' : 'review';
+  const target = phase === 'arrival' ? 'checkin' : phase === 'lastDay' ? 'checkout' : 'review';
   return (
     <button type="button" onClick={() => onGo(target)} className={className} data-testid="button-today">
       <span className="flex-1 min-w-0">
-        {T.title}{' '}
-        {/* Tras una pregunta, seguido; si no, en su propia línea. */}
-        <span className={`${/[?？]$/.test(T.title) ? '' : 'block'} text-xs sm:text-sm font-medium leading-tight`}>{T.cta}</span>
+        <span className="block">{T.title}</span>
+        <span className="block text-xs sm:text-sm font-medium leading-tight">{T.cta}</span>
       </span>
       <ChevronRight className="w-5 h-5" />
     </button>
