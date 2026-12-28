@@ -52,6 +52,12 @@ const toDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); 
 const cityEventsOn = (iso: string) => getEventsForDate(toDate(iso));
 const nextDay = (iso: string) => new Date(Date.parse(`${iso}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
 
+/** De más temprano a más tarde; los que no tienen hora, al final. */
+const byTime = (events: LiveEvent[] | null) => {
+  const key = (e: LiveEvent) => e.hours ?? e.time ?? '99';
+  return events && [...events].sort((a, b) => key(a).localeCompare(key(b)));
+};
+
 export default function PlansButton({ lang, apartment, className }: { lang: Language; apartment: Apartment; className: string }) {
   const U = UI[lang] || UI.en;
   const T = (STAY_HELP[lang] || STAY_HELP.en).today.during;
@@ -85,7 +91,7 @@ function PlansSheet({ lang, apartment, today, todayEvents, onClose }: {
   const tomorrow = nextDay(today);
   // Se pide al abrir el panel, para que «Mañana» salga al momento.
   const tomorrowEvents = useDayEvents(tomorrow, lang, apartment);
-  const events = day === 'today' ? todayEvents : tomorrowEvents;
+  const events = byTime(day === 'today' ? todayEvents : tomorrowEvents);
   const cityEvents = cityEventsOn(day === 'today' ? today : tomorrow);
   const list = useRef<HTMLDivElement>(null);
   const U = UI[lang] || UI.en;
