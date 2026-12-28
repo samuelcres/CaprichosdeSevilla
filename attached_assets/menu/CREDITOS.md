@@ -8,3 +8,4 @@
 - comer.webp — Unsplash (licencia Unsplash, uso comercial permitido): https://images.unsplash.com/photo-1656423521731-9665583f100c
 - checkin-*.webp, wifi-*.webp — fotos propias de los apartamentos
 - eventos.webp, contacto.webp — fotos que ya tenía la app
+- portada-triana.webp — «Puente de triana 2010.jpg», Anual, CC BY 3.0; recortada y aclarada, crédito visible en ListMenu.tsx: https://commons.wikimedia.org/wiki/File:Puente_de_triana_2010.jpg
