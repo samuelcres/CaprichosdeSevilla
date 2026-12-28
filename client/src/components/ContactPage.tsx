@@ -1,6 +1,7 @@
 import PageHeader from './PageHeader';
 import { HealthSection, ReviewCard } from './Extras';
 import { IssuesCard, consumeScrollTarget } from './StayHelp';
+import FeedbackCard from './FeedbackCard';
 import { useEffect } from 'react';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -20,6 +21,9 @@ interface ContactPageProps {
 }
 
 export default function ContactPage({ apartment, onBack, onHome, t, currentLanguage, onLanguageChange }: ContactPageProps) {
+  // «Hoy» en la portada lleva aquí a la reseña.
+  useEffect(() => { consumeScrollTarget(); }, []);
+
   const openWhatsApp = () => {
     window.open(hostWhatsAppLink(apartment, currentLanguage), '_blank');
   };
@@ -136,6 +140,8 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
         </Card>
 
         <IssuesCard apartment={apartment} lang={currentLanguage} />
+
+        <FeedbackCard apartment={apartment} lang={currentLanguage} />
 
         <HealthSection apartment={apartment} lang={currentLanguage} />
 

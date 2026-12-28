@@ -9,6 +9,7 @@ import { GUIDE } from '@/lib/guideContent';
 import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
+import { FEEDBACK } from '@/lib/feedbackContent';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
 import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
 import { ITINERARY_UI, DAYS } from '@/lib/itineraryData';
@@ -84,7 +85,8 @@ const CONCEPTS: string[][] = [
   ['basura', 'reciclaje', 'rubbish', 'trash', 'garbage', 'poubelle', 'mull', 'spazzatura', '垃圾'],
   ['parking', 'aparcar', 'coche', 'car', 'voiture', 'auto', 'parcheggio', '停车'],
   ['tiempo', 'clima', 'lluvia', 'calor', 'weather', 'rain', 'heat', 'meteo', 'pluie', 'wetter', 'regen', 'tempo', 'pioggia', '天气'],
-  ['resena', 'opinion', 'review', 'avis', 'bewertung', 'recensione', '评价'],
+  ['resena', 'opinion', 'review', 'avis', 'bewertung', 'recensione', '评价', 'opinia', 'avaliacao'],
+  ['sugerencia', 'sugerencias', 'mejora', 'suggestion', 'improvement', 'feedback', 'amelioration', 'vorschlag', 'verbesserung', 'suggerimento', 'miglioramento', '建议', 'sugestia', 'ulepszenie', 'sugestao', 'melhoria'],
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
   ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
   ['itinerario', 'itinerarios', 'ruta', 'rutas', 'plan', 'dias', 'itinerary', 'itineraries', 'days', 'itineraire', 'itineraires', 'jours', 'route', 'routen', 'tage', 'itinerari', 'giorni', '行程', '路线', '天'],
@@ -219,6 +221,10 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
   }
   const rv: any = REVIEW[lang] ?? REVIEW.es;
   docs.push({ id: 'review', section: 'checkin', title: rv.title, text: rv.text });
+
+  // Opinión sobre la propia guía web
+  const fb = FEEDBACK[lang] ?? FEEDBACK.es;
+  docs.push({ id: 'feedback', section: 'contact', title: fb.title, text: `${fb.intro} ${fb.textLabel}.` });
 
   // Restaurantes y comida rápida del apartamento
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
