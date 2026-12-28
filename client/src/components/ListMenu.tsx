@@ -6,14 +6,14 @@ import type { Apartment, Language } from '@/lib/i18n';
 type Subtitles = Record<string, string> & { welcome: string; wifiIbarra: string };
 
 const TEXT: Record<Language, Subtitles> = {
-  es: { welcome: 'Bienvenidos', transport: 'Aeropuerto, tren y taxi', checkin: 'Llegada paso a paso', wifi: 'Clave, cocina y lavadora', wifiIbarra: 'Clave, aire y lavadora', tourism: 'Tapas, café y monumentos', events: 'Qué hay hoy en Sevilla', contact: 'Te ayudamos' },
-  en: { welcome: 'Welcome', transport: 'Airport, train and taxi', checkin: 'Arrival step by step', wifi: 'Password, kitchen and washer', wifiIbarra: 'Password, A/C and washer', tourism: 'Tapas, coffee and sights', events: 'What’s on in Seville today', contact: 'We’re here to help' },
-  fr: { welcome: 'Bienvenue', transport: 'Aéroport, train et taxi', checkin: 'L’arrivée pas à pas', wifi: 'Code, cuisine et lave-linge', wifiIbarra: 'Code, clim et lave-linge', tourism: 'Tapas, café et monuments', events: 'Que faire à Séville aujourd’hui', contact: 'Nous vous aidons' },
-  de: { welcome: 'Willkommen', transport: 'Flughafen, Bahn und Taxi', checkin: 'Ankunft Schritt für Schritt', wifi: 'Code, Küche, Waschmaschine', wifiIbarra: 'Code, Klima, Waschmaschine', tourism: 'Tapas, Kaffee und Sehenswertes', events: 'Heute in Sevilla', contact: 'Wir helfen Ihnen' },
-  it: { welcome: 'Benvenuti', transport: 'Aeroporto, treno e taxi', checkin: 'L’arrivo passo dopo passo', wifi: 'Password, cucina e lavatrice', wifiIbarra: 'Password, clima e lavatrice', tourism: 'Tapas, caffè e monumenti', events: 'Cosa c’è oggi a Siviglia', contact: 'Siamo qui per aiutarvi' },
-  zh: { welcome: '欢迎', transport: '机场、火车和出租车', checkin: '抵达步骤说明', wifi: '密码、厨房和洗衣机', wifiIbarra: '密码、空调和洗衣机', tourism: '小吃、咖啡和景点', events: '塞维利亚今日活动', contact: '我们随时帮助您' },
-  pl: { welcome: 'Witamy', transport: 'Lotnisko, pociąg i taksówka', checkin: 'Przyjazd krok po kroku', wifi: 'Hasło, kuchnia i pralka', wifiIbarra: 'Hasło, klimatyzacja i pralka', tourism: 'Tapas, kawa i zabytki', events: 'Co dziś w Sewilli', contact: 'Chętnie pomożemy' },
-  pt: { welcome: 'Bem-vindos', transport: 'Aeroporto, trem e táxi', checkin: 'Chegada passo a passo', wifi: 'Senha, cozinha e lavadora', wifiIbarra: 'Senha, ar e lavadora', tourism: 'Tapas, café e monumentos', events: 'O que há hoje em Sevilha', contact: 'Estamos aqui para ajudar' },
+  es: { welcome: 'Bienvenidos', transport: 'Aeropuerto, tren y taxi', checkin: 'Llegada paso a paso', wifi: 'Clave, cocina y lavadora', wifiIbarra: 'Clave, aire y lavadora', tourism: 'Tapas, café y monumentos', events: 'Eventos durante su estancia', contact: 'Te ayudamos' },
+  en: { welcome: 'Welcome', transport: 'Airport, train and taxi', checkin: 'Arrival step by step', wifi: 'Password, kitchen and washer', wifiIbarra: 'Password, A/C and washer', tourism: 'Tapas, coffee and sights', events: 'Events during your stay', contact: 'We’re here to help' },
+  fr: { welcome: 'Bienvenue', transport: 'Aéroport, train et taxi', checkin: 'L’arrivée pas à pas', wifi: 'Code, cuisine et lave-linge', wifiIbarra: 'Code, clim et lave-linge', tourism: 'Tapas, café et monuments', events: 'Événements pendant votre séjour', contact: 'Nous vous aidons' },
+  de: { welcome: 'Willkommen', transport: 'Flughafen, Bahn und Taxi', checkin: 'Ankunft Schritt für Schritt', wifi: 'Code, Küche, Waschmaschine', wifiIbarra: 'Code, Klima, Waschmaschine', tourism: 'Tapas, Kaffee und Sehenswertes', events: 'Events während Ihres Aufenthalts', contact: 'Wir helfen Ihnen' },
+  it: { welcome: 'Benvenuti', transport: 'Aeroporto, treno e taxi', checkin: 'L’arrivo passo dopo passo', wifi: 'Password, cucina e lavatrice', wifiIbarra: 'Password, clima e lavatrice', tourism: 'Tapas, caffè e monumenti', events: 'Eventi durante il tuo soggiorno', contact: 'Siamo qui per aiutarvi' },
+  zh: { welcome: '欢迎', transport: '机场、火车和出租车', checkin: '抵达步骤说明', wifi: '密码、厨房和洗衣机', wifiIbarra: '密码、空调和洗衣机', tourism: '小吃、咖啡和景点', events: '入住期间的活动', contact: '我们随时帮助您' },
+  pl: { welcome: 'Witamy', transport: 'Lotnisko, pociąg i taksówka', checkin: 'Przyjazd krok po kroku', wifi: 'Hasło, kuchnia i pralka', wifiIbarra: 'Hasło, klimatyzacja i pralka', tourism: 'Tapas, kawa i zabytki', events: 'Wydarzenia podczas pobytu', contact: 'Chętnie pomożemy' },
+  pt: { welcome: 'Bem-vindos', transport: 'Aeroporto, trem e táxi', checkin: 'Chegada passo a passo', wifi: 'Senha, cozinha e lavadora', wifiIbarra: 'Senha, ar e lavadora', tourism: 'Tapas, café e monumentos', events: 'Eventos durante a sua estadia', contact: 'Estamos aqui para ajudar' },
 };
 
 // La foto se ve clara y sin velo; solo se oscurece la zona del texto, para que se lea.
@@ -23,6 +23,9 @@ const TEXT_SHADE: React.CSSProperties = {
   maskImage: FADE_IN,
   WebkitMaskImage: FADE_IN,
 };
+
+/** Frase de «Eventos y flamenco», la misma en la lista y en el scroll. */
+export const eventsPhrase = (lang: Language) => (TEXT[lang] || TEXT.en).events;
 
 interface ListMenuProps {
   options: Chapter[];

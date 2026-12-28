@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, List } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
+import { eventsPhrase } from '@/components/ListMenu';
 import { TransportCredits, TransportMosaic } from '@/components/TransportPhotos';
 import { HOST, type HostStep } from '@/lib/hostTourContent';
 import { rememberChapter, takeChapter, VIEW_LABEL } from '@/lib/menuView';
@@ -56,7 +57,7 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
     return () => observer.disconnect();
   }, [chapters.length]);
 
-  const text = (id: string) => (id === 'wifi' && apartment === 'ibarra' ? H.wifiIbarra : H.steps[id as HostStep]);
+  const text = (id: string) => (id === 'events' ? eventsPhrase(lang) : id === 'wifi' && apartment === 'ibarra' ? H.wifiIbarra : H.steps[id as HostStep]);
   const open = (id: string) => { rememberChapter(id); onSelect(id); };
 
   return (
