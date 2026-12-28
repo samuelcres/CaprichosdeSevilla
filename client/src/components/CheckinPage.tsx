@@ -153,7 +153,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
             data-testid="banner-registration"
           >
             <ClipboardCheck className="w-5 h-5 text-primary shrink-0" />
-            <span className="flex-1 text-sm font-semibold">{(ARRIVAL[currentLanguage] || ARRIVAL.en).checkinBanner}</span>
+            <span className="flex-1 text-sm font-semibold">{(ARRIVAL[currentLanguage] || ARRIVAL.en).registrationAsk}</span>
             <span className="shrink-0 inline-flex items-center gap-0.5 text-xs font-semibold text-primary">{(ARRIVAL[currentLanguage] || ARRIVAL.en).checkinBannerCta}<ChevronRight className="w-3.5 h-3.5" /></span>
           </button>
         )}

@@ -14,7 +14,14 @@ const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{1
 (function captureTag() {
   if (typeof window === 'undefined') return;
   const tag = new URLSearchParams(window.location.search).get('tag')?.trim();
-  if (isTag(tag)) { try { localStorage.setItem(TAG_KEY, tag.toLowerCase()); } catch { /* */ } }
+  if (isTag(tag)) {
+    try {
+      const prev = localStorage.getItem(TAG_KEY);
+      // Otra reserva en el mismo móvil: los pasos de la llegada empiezan de cero.
+      if (prev && prev !== tag.toLowerCase()) localStorage.removeItem('cs_arrival_prep');
+      localStorage.setItem(TAG_KEY, tag.toLowerCase());
+    } catch { /* */ }
+  }
 })();
 
 export function reservationTag(): string | null {
@@ -30,4 +37,12 @@ export function onlineCheckinUrl(lang: Language): string | null {
   if (!tag) return null;
   const kl = KROSS_LANGS.includes(lang) ? lang : 'en';
   return `${KROSS_GUEST_URL}${tag}?lang=${kl}`;
+}
+
+// El huésped ha salido hacia el portal de Kross: al volver se le pregunta si ha terminado.
+const OPENED_KEY = 'cs_checkin_opened';
+export function markCheckinOpened() { try { localStorage.setItem(OPENED_KEY, reservationTag() || '1'); } catch { /* */ } }
+export function clearCheckinOpened() { try { localStorage.removeItem(OPENED_KEY); } catch { /* */ } }
+export function checkinOpened(): boolean {
+  try { return localStorage.getItem(OPENED_KEY) === (reservationTag() || '1'); } catch { return false; }
 }

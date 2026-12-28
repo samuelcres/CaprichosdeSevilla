@@ -5,10 +5,10 @@ import { useLocation } from 'wouter';
 import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Ticket, Map as MapIcon, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { ArrivalTimeCard, requestScrollTo } from './StayHelp';
-import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, writeDone } from '@/lib/arrivalContent';
+import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, registrationConfirmed, writeDone } from '@/lib/arrivalContent';
 import type { Apartment, Language } from '@/lib/i18n';
 import { visitDetails } from '@/lib/visitData';
-import { onlineCheckinUrl } from '@/lib/reservation';
+import { checkinOpened, clearCheckinOpened, markCheckinOpened, onlineCheckinUrl } from '@/lib/reservation';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -36,13 +36,35 @@ interface Props {
 export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChange }: Props) {
   const A = ARRIVAL[lang] || ARRIVAL.en;
   const [, setLocation] = useLocation();
+  // La llave digital ya está en el móvil: Kross da por hecho el check-in online.
+  const [confirmed] = useState(registrationConfirmed);
   const [done, setDone] = useState<PrepItemId[]>(() => {
-    const d = readDone();
-    return isStandalone() && !d.includes('app') ? [...d, 'app'] : d;
+    const d = new Set(readDone());
+    if (isStandalone()) d.add('app');
+    if (confirmed) d.add('registration');
+    return Array.from(d);
   });
-  const [open, setOpen] = useState<PrepItemId | null>(() => ORDER.find((id) => !readDone().includes(id)) ?? null);
+  const [open, setOpen] = useState<PrepItemId | null>(() => ORDER.find((id) => !done.includes(id)) ?? null);
+  const [asking, setAsking] = useState(checkinOpened);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  // Al volver del portal de Kross (otra pestaña), preguntar si ha terminado.
+  useEffect(() => {
+    const onReturn = () => {
+      if (document.visibilityState !== 'visible' || !checkinOpened()) return;
+      setAsking(true);
+      setOpen('registration');
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    return () => document.removeEventListener('visibilitychange', onReturn);
+  }, []);
+
+  const answer = (finished: boolean) => {
+    clearCheckinOpened();
+    setAsking(false);
+    if (finished && !done.includes('registration')) toggle('registration');
+  };
 
   const toggle = (id: PrepItemId) => {
     const isDone = done.includes(id);
@@ -68,6 +90,18 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
     const I = A.items[id];
     switch (id) {
       case 'registration':
+        if (confirmed) return <p className="text-sm font-semibold text-emerald-700" data-testid="registration-confirmed">{A.registrationAuto}</p>;
+        if (asking && !done.includes('registration')) {
+          return (
+            <div className="rounded-xl bg-primary/10 border border-primary/30 p-3 space-y-3" data-testid="registration-ask">
+              <p className="font-semibold">{A.registrationAsk}</p>
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" onClick={() => answer(true)} className={linkBtn} data-testid="button-registration-yes"><Check className="w-4 h-4" />{A.registrationYes}</button>
+                <button type="button" onClick={() => answer(false)} className="rounded-xl border-2 border-border bg-white dark:bg-card text-sm font-semibold py-2 px-3" data-testid="button-registration-no">{A.registrationNo}</button>
+              </div>
+            </div>
+          );
+        }
         return (
           <>
             <p className="text-sm font-semibold">{A.registrationNeed}</p>
@@ -75,7 +109,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
               {A.registrationList.map((x) => <li key={x}>{x}</li>)}
             </ul>
             {registrationUrl ? (
-              <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="button-registration">
+              <a href={registrationUrl} target="_blank" rel="noopener noreferrer" onClick={markCheckinOpened} className={linkBtn} data-testid="button-registration">
                 {A.registrationCta}<ExternalLink className="w-4 h-4" />
               </a>
             ) : (
@@ -159,9 +193,9 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
                 </button>
                 {isOpen && (
                   <div className="px-4 pb-4 space-y-3">
-                    {id !== 'arrival' && <p className="text-sm text-muted-foreground">{I.text}</p>}
+                    {id !== 'arrival' && !(id === 'registration' && confirmed) && <p className="text-sm text-muted-foreground">{I.text}</p>}
                     {body(id)}
-                    <button
+                    {!(id === 'registration' && (confirmed || (asking && !isDone))) && <button
                       type="button"
                       onClick={() => toggle(id)}
                       className={`w-full inline-flex items-center justify-center gap-2 rounded-xl border-2 text-sm font-semibold py-2 ${isDone ? 'border-emerald-300 text-emerald-700' : 'border-border text-foreground'}`}
@@ -169,7 +203,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
                       data-testid={`button-done-${id}`}
                     >
                       <Check className="w-4 h-4" />{isDone ? A.done : A.markDone}
-                    </button>
+                    </button>}
                   </div>
                 )}
               </li>

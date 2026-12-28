@@ -1,5 +1,6 @@
 // «Planifica tu llegada»: textos de la página /llegada en los 8 idiomas.
 import type { Language } from '@/lib/i18n';
+import { digitalKey } from '@/lib/digitalKey';
 
 // Enlace del servicio de check-in online (registro de viajeros para SES.Hospedajes).
 // Mientras esté vacío, el botón abre WhatsApp con un mensaje para enviar los datos.
@@ -27,11 +28,15 @@ export function writeDone(ids: PrepItemId[]) {
   try { localStorage.setItem(PREP_KEY, JSON.stringify(ids)); } catch { /* */ }
 }
 
+// Kross solo manda la llave digital cuando el check-in online está completo:
+// si está en este móvil, el paso queda hecho sin que el huésped lo marque.
+export function registrationConfirmed() { return digitalKey().state !== 'none'; }
+
 // Para la portada y la página de check-in.
-export function registrationDone() { return readDone().includes('registration'); }
+export function registrationDone() { return registrationConfirmed() || readDone().includes('registration'); }
 export function arrivalPrepComplete() {
   const done = readDone();
-  return PREP_ORDER.every((id) => done.includes(id) || (id === 'app' && isStandalone()));
+  return PREP_ORDER.every((id) => done.includes(id) || (id === 'app' && isStandalone()) || (id === 'registration' && registrationConfirmed()));
 }
 
 export interface ArrivalText {
@@ -48,10 +53,15 @@ export interface ArrivalText {
   registrationList: string[];
   registrationLegal: string;
   registrationCta: string;
+  /** Al volver del portal de Kross y en la página de check-in. */
+  registrationAsk: string;
+  registrationYes: string;
+  registrationNo: string;
+  /** Hecho automáticamente: Kross ya ha mandado la llave. */
+  registrationAuto: string;
   registrationNoLink: string;
   installIos: string;
   installAndroid: string;
-  checkinBanner: string;
   checkinBannerCta: string;
 }
 
@@ -64,7 +74,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Marcar como hecho',
     done: 'Hecho',
     items: {
-      registration: { title: 'Registro de viajeros', text: 'La ley española obliga a registrar a todas las personas que se alojan. Hazlo antes de llegar y no tendrás que hacer nada al entrar.' },
+      registration: { title: 'Check-in online', text: 'La ley española obliga a registrar a todas las personas que se alojan. Hazlo antes de llegar y no tendrás que hacer nada al entrar.' },
       arrival: { title: 'Tu hora de llegada', text: 'Dinos a qué hora aproximada llegaréis.' },
       visits: { title: 'Reserva con tiempo las visitas', text: 'El Real Alcázar y la Catedral son las visitas más solicitadas y sus entradas se pueden agotar. Cómpralas en la web oficial en cuanto sepas tus fechas.', cta: 'Ver todas las visitas' },
       itinerary: { title: 'Elige tu itinerario', text: 'Mira las rutas que te proponemos y decide qué ver cada día según el tiempo que tengas.', cta: 'Ver itinerarios' },
@@ -78,11 +88,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Ten a mano, de cada persona:',
     registrationList: ['DNI o pasaporte', 'Fecha de nacimiento y nacionalidad', 'Dirección de residencia', 'Teléfono o correo electrónico', 'Menores: parentesco con el adulto'],
     registrationLegal: 'Los datos se comunican al Ministerio del Interior (Real Decreto 933/2021).',
-    registrationCta: 'Completar el registro',
+    registrationCta: 'Hacer el check-in online',
+    registrationAsk: '¿Has terminado el check-in online?',
+    registrationYes: 'Sí, está hecho',
+    registrationNo: 'Todavía no',
+    registrationAuto: 'Tu check-in online está hecho: ya tienes la llave digital en esta app.',
     registrationNoLink: 'Tu enlace personal para el registro está en el correo de confirmación de la reserva (o en el chat de Booking/Airbnb). Ábrelo desde allí.',
     installIos: 'iPhone: botón Compartir → «Añadir a pantalla de inicio».',
     installAndroid: 'Android: menú ⋮ → «Añadir a pantalla de inicio».',
-    checkinBanner: '¿Has hecho ya el registro de viajeros?',
     checkinBannerCta: 'Planifica tu llegada',
   },
   en: {
@@ -93,7 +106,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Mark as done',
     done: 'Done',
     items: {
-      registration: { title: 'Guest registration', text: 'Spanish law requires every guest to be registered. Do it before you arrive and there’s nothing to do when you get in.' },
+      registration: { title: 'Online check-in', text: 'Spanish law requires every guest to be registered. Do it before you arrive and there’s nothing to do when you get in.' },
       arrival: { title: 'Your arrival time', text: 'Tell us roughly what time you’ll arrive.' },
       visits: { title: 'Book your visits ahead', text: 'The Real Alcázar and the Cathedral are the most popular sights and tickets can sell out. Buy them on the official website as soon as you know your dates.', cta: 'See all the sights' },
       itinerary: { title: 'Choose your itinerary', text: 'Have a look at our suggested routes and decide what to see each day with the time you have.', cta: 'See itineraries' },
@@ -107,11 +120,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Have ready, for each person:',
     registrationList: ['ID card or passport', 'Date of birth and nationality', 'Home address', 'Phone or email', 'Children: relationship to the adult'],
     registrationLegal: 'The data is sent to the Spanish Ministry of the Interior (Royal Decree 933/2021).',
-    registrationCta: 'Complete registration',
+    registrationCta: 'Do the online check-in',
+    registrationAsk: 'Have you finished the online check-in?',
+    registrationYes: 'Yes, it’s done',
+    registrationNo: 'Not yet',
+    registrationAuto: 'Your online check-in is done: you already have the digital key in this app.',
     registrationNoLink: 'Your personal registration link is in your booking confirmation email (or in the Booking/Airbnb chat). Please open it from there.',
     installIos: 'iPhone: Share button → “Add to Home Screen”.',
     installAndroid: 'Android: menu ⋮ → “Add to Home screen”.',
-    checkinBanner: 'Have you done the guest registration yet?',
     checkinBannerCta: 'Plan your arrival',
   },
   fr: {
@@ -122,7 +138,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Marquer comme fait',
     done: 'Fait',
     items: {
-      registration: { title: 'Enregistrement des voyageurs', text: 'La loi espagnole oblige à enregistrer toutes les personnes hébergées. Faites-le avant d’arriver et vous n’aurez rien à faire en entrant.' },
+      registration: { title: 'Check-in en ligne', text: 'La loi espagnole oblige à enregistrer toutes les personnes hébergées. Faites-le avant d’arriver et vous n’aurez rien à faire en entrant.' },
       arrival: { title: 'Votre heure d’arrivée', text: 'Dites-nous vers quelle heure vous arriverez.' },
       visits: { title: 'Réservez vos visites à l’avance', text: 'Le Real Alcázar et la cathédrale sont les visites les plus demandées et les billets peuvent être épuisés. Achetez-les sur le site officiel dès que vous connaissez vos dates.', cta: 'Voir toutes les visites' },
       itinerary: { title: 'Choisissez votre itinéraire', text: 'Regardez les parcours que nous vous proposons et décidez quoi voir chaque jour selon votre temps.', cta: 'Voir les itinéraires' },
@@ -136,11 +152,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Préparez, pour chaque personne :',
     registrationList: ['Carte d’identité ou passeport', 'Date de naissance et nationalité', 'Adresse de résidence', 'Téléphone ou e-mail', 'Mineurs : lien de parenté avec l’adulte'],
     registrationLegal: 'Les données sont transmises au ministère espagnol de l’Intérieur (décret royal 933/2021).',
-    registrationCta: 'Faire l’enregistrement',
+    registrationCta: 'Faire le check-in en ligne',
+    registrationAsk: 'Avez-vous terminé le check-in en ligne ?',
+    registrationYes: 'Oui, c’est fait',
+    registrationNo: 'Pas encore',
+    registrationAuto: 'Votre check-in en ligne est fait : vous avez déjà la clé numérique dans cette appli.',
     registrationNoLink: 'Votre lien personnel d’enregistrement se trouve dans l’e-mail de confirmation de la réservation (ou dans le chat Booking/Airbnb). Ouvrez-le depuis là.',
     installIos: 'iPhone : bouton Partager → « Sur l’écran d’accueil ».',
     installAndroid: 'Android : menu ⋮ → « Ajouter à l’écran d’accueil ».',
-    checkinBanner: 'Avez-vous fait l’enregistrement des voyageurs ?',
     checkinBannerCta: 'Planifiez votre arrivée',
   },
   de: {
@@ -151,7 +170,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Als erledigt markieren',
     done: 'Erledigt',
     items: {
-      registration: { title: 'Gästeregistrierung', text: 'Das spanische Gesetz verlangt, dass alle Gäste registriert werden. Erledigen Sie es vor der Anreise, dann müssen Sie beim Ankommen nichts mehr tun.' },
+      registration: { title: 'Online-Check-in', text: 'Das spanische Gesetz verlangt, dass alle Gäste registriert werden. Erledigen Sie es vor der Anreise, dann müssen Sie beim Ankommen nichts mehr tun.' },
       arrival: { title: 'Ihre Ankunftszeit', text: 'Sagen Sie uns, wann Sie ungefähr ankommen.' },
       visits: { title: 'Besichtigungen früh buchen', text: 'Der Real Alcázar und die Kathedrale sind am gefragtesten, und die Tickets können ausverkauft sein. Kaufen Sie sie auf der offiziellen Website, sobald Ihre Daten feststehen.', cta: 'Alle Sehenswürdigkeiten ansehen' },
       itinerary: { title: 'Wählen Sie Ihre Route', text: 'Sehen Sie sich unsere Routenvorschläge an und entscheiden Sie, was Sie an welchem Tag besichtigen.', cta: 'Routen ansehen' },
@@ -165,11 +184,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Halten Sie für jede Person bereit:',
     registrationList: ['Personalausweis oder Reisepass', 'Geburtsdatum und Staatsangehörigkeit', 'Wohnadresse', 'Telefon oder E-Mail', 'Minderjährige: Verwandtschaft zum Erwachsenen'],
     registrationLegal: 'Die Daten werden an das spanische Innenministerium übermittelt (Königliches Dekret 933/2021).',
-    registrationCta: 'Registrierung ausfüllen',
+    registrationCta: 'Online-Check-in durchführen',
+    registrationAsk: 'Haben Sie den Online-Check-in abgeschlossen?',
+    registrationYes: 'Ja, erledigt',
+    registrationNo: 'Noch nicht',
+    registrationAuto: 'Ihr Online-Check-in ist erledigt: Der digitale Schlüssel ist bereits in dieser App.',
     registrationNoLink: 'Ihren persönlichen Registrierungslink finden Sie in der Buchungsbestätigung per E-Mail (oder im Booking/Airbnb-Chat). Bitte öffnen Sie ihn von dort.',
     installIos: 'iPhone: Teilen-Taste → „Zum Home-Bildschirm“.',
     installAndroid: 'Android: Menü ⋮ → „Zum Startbildschirm hinzufügen“.',
-    checkinBanner: 'Haben Sie die Gästeregistrierung schon erledigt?',
     checkinBannerCta: 'Anreise planen',
   },
   it: {
@@ -180,7 +202,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Segna come fatto',
     done: 'Fatto',
     items: {
-      registration: { title: 'Registrazione degli ospiti', text: 'La legge spagnola obbliga a registrare tutte le persone ospitate. Fallo prima di arrivare e all’ingresso non dovrai fare nulla.' },
+      registration: { title: 'Check-in online', text: 'La legge spagnola obbliga a registrare tutte le persone ospitate. Fallo prima di arrivare e all’ingresso non dovrai fare nulla.' },
       arrival: { title: 'Il tuo orario di arrivo', text: 'Dicci più o meno a che ora arriverete.' },
       visits: { title: 'Prenota le visite in anticipo', text: 'Il Real Alcázar e la Cattedrale sono le visite più richieste e i biglietti possono esaurirsi. Comprali sul sito ufficiale appena conosci le tue date.', cta: 'Vedi tutte le visite' },
       itinerary: { title: 'Scegli il tuo itinerario', text: 'Guarda i percorsi che ti proponiamo e decidi cosa vedere ogni giorno in base al tempo che hai.', cta: 'Vedi itinerari' },
@@ -194,11 +216,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Tieni pronti, per ogni persona:',
     registrationList: ['Carta d’identità o passaporto', 'Data di nascita e nazionalità', 'Indirizzo di residenza', 'Telefono o e-mail', 'Minori: parentela con l’adulto'],
     registrationLegal: 'I dati vengono comunicati al Ministero dell’Interno spagnolo (Regio Decreto 933/2021).',
-    registrationCta: 'Completa la registrazione',
+    registrationCta: 'Fai il check-in online',
+    registrationAsk: 'Hai finito il check-in online?',
+    registrationYes: 'Sì, fatto',
+    registrationNo: 'Non ancora',
+    registrationAuto: 'Il tuo check-in online è fatto: hai già la chiave digitale in questa app.',
     registrationNoLink: 'Il tuo link personale per la registrazione è nell’e-mail di conferma della prenotazione (o nella chat di Booking/Airbnb). Aprilo da lì.',
     installIos: 'iPhone: tasto Condividi → «Aggiungi alla schermata Home».',
     installAndroid: 'Android: menu ⋮ → «Aggiungi a schermata Home».',
-    checkinBanner: 'Hai già fatto la registrazione degli ospiti?',
     checkinBannerCta: 'Pianifica il tuo arrivo',
   },
   zh: {
@@ -209,7 +234,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: '标记为已完成',
     done: '已完成',
     items: {
-      registration: { title: '住客登记', text: '西班牙法律规定所有住客都必须登记。到达前完成，入住时就无需再办理任何手续。' },
+      registration: { title: '在线入住登记', text: '西班牙法律规定所有住客都必须登记。到达前完成，入住时就无需再办理任何手续。' },
       arrival: { title: '您的到达时间', text: '请告诉我们您大约几点到达。' },
       visits: { title: '提前预订景点门票', text: '塞维利亚王宫和主教座堂是最热门的景点，门票可能售罄。确定日期后，请尽早在官方网站购买。', cta: '查看所有景点' },
       itinerary: { title: '选择您的行程', text: '看看我们推荐的路线，根据您的时间决定每天的游览安排。', cta: '查看行程' },
@@ -223,11 +248,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: '请为每位住客准备：',
     registrationList: ['身份证或护照', '出生日期和国籍', '居住地址', '电话或电子邮箱', '未成年人：与成年人的关系'],
     registrationLegal: '数据将提交给西班牙内政部（第 933/2021 号皇家法令）。',
-    registrationCta: '完成登记',
+    registrationCta: '办理在线入住登记',
+    registrationAsk: '您已完成在线入住登记了吗？',
+    registrationYes: '是的，已完成',
+    registrationNo: '还没有',
+    registrationAuto: '您的在线入住登记已完成：数字钥匙已在此应用中。',
     registrationNoLink: '您的个人登记链接在预订确认邮件中（或在 Booking/Airbnb 聊天中），请从那里打开。',
     installIos: 'iPhone：分享按钮 → “添加到主屏幕”。',
     installAndroid: 'Android：菜单 ⋮ → “添加到主屏幕”。',
-    checkinBanner: '您完成住客登记了吗？',
     checkinBannerCta: '规划您的抵达',
   },
   pl: {
@@ -238,7 +266,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Oznacz jako zrobione',
     done: 'Zrobione',
     items: {
-      registration: { title: 'Rejestracja gości', text: 'Hiszpańskie prawo wymaga rejestracji każdego gościa. Zrób to przed przyjazdem, a na miejscu nie będziesz mieć nic do załatwienia.' },
+      registration: { title: 'Zameldowanie online', text: 'Hiszpańskie prawo wymaga rejestracji każdego gościa. Zrób to przed przyjazdem, a na miejscu nie będziesz mieć nic do załatwienia.' },
       arrival: { title: 'Godzina przyjazdu', text: 'Powiedz nam, mniej więcej o której przyjedziesz.' },
       visits: { title: 'Zarezerwuj zwiedzanie wcześniej', text: 'Real Alcázar i katedra to najpopularniejsze zabytki, a bilety mogą się wyprzedać. Kup je na oficjalnej stronie, gdy tylko znasz daty pobytu.', cta: 'Zobacz wszystkie atrakcje' },
       itinerary: { title: 'Wybierz trasę zwiedzania', text: 'Zobacz proponowane przez nas trasy i zdecyduj, co obejrzeć każdego dnia.', cta: 'Zobacz trasy' },
@@ -252,11 +280,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Przygotuj dla każdej osoby:',
     registrationList: ['Dowód osobisty lub paszport', 'Data urodzenia i obywatelstwo', 'Adres zamieszkania', 'Telefon lub e-mail', 'Dzieci: pokrewieństwo z dorosłym'],
     registrationLegal: 'Dane są przekazywane do hiszpańskiego Ministerstwa Spraw Wewnętrznych (Dekret Królewski 933/2021).',
-    registrationCta: 'Dokończ rejestrację',
+    registrationCta: 'Zamelduj się online',
+    registrationAsk: 'Czy zameldowanie online jest już gotowe?',
+    registrationYes: 'Tak, gotowe',
+    registrationNo: 'Jeszcze nie',
+    registrationAuto: 'Zameldowanie online jest gotowe: masz już cyfrowy klucz w tej aplikacji.',
     registrationNoLink: 'Twój osobisty link do rejestracji jest w e-mailu z potwierdzeniem rezerwacji (lub w czacie Booking/Airbnb). Otwórz go stamtąd.',
     installIos: 'iPhone: przycisk Udostępnij → „Do ekranu początkowego”.',
     installAndroid: 'Android: menu ⋮ → „Dodaj do ekranu głównego”.',
-    checkinBanner: 'Czy zrobiłeś już rejestrację gości?',
     checkinBannerCta: 'Zaplanuj przyjazd',
   },
   pt: {
@@ -267,7 +298,7 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     markDone: 'Marcar como feito',
     done: 'Feito',
     items: {
-      registration: { title: 'Registro de hóspedes', text: 'A lei espanhola exige o registro de todos os hóspedes. Faça-o antes de chegar e não terá nada a fazer quando entrar.' },
+      registration: { title: 'Check-in online', text: 'A lei espanhola exige o registro de todos os hóspedes. Faça-o antes de chegar e não terá nada a fazer quando entrar.' },
       arrival: { title: 'A sua hora de chegada', text: 'Diga-nos mais ou menos a que horas vai chegar.' },
       visits: { title: 'Reserve as visitas com antecedência', text: 'O Real Alcázar e a Catedral são as visitas mais procuradas e os ingressos podem esgotar. Compre-os no site oficial assim que souber as suas datas.', cta: 'Ver todas as visitas' },
       itinerary: { title: 'Escolha o seu itinerário', text: 'Veja os percursos que sugerimos e decida o que visitar em cada dia, conforme o tempo que tiver.', cta: 'Ver itinerários' },
@@ -281,11 +312,14 @@ export const ARRIVAL: Record<Language, ArrivalText> = {
     registrationNeed: 'Tenha à mão, para cada pessoa:',
     registrationList: ['Documento de identidade ou passaporte', 'Data de nascimento e nacionalidade', 'Endereço de residência', 'Telefone ou e-mail', 'Crianças: parentesco com o adulto'],
     registrationLegal: 'Os dados são enviados ao Ministério do Interior de Espanha (Real Decreto 933/2021).',
-    registrationCta: 'Completar o registro',
+    registrationCta: 'Fazer o check-in online',
+    registrationAsk: 'Já terminou o check-in online?',
+    registrationYes: 'Sim, está feito',
+    registrationNo: 'Ainda não',
+    registrationAuto: 'O seu check-in online está feito: já tem a chave digital neste app.',
     registrationNoLink: 'O seu link pessoal de registro está no e-mail de confirmação da reserva (ou no chat do Booking/Airbnb). Abra-o a partir daí.',
     installIos: 'iPhone: botão Compartilhar → “Adicionar à Tela de Início”.',
     installAndroid: 'Android: menu ⋮ → “Adicionar à tela inicial”.',
-    checkinBanner: 'Já fez o registro de hóspedes?',
     checkinBannerCta: 'Planeje a sua chegada',
   },
 };

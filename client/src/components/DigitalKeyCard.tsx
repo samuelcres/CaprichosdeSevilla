@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { KeyRound, ExternalLink, Clock, ShieldCheck, ClipboardCheck, DoorOpen } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { onlineCheckinUrl } from '@/lib/reservation';
+import { markCheckinOpened, onlineCheckinUrl } from '@/lib/reservation';
 import { APT_NAME, DOOR_STEP, baintexScreen } from '@/lib/doorStep';
 import { SiWhatsapp } from 'react-icons/si';
 import { digitalKey, KEY_FROM, KEY_UNTIL, type KeyState } from '@/lib/digitalKey';
@@ -261,7 +261,7 @@ export default function DigitalKeyCard({ lang, apartment, variant = 'full' }: { 
                 <DialogDescription>{K.noCheckinText}</DialogDescription>
               </DialogHeader>
               {url ? (
-                <a href={url} target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold py-3" data-testid="button-key-checkin">
+                <a href={url} target="_blank" rel="noopener noreferrer" onClick={markCheckinOpened} className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold py-3" data-testid="button-key-checkin">
                   {K.noCheckinCta}<ExternalLink className="w-4 h-4" />
                 </a>
               ) : (
