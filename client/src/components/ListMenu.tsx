@@ -1,7 +1,6 @@
 import '@fontsource/fraunces/latin-700.css';
 import heroPhoto from '@assets/menu/portada-triana.webp';
 import type { Chapter } from '@/components/ScrollMenu';
-import { AUDIO_UI } from '@/lib/audioguiasContent';
 import type { Apartment, Language } from '@/lib/i18n';
 
 type Subtitles = Record<string, string> & { welcome: string; wifiIbarra: string };
@@ -24,7 +23,6 @@ const TEXT_SHADE: React.CSSProperties = {
   maskImage: FADE_IN,
   WebkitMaskImage: FADE_IN,
 };
-const PHOTO_URL = 'https://commons.wikimedia.org/wiki/File:Puente_de_triana_2010.jpg';
 
 interface ListMenuProps {
   options: Chapter[];
@@ -45,7 +43,6 @@ interface ListMenuProps {
  */
 export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, shortcuts, greeting }: ListMenuProps) {
   const T = TEXT[lang] || TEXT.en;
-  const AU = AUDIO_UI[lang] || AUDIO_UI.en;
   const subtitle = (id: string) => (id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra : T[id]);
 
   return (
@@ -57,17 +54,6 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
           <p className="relative text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(min-height:621px)_and_(max-height:700px)]:hidden">{greeting || T.welcome}</p>
           <h1 className="relative text-[1.6rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
         </div>
-        {/* Autor de la foto: lo exige su licencia. */}
-        <a
-          href={PHOTO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute top-1 right-1.5 rounded bg-black/30 px-1 py-px text-[9px] leading-tight text-white"
-          title={`Puente de Triana · Anual · CC BY 3.0 · Wikimedia Commons (${AU.photoChanges})`}
-          data-testid="hero-credit"
-        >
-          {AU.photo}: Anual · CC BY 3.0
-        </a>
       </div>
 
       {shortcuts}

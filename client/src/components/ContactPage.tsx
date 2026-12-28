@@ -2,6 +2,7 @@ import PageHeader from './PageHeader';
 import { HealthSection, ReviewCard } from './Extras';
 import { IssuesCard, consumeScrollTarget } from './StayHelp';
 import FeedbackCard from './FeedbackCard';
+import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { useEffect } from 'react';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -32,6 +33,7 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
     window.location.href = 'mailto:info@caprichosdesevilla.com';
   };
 
+  const AU = AUDIO_UI[currentLanguage] || AUDIO_UI.en;
   const apartmentBgUrl = apartment === 'ibarra' ? ibarraImageUrl : quevedoImageUrl;
   const apartmentName = apartment === 'ibarra' ? 'Capricho de Ibarra' : 'Capricho de Quevedo';
 
@@ -233,6 +235,14 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
         </div>
 
         <div id="review" className="scroll-mt-24"><ReviewCard lang={currentLanguage} apartment={apartment} /></div>
+
+        {/* Autor de la foto de portada (ListMenu): lo exige su licencia. */}
+        <p className="text-[10px] leading-snug text-muted-foreground text-center" data-testid="cover-credit">
+          {AU.photo} (Puente de Triana):{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Puente_de_triana_2010.jpg" target="_blank" rel="noopener noreferrer" className="underline">Anual</a>,{' '}
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer license" className="underline">CC BY 3.0</a>
+          {' · Wikimedia Commons ('}{AU.photoChanges})
+        </p>
 
 
       </div>
