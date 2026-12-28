@@ -74,11 +74,17 @@ function groups(line: string): Group[] | null {
   return out.filter((g) => g.times.length || g.closed);
 }
 
+// Hay fichas con todo en un párrafo: se separan las frases y las etiquetas («… 45 Horario: … Visitas guiadas: …»).
+export const splitLines = (lines: string[]) => lines.flatMap((l) => l
+  .replace(/([a-záéíóúñ\d]{2}\.)\s+(?=[A-ZÁÉÍÓÚ¡¿])/g, '$1\n')
+  .replace(/\s+(?=(?:horarios?|hora|lugar|d[oó]nde|cu[aá]ndo|precio|fechas?|(?:disponibles )?visitas? guiadas?|acceso gratuito)\b\s*:?)(?=[A-ZÁÉÍÓÚ])/gi, '\n')
+  .split('\n')).map((l) => l.trim()).filter(Boolean);
+
 const join = (times: string[]) => Array.from(new Set(times)).slice(0, 4).join(' · ');
 
 /** Horario de ese día: `hours` si se sabe, `closed` si la ficha dice que ese día no hay. */
 export function scheduleFor(lines: string[], date: string): { hours?: string; closed?: boolean } {
-  const L = lines.map((l) => plain(l).replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const L = splitLines(lines).map((l) => plain(l).replace(/\s+/g, ' ').trim()).filter(Boolean);
   const day = new Date(`${date}T12:00:00Z`);
   const wd = day.getUTCDay();
   const holiday = HOLIDAYS.includes(date.slice(5));
@@ -106,6 +112,13 @@ export function scheduleFor(lines: string[], date: string): { hours?: string; cl
     if (!m || holiday) continue;
     const days = tokens(m[1]).flatMap((t) => t.days || []);
     if (days.length && !days.includes(wd)) return { closed: true };
+  }
+
+  // «Cuándo: sábados y domingos de 9:00 a 14:30. EXCEPTO julio y agosto», aunque la hora vaya en otra línea.
+  for (const l of rest) {
+    if (new RegExp(`^\\W*excepto [^.\\d]*\\b${month}\\b`).test(l) || new RegExp(`\\bexcepto (?:en )?(?:[a-z]+(?:,| y) )*${month}\\b`).test(l)) return { closed: true };
+    const days = /^\W*(cuando|dias)\b/.test(l) ? tokens(l).flatMap((t) => t.days || []) : [];
+    if (days.length && !holiday && !days.includes(wd)) return { closed: true };
   }
 
   const usable = (l: string) => l !== '|' && !SKIP.test(l);
@@ -169,6 +182,7 @@ export function placeFor(title: string, lines: string[], lat?: number, lng?: num
   const t = plain(title);
   const byTitle = PLACES.find((p) => p.re.test(t));
   if (byTitle) return byTitle.name;
+  lines = splitLines(lines);
   // «LUGAR: …», «Dónde: …» en la ficha.
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/^\W*(?:lugar|d[oó]nde|ubicaci[oó]n|direcci[oó]n)\s*(?::\s*|$)(.*)$/i);
