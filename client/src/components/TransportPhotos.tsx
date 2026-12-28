@@ -11,7 +11,7 @@ export { tram as transportPhoto };
 const TILES = [
   { src: plane, position: 'left top', className: 'col-span-2' },
   { src: tram, position: 'left bottom', className: 'row-span-2' },
-  { src: taxi, position: '30% 40%' },
+  { src: taxi, position: '30% top' },
   { src: bikes, position: 'right bottom' },
 ];
 
