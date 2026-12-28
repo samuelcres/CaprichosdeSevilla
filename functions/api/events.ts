@@ -6,6 +6,8 @@
 // Si además existe TICKETMASTER_API_KEY, se añaden también los de Ticketmaster.
 // Si el proyecto tiene Workers AI enlazado (binding AI), se traducen los textos.
 
+import { placeFor, scheduleFor } from '../lib/visitaSchedule';
+
 type Lang = 'es' | 'en' | 'fr' | 'de' | 'it' | 'zh' | 'pl' | 'pt';
 
 interface Env {
@@ -47,6 +49,7 @@ export interface LiveEvent {
   name: string;
   date: string; // YYYY-MM-DD (hora local de Sevilla)
   time?: string; // HH:mm
+  hours?: string; // horario de ese día: «10:00–14:00 · 16:00–19:00» o «17:00 · 19:30»
   category?: string;
   genre?: string;
   description?: string;
@@ -247,6 +250,20 @@ export function happensOn(title: string, date: string): boolean {
   return true;
 }
 
+/** Texto de la ficha, línea a línea, sin menús ni pie (ahí sale el horario de la oficina de turismo). */
+function eventLines(page: string): string[] {
+  const from = page.search(/<[^>]*evento-descripcion/);
+  if (from < 0) return [];
+  const body = page.slice(page.indexOf('>', from) + 1);
+  const ends = [body.search(/maps\?q=/), body.search(/<footer/i), 30000].filter((n) => n >= 0);
+  return body.slice(0, Math.min(...ends))
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/<br\s*\/?>|<\/(?:p|li|div|h\d|tr|td)>/gi, '\n')
+    .replace(/<[^>]*(?:>|$)/g, ' ')
+    .split('\n').map((l) => decode(l).replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 async function cachedText(url: string, seconds: number): Promise<string | null> {
@@ -264,31 +281,37 @@ async function visitaEvents(date: string, from: { lat: number; lng: number }): P
   const list = parseVisitaList(html).filter((it) => it.start <= date && date <= it.end && happensOn(it.title, date));
   // Primero lo que es solo ese día o pocos días (conciertos, espectáculos); luego exposiciones y mercadillos.
   list.sort((a, b) => days(a.start, a.end) - days(b.start, b.end));
-  return Promise.all(list.slice(0, 20).map(async (it): Promise<LiveEvent> => {
+  const events = await Promise.all(list.slice(0, 20).map(async (it): Promise<LiveEvent | null> => {
     const page = await cachedText(it.url, 12 * 3600);
     const desc = page?.match(/evento-descripcion[^>]*>([\s\S]*?)<\/div>/)?.[1];
     const ticket = page?.match(/class="btn evento-ticket"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="btn evento-ticket"/);
     const geo = page?.match(/maps\?q=(-?\d+\.\d+),\s*(?:%20)?(-?\d+\.\d+)/);
     const hora = page ? text(page).match(/Hora:?\s*(\d{1,2})[.:h](\d{2})/i) : null;
     const lat = geo ? Number(geo[1]) : NaN, lng = geo ? Number(geo[2]) : NaN;
+    const lines = page ? eventLines(page) : [];
+    const plan = scheduleFor(lines, date);
+    if (plan.closed) return null; // la ficha dice que ese día no abre
+    const place = placeFor(/fibes/i.test(it.category) ? `${it.title} FIBES` : it.title, lines, Number.isFinite(lat) ? lat : undefined, Number.isFinite(lng) ? lng : undefined);
     const description = desc ? text(desc) : undefined;
     const ev: LiveEvent = {
       id: `vs-${it.slug}`,
       name: it.title,
       date,
-      time: hora ? `${hora[1].padStart(2, '0')}:${hora[2]}` : undefined,
+      time: plan.hours?.slice(0, 5) ?? (hora ? `${hora[1].padStart(2, '0')}:${hora[2]}` : undefined),
+      hours: plan.hours,
       category: it.category || undefined,
       description: description && description.length > 3 ? description : undefined,
       image: it.image,
       url: ticket ? decode(ticket[1] || ticket[2]) : it.url,
-      venue: Number.isFinite(lat) || /fibes/i.test(it.category)
-        ? { name: /fibes/i.test(it.category) ? 'FIBES · Palacio de Congresos' : '', lat: Number.isFinite(lat) ? lat : undefined, lng: Number.isFinite(lng) ? lng : undefined }
+      venue: Number.isFinite(lat) || place
+        ? { name: place ?? '', lat: Number.isFinite(lat) ? lat : undefined, lng: Number.isFinite(lng) ? lng : undefined }
         : undefined,
       source: 'visitasevilla',
     };
     if (Number.isFinite(lat) && Number.isFinite(lng)) ev.distance = estimateDistance(from, { lat, lng });
     return ev;
   }));
+  return events.filter((e): e is LiveEvent => !!e);
 }
 
 async function ticketmasterEvents(env: Env, date: string, lang: Lang, from: { lat: number; lng: number }): Promise<LiveEvent[]> {
@@ -341,7 +364,7 @@ export async function onRequestGet(context: { request: Request; env: Env; waitUn
 
   // Caché del borde: misma fecha + idioma + apartamento
   const cache = (caches as any).default as Cache;
-  const cacheKey = new Request(`https://cache.local/events/v4/${date}/${lang}/${apartment}`);
+  const cacheKey = new Request(`https://cache.local/events/v5/${date}/${lang}/${apartment}`);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 

@@ -7,6 +7,8 @@ export interface LiveEvent {
   name: string;
   date: string;
   time?: string;
+  /** Horario de ese día: «10:00–14:00 · 16:00–19:00» o «17:00 · 19:30». */
+  hours?: string;
   category?: string;
   genre?: string;
   description?: string;
@@ -112,7 +114,7 @@ export default function LiveEventCard({ ev, L, lang, origin }: { ev: LiveEvent; 
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 to-transparent" />
           {ev.time && (
             <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold shadow">
-              <Clock className="h-3.5 w-3.5 text-primary" />{ev.time}
+              <Clock className="h-3.5 w-3.5 text-primary" />{ev.hours ?? ev.time}
             </span>
           )}
           {(ev.genre || ev.category) && (
@@ -126,7 +128,7 @@ export default function LiveEventCard({ ev, L, lang, origin }: { ev: LiveEvent; 
       <div className="p-4 space-y-3">
         <div>
           {!ev.image && ev.time && (
-            <p className="text-xs font-bold text-primary flex items-center gap-1 mb-0.5"><Clock className="h-3.5 w-3.5" />{ev.time}{(ev.genre || ev.category) && ` · ${ev.genre || ev.category}`}</p>
+            <p className="text-xs font-bold text-primary flex items-center gap-1 mb-0.5"><Clock className="h-3.5 w-3.5" />{ev.hours ?? ev.time}{(ev.genre || ev.category) && ` · ${ev.genre || ev.category}`}</p>
           )}
           <h3 className="font-bold text-base leading-snug">{ev.name}</h3>
           {ev.rating !== undefined && (
