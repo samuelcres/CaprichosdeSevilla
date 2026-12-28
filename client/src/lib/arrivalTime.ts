@@ -5,7 +5,7 @@
 // 3. la calculada con el vuelo que ha guardado en Transporte (esta no la conoce el anfitrión).
 import type { Apartment } from '@/lib/i18n';
 import { arrivalPlan, loadFlight, stayDate } from '@/lib/flightInfo';
-import { normalizeDate } from '@/lib/digitalKey';
+import { hashParams, normalizeDate } from '@/lib/digitalKey';
 
 export const ARRIVAL_TIME_KEY = 'cs_arrival_time';
 
@@ -42,7 +42,7 @@ function write(s: Stored) { try { localStorage.setItem(ARRIVAL_TIME_KEY, JSON.st
 (function captureTime() {
   if (typeof window === 'undefined') return;
   const q = new URLSearchParams(window.location.search);
-  const hp = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const hp = hashParams();
   const link = parseTime(q.get('hora') || hp.get('hora'));
   if (link) {
     const prev = read();

@@ -52,14 +52,20 @@ function read(): StoredKey | null {
 
 function drop() { try { localStorage.removeItem(KEY_STORE); } catch { /* */ } }
 
+// Kross sustituye cualquier «#palabra» de sus plantillas, también «#key»: por eso allí el enlace lleva «#?key=…».
+export function hashParams(): URLSearchParams {
+  return new URLSearchParams(window.location.hash.replace(/^#[?/&]*/, ''));
+}
+
 // Al cargar la app: leer #key=, guardarlo con las fechas del enlace y quitarlo de la URL.
 (function captureKey() {
   if (typeof window === 'undefined') return;
-  const hash = window.location.hash.replace(/^#/, '');
-  const hp = new URLSearchParams(hash);
-  if (hp.has('key')) {
-    const token = parseKey(hp.get('key'));
-    const q = new URLSearchParams(window.location.search);
+  const hp = hashParams();
+  const q = new URLSearchParams(window.location.search);
+  // Enlaces antiguos de Kross, sin el «#key»: tag=<tag>=<url de Baintex>.
+  const [tag, ...glued] = (q.get('tag') || '').split('=');
+  if (hp.has('key') || glued.length) {
+    const token = parseKey(hp.get('key') || glued.join('='));
     const from = normalizeDate(q.get('checkin') || q.get('llegada'));
     const to = normalizeDate(q.get('checkout') || q.get('salida'));
     if (token && validIso(from) && validIso(to) && from <= to) {
@@ -67,7 +73,9 @@ function drop() { try { localStorage.removeItem(KEY_STORE); } catch { /* */ } }
     }
     hp.delete('key');
     const rest = hp.toString();
-    try { history.replaceState(history.state, '', window.location.pathname + window.location.search + (rest ? `#${rest}` : '')); } catch { /* */ }
+    if (glued.length) q.set('tag', tag);
+    const search = glued.length ? `?${q}` : window.location.search;
+    try { history.replaceState(history.state, '', window.location.pathname + search + (rest ? `#${rest}` : '')); } catch { /* */ }
   }
   // Pasada la salida, se borra del móvil.
   const s = read();

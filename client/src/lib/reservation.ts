@@ -13,7 +13,9 @@ const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{1
 // Se guarda al cargar la app, antes de que la navegación quite los parámetros del enlace.
 (function captureTag() {
   if (typeof window === 'undefined') return;
-  const tag = new URLSearchParams(window.location.search).get('tag')?.trim();
+  // En los mensajes «Llave» enviados hasta el 28 dic 2026, Kross se comía «#key» y el tag llegaba con la llave pegada:
+  // tag=<tag>=https://share.baintex.com/… (la llave la recoge digitalKey.ts).
+  const tag = new URLSearchParams(window.location.search).get('tag')?.split('=')[0].trim();
   if (isTag(tag)) {
     try {
       const prev = localStorage.getItem(TAG_KEY);
