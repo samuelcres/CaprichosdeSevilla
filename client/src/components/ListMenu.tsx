@@ -9,7 +9,7 @@ const TEXT: Record<Language, Subtitles> = {
   es: { welcome: 'Bienvenidos', transport: 'Aeropuerto, tren y taxi', checkin: 'Llegada paso a paso', wifi: 'Clave, cocina y lavadora', wifiIbarra: 'Clave, aire y lavadora', tourism: 'Tapas, café y monumentos', events: 'Qué hay hoy en Sevilla', contact: 'Te ayudamos' },
   en: { welcome: 'Welcome', transport: 'Airport, train and taxi', checkin: 'Arrival step by step', wifi: 'Password, kitchen and washer', wifiIbarra: 'Password, A/C and washer', tourism: 'Tapas, coffee and sights', events: 'What’s on in Seville today', contact: 'We’re here to help' },
   fr: { welcome: 'Bienvenue', transport: 'Aéroport, train et taxi', checkin: 'L’arrivée pas à pas', wifi: 'Code, cuisine et lave-linge', wifiIbarra: 'Code, clim et lave-linge', tourism: 'Tapas, café et monuments', events: 'Que faire à Séville aujourd’hui', contact: 'Nous vous aidons' },
-  de: { welcome: 'Willkommen', transport: 'Flughafen, Bahn und Taxi', checkin: 'Ankunft Schritt für Schritt', wifi: 'Passwort, Küche, Waschmaschine', wifiIbarra: 'Passwort, Klima, Waschmaschine', tourism: 'Tapas, Kaffee und Sehenswertes', events: 'Heute in Sevilla', contact: 'Wir helfen Ihnen' },
+  de: { welcome: 'Willkommen', transport: 'Flughafen, Bahn und Taxi', checkin: 'Ankunft Schritt für Schritt', wifi: 'Code, Küche, Waschmaschine', wifiIbarra: 'Code, Klima, Waschmaschine', tourism: 'Tapas, Kaffee und Sehenswertes', events: 'Heute in Sevilla', contact: 'Wir helfen Ihnen' },
   it: { welcome: 'Benvenuti', transport: 'Aeroporto, treno e taxi', checkin: 'L’arrivo passo dopo passo', wifi: 'Password, cucina e lavatrice', wifiIbarra: 'Password, clima e lavatrice', tourism: 'Tapas, caffè e monumenti', events: 'Cosa c’è oggi a Siviglia', contact: 'Siamo qui per aiutarvi' },
   zh: { welcome: '欢迎', transport: '机场、火车和出租车', checkin: '抵达步骤说明', wifi: '密码、厨房和洗衣机', wifiIbarra: '密码、空调和洗衣机', tourism: '小吃、咖啡和景点', events: '塞维利亚今日活动', contact: '我们随时帮助您' },
   pl: { welcome: 'Witamy', transport: 'Lotnisko, pociąg i taksówka', checkin: 'Przyjazd krok po kroku', wifi: 'Hasło, kuchnia i pralka', wifiIbarra: 'Hasło, klimatyzacja i pralka', tourism: 'Tapas, kawa i zabytki', events: 'Co dziś w Sewilli', contact: 'Chętnie pomożemy' },
@@ -56,16 +56,16 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
             <button
               type="button"
               onClick={() => onSelect(o.id)}
-              className="w-full min-h-0 flex items-center gap-3 rounded-2xl bg-white dark:bg-card shadow-sm p-1 [@media(max-height:620px)]:py-0.5 pr-2 sm:p-2 sm:pr-3 text-left hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
+              className="w-full min-h-0 flex items-center gap-3.5 max-[379px]:gap-2.5 overflow-hidden rounded-2xl bg-white dark:bg-card shadow-sm pr-2 sm:pr-3 text-left hover:shadow-md transition-shadow focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50"
               data-testid={`card-menu-${o.id}`}
             >
-              {/* La foto se adapta a la fila; no debe imponerle su altura. */}
-              <span className="relative shrink-0 self-stretch w-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden">
+              {/* La foto llega hasta el borde y se adapta a la fila; no debe imponerle su altura. */}
+              <span className="relative shrink-0 self-stretch w-[100px] max-[379px]:w-[84px] sm:w-32 sm:h-24">
                 <img src={o.photo} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: o.photoPosition }} />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block text-base sm:text-xl font-bold text-foreground leading-tight truncate sm:whitespace-normal">{o.title}</span>
-                <span className="block text-[13px] sm:text-base text-muted-foreground leading-tight truncate sm:whitespace-normal [@media(max-height:620px)]:hidden">{subtitle(o.id)}</span>
+                <span className="block text-base max-[379px]:text-[15px] sm:text-xl font-bold text-foreground leading-tight truncate sm:whitespace-normal">{o.title}</span>
+                <span className="block text-[13px] max-[379px]:text-xs sm:text-base text-muted-foreground leading-tight truncate sm:whitespace-normal [@media(max-height:620px)]:hidden">{subtitle(o.id)}</span>
               </span>
               <span className="shrink-0 w-9 h-9 [@media(max-height:620px)]:h-7 sm:w-10 sm:h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5" aria-hidden="true">{o.icon}</span>
             </button>
