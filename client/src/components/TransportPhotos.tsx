@@ -1,6 +1,6 @@
 import plane from '@assets/menu/transporte/avion.webp';
 import tram from '@assets/menu/transporte/tranvia.webp';
-import taxi from '@assets/menu/transporte/taxi.webp';
+import vtc from '@assets/menu/transporte/vtc.webp';
 import bikes from '@assets/menu/transporte/bicis.webp';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import type { Language } from '@/lib/i18n';
@@ -11,7 +11,7 @@ export { tram as transportPhoto };
 const TILES = [
   { src: plane, position: 'left top', className: 'col-span-2' },
   { src: tram, position: 'left bottom', className: 'row-span-2' },
-  { src: taxi, position: 'left top' },
+  { src: vtc, position: 'left 45%' },
   { src: bikes, position: 'right bottom' },
 ];
 
@@ -32,11 +32,10 @@ const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
 const CREDITS = [
   { author: 'Jose A.', url: `${COMMONS}Seville_(Spain)_-_48502164292.jpg`, license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
   { author: 'hrs51', url: `${COMMONS}Strassenbahn_Sevilla_Spanien_2022_-_52037463631.jpg`, license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
-  { author: 'User3204', url: `${COMMONS}Spanish_taxis_in_M%C3%A1laga.jpg`, license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   { author: 'Francisco Anzola', url: `${COMMONS}Casa_consistorial_de_Sevilla-_51598280028.jpg`, license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/' },
 ];
 
-/** Autores de las fotos de Transporte (lo exige su licencia). */
+/** Autores de las fotos de Transporte (lo exige su licencia; la del VTC es de Unsplash y no lo pide). */
 export function TransportCredits({ lang }: { lang: Language }) {
   const ui = AUDIO_UI[lang] || AUDIO_UI.en;
   return (

@@ -30,13 +30,13 @@ export function takeChapter(): string | null {
   try { const id = sessionStorage.getItem(CHAPTER_KEY); sessionStorage.removeItem(CHAPTER_KEY); return id; } catch { return null; }
 }
 
-export const VIEW_LABEL: Record<Language, { toScroll: string; toList: string; open: string; up: string; down: string }> = {
-  es: { toScroll: '¿Prefieres ir sección a sección?', toList: 'Ver todo en una lista', open: 'Abrir', up: 'Sección anterior', down: 'Sección siguiente' },
-  en: { toScroll: 'Prefer one section at a time?', toList: 'See everything as a list', open: 'Open', up: 'Previous section', down: 'Next section' },
-  fr: { toScroll: 'Plutôt une section à la fois ?', toList: 'Tout voir en liste', open: 'Ouvrir', up: 'Section précédente', down: 'Section suivante' },
-  de: { toScroll: 'Lieber Schritt für Schritt?', toList: 'Alles als Liste', open: 'Öffnen', up: 'Vorheriger Bereich', down: 'Nächster Bereich' },
-  it: { toScroll: 'Preferisci una sezione alla volta?', toList: 'Vedi tutto in un elenco', open: 'Apri', up: 'Sezione precedente', down: 'Sezione successiva' },
-  zh: { toScroll: '想逐项浏览吗？', toList: '以列表查看全部', open: '打开', up: '上一项', down: '下一项' },
-  pl: { toScroll: 'Wolisz sekcja po sekcji?', toList: 'Zobacz wszystko na liście', open: 'Otwórz', up: 'Poprzednia sekcja', down: 'Następna sekcja' },
-  pt: { toScroll: 'Prefere uma seção de cada vez?', toList: 'Ver tudo em uma lista', open: 'Abrir', up: 'Seção anterior', down: 'Próxima seção' },
+export const VIEW_LABEL: Record<Language, { toScroll: string; toList: string; list: string; open: string; up: string; down: string }> = {
+  es: { toScroll: '¿Prefieres ir sección a sección?', toList: 'Ver todo en una lista', list: 'Lista', open: 'Abrir', up: 'Sección anterior', down: 'Sección siguiente' },
+  en: { toScroll: 'Prefer one section at a time?', toList: 'See everything as a list', list: 'List', open: 'Open', up: 'Previous section', down: 'Next section' },
+  fr: { toScroll: 'Plutôt une section à la fois ?', toList: 'Tout voir en liste', list: 'Liste', open: 'Ouvrir', up: 'Section précédente', down: 'Section suivante' },
+  de: { toScroll: 'Lieber Schritt für Schritt?', toList: 'Alles als Liste', list: 'Liste', open: 'Öffnen', up: 'Vorheriger Bereich', down: 'Nächster Bereich' },
+  it: { toScroll: 'Preferisci una sezione alla volta?', toList: 'Vedi tutto in un elenco', list: 'Elenco', open: 'Apri', up: 'Sezione precedente', down: 'Sezione successiva' },
+  zh: { toScroll: '想逐项浏览吗？', toList: '以列表查看全部', list: '列表', open: '打开', up: '上一项', down: '下一项' },
+  pl: { toScroll: 'Wolisz sekcja po sekcji?', toList: 'Zobacz wszystko na liście', list: 'Lista', open: 'Otwórz', up: 'Poprzednia sekcja', down: 'Następna sekcja' },
+  pt: { toScroll: 'Prefere uma seção de cada vez?', toList: 'Ver tudo em uma lista', list: 'Lista', open: 'Abrir', up: 'Seção anterior', down: 'Próxima seção' },
 };

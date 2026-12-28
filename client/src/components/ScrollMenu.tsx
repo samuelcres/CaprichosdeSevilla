@@ -100,7 +100,7 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
 
       <TransportCredits lang={lang} />
 
-      <StepButtons ids={chapters.map((c) => c.id)} up={V.up} down={V.down} />
+      <StepButtons ids={chapters.map((c) => c.id)} labels={V} onShowList={onShowList} />
 
       <BottomNav activeId={active} onSelect={(id) => chapterEl(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
     </div>
@@ -108,10 +108,11 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
 }
 
 /** Botones para subir o bajar una sección, además de deslizar con el dedo. */
-function StepButtons({ ids, up, down }: { ids: string[]; up: string; down: string }) {
+function StepButtons({ ids, labels, onShowList }: { ids: string[]; labels: (typeof VIEW_LABEL)[Language]; onShowList: () => void }) {
   const [edge, setEdge] = useState({ top: true, bottom: false });
   // Destino del desplazamiento en curso: así dos toques seguidos avanzan dos secciones.
   const pending = useRef<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
 
   const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
   // Paradas del recorrido: la portada y el inicio de cada sección, bajo la cabecera.
@@ -125,6 +126,9 @@ function StepButtons({ ids, up, down }: { ids: string[]; up: string; down: strin
   useEffect(() => {
     let timer = 0;
     const update = () => {
+      // En la portada, los botones quedan por debajo de los accesos y el buscador, sin taparlos.
+      const home = document.querySelector('.menu-top')?.getBoundingClientRect().bottom ?? 0;
+      box.current?.style.setProperty('--steps-min', `${Math.max(0, home + 12)}px`);
       const all = stops();
       const top = window.scrollY <= 8;
       const bottom = window.scrollY >= all[all.length - 1] - 8;
@@ -152,11 +156,14 @@ function StepButtons({ ids, up, down }: { ids: string[]; up: string; down: strin
 
   const cls = 'w-11 h-11 rounded-full bg-white/95 dark:bg-card border border-primary/40 text-primary shadow-lg flex items-center justify-center transition-opacity disabled:opacity-40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50';
   return (
-    <div className="fixed z-30 right-5 top-[38%] [@media(max-height:700px)]:top-[24%] sm:!top-auto sm:bottom-6 sm:right-6 flex flex-col gap-2" data-testid="scroll-steps">
-      <button type="button" className={cls} onClick={() => step(-1)} disabled={edge.top} aria-label={up} title={up} data-testid="button-scroll-up">
+    <div ref={box} className="fixed z-30 right-5 top-[max(32%,var(--steps-min,0px))] [@media(max-height:700px)]:top-[max(24%,var(--steps-min,0px))] sm:!top-auto sm:bottom-6 sm:right-6 flex flex-col gap-2" data-testid="scroll-steps">
+      <button type="button" className={`${cls} flex-col text-[9px] font-bold leading-none`} onClick={onShowList} aria-label={labels.toList} title={labels.toList} data-testid="button-view-list">
+        <List className="w-5 h-5" />{labels.list}
+      </button>
+      <button type="button" className={cls} onClick={() => step(-1)} disabled={edge.top} aria-label={labels.up} title={labels.up} data-testid="button-scroll-up">
         <ChevronUp className="w-6 h-6" />
       </button>
-      <button type="button" className={cls} onClick={() => step(1)} disabled={edge.bottom} aria-label={down} title={down} data-testid="button-scroll-down">
+      <button type="button" className={cls} onClick={() => step(1)} disabled={edge.bottom} aria-label={labels.down} title={labels.down} data-testid="button-scroll-down">
         <ChevronDown className="w-6 h-6" />
       </button>
     </div>

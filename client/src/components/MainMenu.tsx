@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical, List } from 'lucide-react';
+import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical } from 'lucide-react';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
@@ -222,7 +222,6 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
                 onAudioguides={() => onSelect('audioguias')}
                 onToday={goToday}
               />
-              <ViewSwitch icon={<List className="w-4 h-4" />} label={V.toList} onClick={() => changeView('list')} testId="button-view-list" />
               <ScrollMenu chapters={chapters} apartment={apartment} lang={currentLanguage} onSelect={onSelect} onShowList={() => changeView('list')} />
             </>
           ) : (

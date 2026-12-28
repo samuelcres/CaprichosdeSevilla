@@ -253,8 +253,9 @@ export function TodayButton({ lang, onGo, className }: { lang: Language; onGo: (
   return (
     <button type="button" onClick={() => onGo(target)} className={className} data-testid="button-today">
       <span className="flex-1 min-w-0">
-        <span className="block">{T.title}</span>
-        <span className="block text-xs sm:text-sm font-medium leading-tight">{T.cta}</span>
+        {T.title}{' '}
+        {/* Tras una pregunta, seguido; si no, en su propia línea. */}
+        <span className={`${/[?？]$/.test(T.title) ? '' : 'block'} text-xs sm:text-sm font-medium leading-tight`}>{T.cta}</span>
       </span>
       <ChevronRight className="w-5 h-5" />
     </button>
