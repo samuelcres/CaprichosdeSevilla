@@ -229,31 +229,32 @@ export function ExtrasCard({ apartment, lang }: { apartment: Apartment; lang: La
 export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const S = STAY_HELP[lang] || STAY_HELP.en;
   const [open, setOpen] = useState<string | null>(null);
+  const current = S.issues.find((it) => it.id === open);
   return (
-    <section className={card} data-testid="card-issues">
-      <h3 className="font-semibold flex items-center gap-2"><LifeBuoy className="w-5 h-5 text-primary" />{S.issuesTitle}</h3>
-      <p className="text-sm text-muted-foreground">{S.issuesIntro}</p>
-      <div className="divide-y divide-border">
+    <section className="rounded-2xl bg-white dark:bg-card border border-border shadow-sm p-3 space-y-2" data-testid="card-issues">
+      <div>
+        <h3 className="font-semibold flex items-center gap-2"><LifeBuoy className="w-5 h-5 text-primary" />{S.issuesTitle}</h3>
+        <p className="text-xs text-muted-foreground leading-snug">{S.issuesIntro}</p>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
         {S.issues.map((it) => {
           const isOpen = open === it.id;
           return (
-            <div key={it.id}>
-              <button type="button" onClick={() => setOpen(isOpen ? null : it.id)} className="w-full flex items-center justify-between py-3 text-left font-medium" aria-expanded={isOpen} data-testid={`issue-${it.id}`}>
-                {it.title}<ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {isOpen && (
-                <div className="pb-3 space-y-3">
-                  <ol className="list-decimal pl-5 space-y-1 text-sm">{it.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
-                  {(it.id === 'wifi' || it.id === 'door') && <RouterLink lang={lang} />}
-                  <a href={waMessage(apartment, lang, it.msg)} target="_blank" rel="noopener noreferrer" className={waBtn}>
-                    <SiWhatsapp className="w-4 h-4" />{S.stillWrong}
-                  </a>
-                </div>
-              )}
-            </div>
+            <button key={it.id} type="button" onClick={() => setOpen(isOpen ? null : it.id)} className={`flex items-center justify-between gap-1 min-h-11 rounded-xl border-2 px-3 py-1.5 text-left text-sm font-medium leading-tight ${isOpen ? 'border-primary bg-primary/10' : 'border-transparent bg-muted'}`} aria-expanded={isOpen} data-testid={`issue-${it.id}`}>
+              {it.title}<ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            </button>
           );
         })}
       </div>
+      {current && (
+        <div className="pt-1 space-y-3">
+          <ol className="list-decimal pl-5 space-y-1 text-sm">{current.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
+          {(current.id === 'wifi' || current.id === 'door') && <RouterLink lang={lang} />}
+          <a href={waMessage(apartment, lang, current.msg)} target="_blank" rel="noopener noreferrer" className={waBtn}>
+            <SiWhatsapp className="w-4 h-4" />{S.stillWrong}
+          </a>
+        </div>
+      )}
     </section>
   );
 }

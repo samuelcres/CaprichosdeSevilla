@@ -194,48 +194,34 @@ export function BarrioPanel({ apartment, lang }: { apartment: Apartment; lang: L
 }
 
 /* ============ Salud (Contacto) ============ */
+const roundBtn = 'shrink-0 w-10 h-10 rounded-full flex items-center justify-center';
+
 export function HealthSection({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const H = HEALTH[lang] || HEALTH.en;
   const hosp = HOSPITAL[apartment];
   const { lat, lng } = COORDS[apartment];
-  const Row = ({ icon: Icon, color, label, name, sub, actions }: { icon: typeof Pill; color: string; label: string; name: string; sub?: string; actions: React.ReactNode }) => (
-    <article className="rounded-2xl bg-white border border-border shadow-sm p-4 space-y-3">
-      <div className="flex gap-3">
-        <span className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${color}`}><Icon className="w-5 h-5" /></span>
-        <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
-          <p className="font-semibold text-sm leading-snug">{name}</p>
-          {sub && <p className="text-xs text-muted-foreground leading-snug mt-0.5">{sub}</p>}
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-2 [&>*:last-child:nth-child(odd)]:col-span-2">{actions}</div>
-    </article>
-  );
+  const rows: { icon: typeof Pill; color: string; label: string; name: string; phone?: string; href: string; link: string }[] = [
+    { icon: Hospital, color: 'bg-red-100 text-red-700', label: H.hospital, name: hosp.name, phone: hosp.phone, href: mapsRoute(apartment, hosp.address, 'driving'), link: H.route },
+    { icon: Pill, color: 'bg-emerald-100 text-emerald-700', label: H.pharmacy24, name: PHARMACY_24H.name, phone: PHARMACY_24H.phone, href: mapsRoute(apartment, PHARMACY_24H.address), link: H.route },
+    { icon: Pill, color: 'bg-emerald-100 text-emerald-700', label: H.guard, name: H.guardText, href: PHARMACY_GUARD_URL, link: H.guard },
+    { icon: Stethoscope, color: 'bg-sky-100 text-sky-700', label: H.healthCentre, name: H.healthCentreText, href: `https://www.google.com/maps/search/${encodeURIComponent('centro de salud')}/@${lat},${lng},16z`, link: H.route },
+  ];
   return (
-    <section className="space-y-3" data-testid="health-section">
-      <h2 className="text-xl font-bold flex items-center gap-2 px-1"><HeartPulse className="w-5 h-5 text-red-600" />{H.title}</h2>
-      <Row
-        icon={Hospital} color="bg-red-100 text-red-700" label={H.hospital} name={hosp.name} sub={hosp.address}
-        actions={<>
-          <a href={tel(hosp.phone)} className={btnPrimary}><Phone className="w-4 h-4" />{H.call}</a>
-          <a href={mapsRoute(apartment, hosp.address, 'driving')} target="_blank" rel="noopener noreferrer" className={btnOutline}><Navigation className="w-4 h-4 text-primary" />{H.route}</a>
-        </>}
-      />
-      <Row
-        icon={Pill} color="bg-emerald-100 text-emerald-700" label={H.pharmacy24} name={PHARMACY_24H.name} sub={PHARMACY_24H.address}
-        actions={<>
-          <a href={tel(PHARMACY_24H.phone)} className={btnPrimary}><Phone className="w-4 h-4" />{H.call}</a>
-          <a href={mapsRoute(apartment, PHARMACY_24H.address)} target="_blank" rel="noopener noreferrer" className={btnOutline}><Navigation className="w-4 h-4 text-primary" />{H.route}</a>
-        </>}
-      />
-      <Row
-        icon={Pill} color="bg-emerald-100 text-emerald-700" label={H.guard} name={H.guardText}
-        actions={<a href={PHARMACY_GUARD_URL} target="_blank" rel="noopener noreferrer" className={btnOutline}><ExternalLink className="w-4 h-4 text-primary" />{H.guard}</a>}
-      />
-      <Row
-        icon={Stethoscope} color="bg-sky-100 text-sky-700" label={H.healthCentre} name={H.healthCentreText}
-        actions={<a href={`https://www.google.com/maps/search/${encodeURIComponent('centro de salud')}/@${lat},${lng},16z`} target="_blank" rel="noopener noreferrer" className={btnOutline}><Navigation className="w-4 h-4 text-primary" />{H.route}</a>}
-      />
+    <section className="rounded-2xl bg-white dark:bg-card border border-border shadow-sm p-3" data-testid="health-section">
+      <h3 className="font-semibold flex items-center gap-2"><HeartPulse className="w-5 h-5 text-red-600" />{H.title}</h3>
+      <div className="divide-y divide-border">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-center gap-2.5 py-2 last:pb-0">
+            <span className={`shrink-0 w-9 h-9 rounded-xl flex items-center justify-center ${r.color}`}><r.icon className="w-4 h-4" /></span>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-sm leading-tight">{r.label}</p>
+              <p className="text-xs text-muted-foreground leading-tight mt-0.5">{r.name}</p>
+            </div>
+            {r.phone && <a href={tel(r.phone)} className={`${roundBtn} bg-primary text-primary-foreground`} aria-label={`${H.call}: ${r.name}`} title={H.call}><Phone className="w-4 h-4" /></a>}
+            <a href={r.href} target="_blank" rel="noopener noreferrer" className={`${roundBtn} bg-primary/10 text-primary`} aria-label={`${r.link}: ${r.name}`} title={r.link}>{r.link === H.guard ? <ExternalLink className="w-4 h-4" /> : <Navigation className="w-4 h-4" />}</a>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -381,6 +367,16 @@ export function stayPhase(today: Date = new Date()): StayPhase {
 }
 
 // Fechas de la estancia para mostrar (p. ej. «30 ene – 2 feb»), o null si el enlace no las traía.
+/** Fechas de la estancia para un mensaje al anfitrión: «27/12/2026 – 30/12/2026». */
+export function stayDates(): string | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(STAY_KEY) || 'null');
+    if (!s || !validDate(s.from) || !validDate(s.to)) return null;
+    const f = (d: string) => format(parseISO(d), 'dd/MM/yyyy');
+    return `${f(s.from)} – ${f(s.to)}`;
+  } catch { return null; }
+}
+
 export function stayRangeLabel(lang: Language): string | null {
   try {
     const s = JSON.parse(localStorage.getItem(STAY_KEY) || 'null');

@@ -5,6 +5,8 @@ import { Textarea } from '@/components/ui/textarea';
 import type { Apartment, Language } from '@/lib/i18n';
 import { FEEDBACK, MOODS, type Mood, feedbackMailLink, feedbackMessage, feedbackWhatsAppLink } from '@/lib/feedbackContent';
 
+const btn = 'inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold leading-tight py-2.5 px-2';
+
 /** Opinión y sugerencias sobre la propia guía web, en el idioma del huésped. */
 export default function FeedbackCard({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const F = FEEDBACK[lang] || FEEDBACK.en;
@@ -12,14 +14,12 @@ export default function FeedbackCard({ apartment, lang }: { apartment: Apartment
   const [text, setText] = useState('');
   const ready = mood !== null || text.trim().length > 0;
   const message = feedbackMessage(apartment, lang, mood, text);
-  const btn = `w-full inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold py-3 px-3 ${ready ? '' : 'opacity-50 pointer-events-none'}`;
-  const off = { 'aria-disabled': !ready, tabIndex: ready ? undefined : -1 };
 
   return (
-    <section id="feedback" className="scroll-mt-24 rounded-2xl bg-white dark:bg-card border border-border shadow-sm p-4 space-y-3" data-testid="card-feedback">
-      <div className="space-y-1">
+    <section id="feedback" className="scroll-mt-24 rounded-2xl bg-white dark:bg-card border border-border shadow-sm p-3 space-y-2" data-testid="card-feedback">
+      <div>
         <h3 className="font-semibold flex items-center gap-2"><Lightbulb className="w-5 h-5 text-primary flex-shrink-0" />{F.title}</h3>
-        <p className="text-sm text-muted-foreground">{F.intro}</p>
+        <p className="text-xs text-muted-foreground leading-snug">{F.intro}</p>
       </div>
 
       <div role="group" aria-label={F.moodLabel} className="grid grid-cols-3 gap-2">
@@ -29,11 +29,11 @@ export default function FeedbackCard({ apartment, lang }: { apartment: Apartment
             type="button"
             aria-pressed={mood === m.id}
             onClick={() => setMood(mood === m.id ? null : m.id)}
-            className={`rounded-xl border-2 py-2.5 px-1 text-center transition-colors ${mood === m.id ? 'border-primary bg-primary/10' : 'border-transparent bg-muted'}`}
+            className={`rounded-xl border-2 py-1.5 px-1 text-center transition-colors ${mood === m.id ? 'border-primary bg-primary/10' : 'border-transparent bg-muted'}`}
             data-testid={`feedback-mood-${m.id}`}
           >
-            <span className="block text-2xl leading-none" aria-hidden="true">{m.emoji}</span>
-            <span className="block text-xs font-medium mt-1.5 leading-tight">{F.moods[m.id]}</span>
+            <span className="block text-xl leading-none" aria-hidden="true">{m.emoji}</span>
+            <span className="block text-xs font-medium mt-1 leading-tight">{F.moods[m.id]}</span>
           </button>
         ))}
       </div>
@@ -42,22 +42,26 @@ export default function FeedbackCard({ apartment, lang }: { apartment: Apartment
         value={text}
         onChange={(e) => setText(e.target.value)}
         maxLength={1000}
-        rows={4}
+        rows={2}
         aria-label={F.textLabel}
         placeholder={F.placeholder}
-        className="rounded-xl"
+        className="rounded-xl min-h-0"
         data-testid="feedback-text"
       />
 
-      <div className="space-y-2">
-        <a href={ready ? feedbackWhatsAppLink(message) : undefined} target="_blank" rel="noopener noreferrer" {...off} className={`${btn} bg-green-600 text-white`} data-testid="feedback-whatsapp">
-          <SiWhatsapp className="w-4 h-4" />{F.whatsapp}
-        </a>
-        <a href={ready ? feedbackMailLink(apartment, lang, message) : undefined} {...off} className={`${btn} bg-muted`} data-testid="feedback-email">
-          <Mail className="w-4 h-4" />{F.email}
-        </a>
-        <p className="text-xs text-muted-foreground text-center">{F.hint}</p>
-      </div>
+      {ready && (
+        <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-2">
+            <a href={feedbackWhatsAppLink(message)} target="_blank" rel="noopener noreferrer" className={`${btn} bg-green-600 text-white`} data-testid="feedback-whatsapp">
+              <SiWhatsapp className="w-4 h-4 shrink-0" />{F.whatsapp}
+            </a>
+            <a href={feedbackMailLink(apartment, lang, message)} className={`${btn} bg-muted`} data-testid="feedback-email">
+              <Mail className="w-4 h-4 shrink-0" />{F.email}
+            </a>
+          </div>
+          <p className="text-xs text-muted-foreground text-center">{F.hint}</p>
+        </div>
+      )}
     </section>
   );
 }

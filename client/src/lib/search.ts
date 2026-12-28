@@ -9,6 +9,7 @@ import { GUIDE } from '@/lib/guideContent';
 import { AC, WASHER, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
 import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
+import { INVOICE } from '@/lib/invoiceContent';
 import { FEEDBACK } from '@/lib/feedbackContent';
 import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
 import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
@@ -86,6 +87,7 @@ const CONCEPTS: string[][] = [
   ['parking', 'aparcar', 'coche', 'car', 'voiture', 'auto', 'parcheggio', '停车'],
   ['tiempo', 'clima', 'lluvia', 'calor', 'weather', 'rain', 'heat', 'meteo', 'pluie', 'wetter', 'regen', 'tempo', 'pioggia', '天气'],
   ['resena', 'opinion', 'review', 'avis', 'bewertung', 'recensione', '评价', 'opinia', 'avaliacao'],
+  ['factura', 'recibo', 'invoice', 'receipt', 'facture', 'rechnung', 'quittung', 'fattura', 'ricevuta', '发票', 'faktura', 'fatura'],
   ['sugerencia', 'sugerencias', 'mejora', 'suggestion', 'improvement', 'feedback', 'amelioration', 'vorschlag', 'verbesserung', 'suggerimento', 'miglioramento', '建议', 'sugestia', 'ulepszenie', 'sugestao', 'melhoria'],
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
   ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
@@ -225,6 +227,10 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
   // Opinión sobre la propia guía web
   const fb = FEEDBACK[lang] ?? FEEDBACK.es;
   docs.push({ id: 'feedback', section: 'contact', title: fb.title, text: `${fb.intro} ${fb.textLabel}.` });
+
+  // Factura
+  const inv = INVOICE[lang] ?? INVOICE.es;
+  docs.push({ id: 'invoice', section: 'contact', title: inv.title, text: `${inv.subject}. ${inv.intro}` });
 
   // Restaurantes y comida rápida del apartamento
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
