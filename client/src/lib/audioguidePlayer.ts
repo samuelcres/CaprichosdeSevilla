@@ -22,6 +22,12 @@ let state: PlayerState = { guideId: null, lang: 'es', playing: false, loading: f
 const listeners = new Set<() => void>();
 let audio: HTMLAudioElement | null = null;
 let pendingSeek: number | null = null;
+// Al arrastrar la barra llegan muchos saltos seguidos: solo se aplica el último.
+let seekTimer: number | null = null;
+
+function cancelSeek() {
+  if (seekTimer !== null) { window.clearTimeout(seekTimer); seekTimer = null; }
+}
 
 function set(patch: Partial<PlayerState>) {
   state = { ...state, ...patch };
@@ -32,7 +38,10 @@ function getAudio(): HTMLAudioElement {
   if (!audio) {
     const a = new Audio();
     a.preload = 'none';
-    a.addEventListener('timeupdate', () => set({ time: a.currentTime }));
+    a.addEventListener('timeupdate', () => {
+      // Mientras se busca el punto elegido, la barra no vuelve al anterior.
+      if (seekTimer === null && pendingSeek === null && !a.seeking) set({ time: a.currentTime });
+    });
     a.addEventListener('loadedmetadata', () => {
       if (pendingSeek !== null) { a.currentTime = pendingSeek; pendingSeek = null; }
       if (isFinite(a.duration)) set({ duration: a.duration });
@@ -58,6 +67,7 @@ export function startGuide(guideId: string, lang: Language, at = 0) {
   if (!version) return;
   const a = getAudio();
   a.pause();
+  cancelSeek();
   pendingSeek = at > 0 ? at : null;
   a.src = audioUrl(version.file);
   a.preload = 'metadata';
@@ -74,8 +84,9 @@ export function startGuide(guideId: string, lang: Language, at = 0) {
       });
       navigator.mediaSession.setActionHandler('play', () => { a.play().catch(() => {}); });
       navigator.mediaSession.setActionHandler('pause', () => a.pause());
-      navigator.mediaSession.setActionHandler('seekbackward', () => { a.currentTime = Math.max(0, a.currentTime - 10); });
-      navigator.mediaSession.setActionHandler('seekforward', () => { a.currentTime = Math.min(a.duration || Infinity, a.currentTime + 10); });
+      navigator.mediaSession.setActionHandler('seekbackward', () => seekPlayer(state.time - 10));
+      navigator.mediaSession.setActionHandler('seekforward', () => seekPlayer(state.time + 10));
+      navigator.mediaSession.setActionHandler('seekto', (d) => { if (d.seekTime !== undefined) seekPlayer(d.seekTime); });
     } catch { /* algunos navegadores no lo admiten */ }
   }
 }
@@ -94,12 +105,18 @@ export function seekPlayer(t: number) {
   if (!a) return;
   const max = isFinite(a.duration) ? a.duration : state.duration;
   const v = Math.max(0, Math.min(max, t));
-  if (a.readyState >= 1) a.currentTime = v; else pendingSeek = v;
+  cancelSeek();
+  seekTimer = window.setTimeout(() => {
+    seekTimer = null;
+    if (a.readyState >= 1) a.currentTime = v; else pendingSeek = v;
+  }, 120);
   set({ time: v });
 }
 
 export function closePlayer() {
   const a = audio;
+  cancelSeek();
+  pendingSeek = null;
   if (a) { a.pause(); a.removeAttribute('src'); a.load(); }
   set({ guideId: null, playing: false, loading: false, time: 0, error: false });
 }

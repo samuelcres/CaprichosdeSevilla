@@ -267,7 +267,7 @@ function PlayerBar({ state, ui, onToggle, onSeek, onClose }: { state: PlayerStat
             onChange={(e) => onSeek(Number(e.target.value))}
             aria-label={ui.seek}
             aria-valuetext={`${formatTime(state.time)} / ${formatTime(duration)}`}
-            className="w-full h-2 accent-[hsl(var(--primary))] cursor-pointer"
+            className="block w-full h-7 accent-[hsl(var(--primary))] cursor-pointer"
             data-testid="player-seek"
           />
           <div className="flex justify-between text-[11px] tabular-nums text-muted-foreground" aria-hidden="true">
