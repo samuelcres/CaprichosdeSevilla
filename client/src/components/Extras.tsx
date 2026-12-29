@@ -387,6 +387,15 @@ export function stayRangeLabel(lang: Language): string | null {
   } catch { return null; }
 }
 
+/** Día de entrada o de salida para mostrar («vie, 15 ene»), o null si no se conoce o la estancia ya pasó hace tiempo. */
+export function stayDay(which: 'from' | 'to', lang: Language): string | null {
+  if (stayPhase() === 'unknown') return null;
+  try {
+    const s = JSON.parse(localStorage.getItem(STAY_KEY) || 'null');
+    return parseISO(s[which]).toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en-GB' : lang, { weekday: 'short', day: 'numeric', month: 'short' });
+  } catch { return null; }
+}
+
 function initialStay(): { from: string; to: string } {
   const ok = validDate;
   try {

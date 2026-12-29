@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import PageHeader from './PageHeader';
 import {
-  Bus, Car, Plane, ParkingCircle, Bike, Navigation, Train, Home, ArrowDown, Phone, Copy, Check, X,
+  Bus, Car, Plane, ParkingCircle, Bike, Navigation, Phone, Copy, Check, X,
   Clock, Euro, MapPin, Footprints, ExternalLink, Zap, Maximize2,
 } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
-import TransportHead from './TransportHeads';
+import TripLine, { TripWays, type TransportPlace, type TransportTab } from './TripLine';
 import FlightCard from './FlightCard';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
@@ -22,18 +22,17 @@ interface TransportPageProps {
 }
 
 type Direction = 'arrival' | 'departure';
-type Place = 'airport' | 'station' | 'car';
 
 // Textos nuevos de esta pantalla (el resto sale de i18n)
-const UIX: Record<Language, { apartment: string; airport: string; station: string; car: string; route: string; showDriver: string; driverHint: string; copy: string; copied: string; call: string; recommended: string; close: string; walkRoute: string }> = {
-  es: { apartment: 'Apartamento', airport: 'Aeropuerto', station: 'Estación Santa Justa', car: 'En coche', route: 'Ver ruta en Google Maps', showDriver: 'Mostrar al conductor', driverHint: 'Enseñe esta pantalla al taxista', copy: 'Copiar dirección', copied: 'Copiado', call: 'Llamar', recommended: 'Lo más cómodo', close: 'Cerrar', walkRoute: 'Ruta a pie' },
-  en: { apartment: 'Apartment', airport: 'Airport', station: 'Santa Justa Station', car: 'By car', route: 'See route on Google Maps', showDriver: 'Show to the driver', driverHint: 'Show this screen to the taxi driver', copy: 'Copy address', copied: 'Copied', call: 'Call', recommended: 'Most convenient', close: 'Close', walkRoute: 'Walking route' },
-  fr: { apartment: 'Appartement', airport: 'Aéroport', station: 'Gare Santa Justa', car: 'En voiture', route: 'Voir l’itinéraire sur Google Maps', showDriver: 'Montrer au chauffeur', driverHint: 'Montrez cet écran au chauffeur de taxi', copy: 'Copier l’adresse', copied: 'Copié', call: 'Appeler', recommended: 'Le plus pratique', close: 'Fermer', walkRoute: 'Itinéraire à pied' },
-  de: { apartment: 'Wohnung', airport: 'Flughafen', station: 'Bahnhof Santa Justa', car: 'Mit dem Auto', route: 'Route in Google Maps', showDriver: 'Dem Fahrer zeigen', driverHint: 'Zeigen Sie diesen Bildschirm dem Taxifahrer', copy: 'Adresse kopieren', copied: 'Kopiert', call: 'Anrufen', recommended: 'Am bequemsten', close: 'Schließen', walkRoute: 'Fußweg' },
-  it: { apartment: 'Appartamento', airport: 'Aeroporto', station: 'Stazione Santa Justa', car: 'In auto', route: 'Vedi percorso su Google Maps', showDriver: 'Mostra all’autista', driverHint: 'Mostra questa schermata al tassista', copy: 'Copia indirizzo', copied: 'Copiato', call: 'Chiama', recommended: 'Il più comodo', close: 'Chiudi', walkRoute: 'Percorso a piedi' },
-  zh: { apartment: '公寓', airport: '机场', station: '圣胡斯塔火车站', car: '自驾', route: '在 Google 地图中查看路线', showDriver: '给司机看', driverHint: '请把此屏幕给出租车司机看', copy: '复制地址', copied: '已复制', call: '致电', recommended: '最方便', close: '关闭', walkRoute: '步行路线' },
-  pl: { apartment: 'Apartament', airport: 'Lotnisko', station: 'Dworzec Santa Justa', car: 'Samochodem', route: 'Zobacz trasę w Google Maps', showDriver: 'Pokaż kierowcy', driverHint: 'Pokaż ten ekran taksówkarzowi', copy: 'Kopiuj adres', copied: 'Skopiowano', call: 'Zadzwoń', recommended: 'Najwygodniej', close: 'Zamknij', walkRoute: 'Trasa piesza' },
-  pt: { apartment: 'Apartamento', airport: 'Aeroporto', station: 'Estação de Santa Justa', car: 'De carro', route: 'Ver rota no Google Maps', showDriver: 'Mostrar ao motorista', driverHint: 'Mostre esta tela ao taxista', copy: 'Copiar endereço', copied: 'Copiado', call: 'Ligar', recommended: 'Mais prático', close: 'Fechar', walkRoute: 'Rota a pé' },
+const UIX: Record<Language, { route: string; showDriver: string; driverHint: string; copy: string; copied: string; call: string; recommended: string; close: string; walkRoute: string }> = {
+  es: { route: 'Ver ruta en Google Maps', showDriver: 'Mostrar al conductor', driverHint: 'Enseñe esta pantalla al taxista', copy: 'Copiar dirección', copied: 'Copiado', call: 'Llamar', recommended: 'Lo más cómodo', close: 'Cerrar', walkRoute: 'Ruta a pie' },
+  en: { route: 'See route on Google Maps', showDriver: 'Show to the driver', driverHint: 'Show this screen to the taxi driver', copy: 'Copy address', copied: 'Copied', call: 'Call', recommended: 'Most convenient', close: 'Close', walkRoute: 'Walking route' },
+  fr: { route: 'Voir l’itinéraire sur Google Maps', showDriver: 'Montrer au chauffeur', driverHint: 'Montrez cet écran au chauffeur de taxi', copy: 'Copier l’adresse', copied: 'Copié', call: 'Appeler', recommended: 'Le plus pratique', close: 'Fermer', walkRoute: 'Itinéraire à pied' },
+  de: { route: 'Route in Google Maps', showDriver: 'Dem Fahrer zeigen', driverHint: 'Zeigen Sie diesen Bildschirm dem Taxifahrer', copy: 'Adresse kopieren', copied: 'Kopiert', call: 'Anrufen', recommended: 'Am bequemsten', close: 'Schließen', walkRoute: 'Fußweg' },
+  it: { route: 'Vedi percorso su Google Maps', showDriver: 'Mostra all’autista', driverHint: 'Mostra questa schermata al tassista', copy: 'Copia indirizzo', copied: 'Copiato', call: 'Chiama', recommended: 'Il più comodo', close: 'Chiudi', walkRoute: 'Percorso a piedi' },
+  zh: { route: '在 Google 地图中查看路线', showDriver: '给司机看', driverHint: '请把此屏幕给出租车司机看', copy: '复制地址', copied: '已复制', call: '致电', recommended: '最方便', close: '关闭', walkRoute: '步行路线' },
+  pl: { route: 'Zobacz trasę w Google Maps', showDriver: 'Pokaż kierowcy', driverHint: 'Pokaż ten ekran taksówkarzowi', copy: 'Kopiuj adres', copied: 'Skopiowano', call: 'Zadzwoń', recommended: 'Najwygodniej', close: 'Zamknij', walkRoute: 'Trasa piesza' },
+  pt: { route: 'Ver rota no Google Maps', showDriver: 'Mostrar ao motorista', driverHint: 'Mostre esta tela ao taxista', copy: 'Copiar endereço', copied: 'Copiado', call: 'Ligar', recommended: 'Mais prático', close: 'Fechar', walkRoute: 'Rota a pé' },
 };
 
 const ADDRESS: Record<Apartment, string> = {
@@ -87,11 +86,10 @@ const btnPrimary = 'inline-flex items-center justify-center gap-1.5 rounded-xl b
 const btnOutline = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-white text-sm font-semibold py-2.5 px-2';
 
 export default function TransportPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: TransportPageProps) {
-  const [activeTab, setActiveTab] = useState<'arrival' | 'departure' | 'movearound'>('arrival');
-  const [place, setPlace] = useState<Place>('airport');
+  const [activeTab, setActiveTab] = useState<TransportTab>('arrival');
+  const [place, setPlace] = useState<TransportPlace>('airport');
   const [driverText, setDriverText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [v] = useState(() => new URLSearchParams(window.location.search).get('opcion') || 'A');
   const U = UIX[currentLanguage] || UIX.en;
   const T = t.transport;
 
@@ -114,42 +112,6 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
     const b = encodeURIComponent(address);
     const [origin, dest] = dir === 'arrival' ? [a, b] : [b, a];
     return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=${mode}`;
-  };
-
-  // Franja visual de la ruta: origen → destino
-  const RouteStrip = ({ p, dir }: { p: 'airport' | 'station'; dir: Direction }) => {
-    const PIcon = p === 'airport' ? Plane : Train;
-    const pLabel = p === 'airport' ? U.airport : U.station;
-    const a = { icon: PIcon, label: pLabel };
-    const b = { icon: Home, label: apartmentName };
-    const [from, to] = dir === 'arrival' ? [a, b] : [b, a];
-    return (
-      <div className="rounded-2xl bg-gradient-to-br from-primary to-[#E8743B] text-white p-4 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="flex flex-col items-center gap-1 w-24 text-center">
-            <span className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center"><from.icon className="w-6 h-6" /></span>
-            <span className="text-[11px] leading-tight font-medium">{from.label}</span>
-          </div>
-          <div className="flex-1 flex items-center">
-            <span className="flex-1 border-t-2 border-dashed border-white/70" />
-            <ArrowDown className="w-5 h-5 -rotate-90 shrink-0" />
-          </div>
-          <div className="flex flex-col items-center gap-1 w-24 text-center">
-            <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-primary"><to.icon className="w-6 h-6" /></span>
-            <span className="text-[11px] leading-tight font-medium">{to.label}</span>
-          </div>
-        </div>
-        <a
-          href={routeUrl(p, dir)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-semibold py-2"
-          data-testid={`route-${p}-${dir}`}
-        >
-          <Navigation className="w-4 h-4" /> {U.route}
-        </a>
-      </div>
-    );
   };
 
   const TaxiCard = ({ price, duration, dest }: { price: string; duration?: string; dest: string }) => (
@@ -176,7 +138,6 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
 
   const AirportOptions = ({ dir }: { dir: Direction }) => (
     <div className="space-y-3">
-      {v !== 'D' && <RouteStrip p="airport" dir={dir} />}
       <FlightCard dir={dir} apartment={apartment} lang={currentLanguage} />
       <TaxiCard price={T.taxi.price} dest={dir === 'arrival' ? address : PLACE_QUERY.airport} />
       <OptionCard
@@ -225,7 +186,6 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
 
   const StationOptions = ({ dir }: { dir: Direction }) => (
     <div className="space-y-3">
-      {v !== 'D' && <RouteStrip p="station" dir={dir} />}
       <TaxiCard price={T.trainStation.taxiPrice} duration={T.trainStation.taxiDuration} dest={dir === 'arrival' ? address : PLACE_QUERY.station} />
       <OptionCard
         icon={Bus}
@@ -302,18 +262,6 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
     </div>
   );
 
-  const places: { id: Place; icon: typeof Plane; label: string }[] = [
-    { id: 'airport', icon: Plane, label: U.airport },
-    { id: 'station', icon: Train, label: U.station },
-    { id: 'car', icon: Car, label: U.car },
-  ];
-
-  const tabs = [
-    { id: 'arrival' as const, icon: Plane, label: T.arrival, rotate: 'rotate-45' },
-    { id: 'departure' as const, icon: Plane, label: T.departure, rotate: '-rotate-45' },
-    { id: 'movearound' as const, icon: Navigation, label: T.moveAround, rotate: '' },
-  ];
-
   const nearbyUrl = (q: string) => `https://www.google.com/maps/search/${q}/@${COORDS[apartment]},16z`;
 
   return (
@@ -334,31 +282,26 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
       />
 
       <div className="relative z-10 max-w-2xl mx-auto p-4 md:p-6 space-y-4">
-        <TransportHead v={v} tab={activeTab} setTab={setActiveTab} place={place} setPlace={setPlace}
-          L={{ arrival: T.arrival, departure: T.departure, move: T.moveAround, airport: U.airport, station: U.station, car: U.car, home: apartmentName, route: U.route }}
-          routeUrl={place !== 'car' && activeTab !== 'movearound' ? routeUrl(place, activeTab) : undefined}
-          picker={
-            <div className="grid grid-cols-3 gap-2" data-testid="place-picker">
-              {places.map(({ id, icon: Icon, label }) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setPlace(id)}
-                  className={`rounded-2xl border-2 p-3 flex flex-col items-center gap-1.5 text-center transition-colors ${
-                    place === id ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-white text-foreground'
-                  }`}
-                  data-testid={`place-${id}`}
-                >
-                  <Icon className="w-7 h-7" />
-                  <span className="text-xs font-semibold leading-tight">{label}</span>
-                </button>
-              ))}
-            </div>
-          }
+        {/* Llegada / Moverse / Salida */}
+        <TripLine
+          tab={activeTab}
+          onChange={setActiveTab}
+          labels={{ arrival: T.arrival, movearound: T.moveAround, departure: T.departure }}
+          lang={currentLanguage}
         />
 
         {activeTab !== 'movearound' && (
           <>
+            <TripWays
+              dir={activeTab}
+              place={place}
+              onChange={setPlace}
+              apartmentName={apartmentName}
+              routeUrl={place === 'car' ? null : routeUrl(place, activeTab)}
+              routeLabel={U.route}
+              lang={currentLanguage}
+            />
+
             {place === 'airport' && <AirportOptions dir={activeTab} />}
             {place === 'station' && <StationOptions dir={activeTab} />}
             {place === 'car' && <CarOptions />}
