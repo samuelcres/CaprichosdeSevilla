@@ -6,6 +6,7 @@ import {
   Clock, Euro, MapPin, Footprints, ExternalLink, Zap, Maximize2,
 } from 'lucide-react';
 import { Apartment, Language } from '@/lib/i18n';
+import TransportHead from './TransportHeads';
 import FlightCard from './FlightCard';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
@@ -90,6 +91,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
   const [place, setPlace] = useState<Place>('airport');
   const [driverText, setDriverText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [v] = useState(() => new URLSearchParams(window.location.search).get('opcion') || 'A');
   const U = UIX[currentLanguage] || UIX.en;
   const T = t.transport;
 
@@ -174,7 +176,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
 
   const AirportOptions = ({ dir }: { dir: Direction }) => (
     <div className="space-y-3">
-      <RouteStrip p="airport" dir={dir} />
+      {v !== 'D' && <RouteStrip p="airport" dir={dir} />}
       <FlightCard dir={dir} apartment={apartment} lang={currentLanguage} />
       <TaxiCard price={T.taxi.price} dest={dir === 'arrival' ? address : PLACE_QUERY.airport} />
       <OptionCard
@@ -223,7 +225,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
 
   const StationOptions = ({ dir }: { dir: Direction }) => (
     <div className="space-y-3">
-      <RouteStrip p="station" dir={dir} />
+      {v !== 'D' && <RouteStrip p="station" dir={dir} />}
       <TaxiCard price={T.trainStation.taxiPrice} duration={T.trainStation.taxiDuration} dest={dir === 'arrival' ? address : PLACE_QUERY.station} />
       <OptionCard
         icon={Bus}
@@ -332,27 +334,10 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
       />
 
       <div className="relative z-10 max-w-2xl mx-auto p-4 md:p-6 space-y-4">
-        {/* Llegada / Salida / Moverse */}
-        <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl">
-          {tabs.map(({ id, icon: Icon, label, rotate }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setActiveTab(id)}
-              className={`flex flex-col items-center justify-center gap-1 rounded-lg py-2 px-1 text-xs leading-tight text-center min-h-14 ${
-                activeTab === id ? 'bg-primary text-primary-foreground shadow-sm font-semibold' : 'text-foreground hover:bg-muted'
-              }`}
-              data-testid={`tab-${id}`}
-            >
-              <Icon className={`w-5 h-5 ${rotate}`} />
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {activeTab !== 'movearound' && (
-          <>
-            {/* ¿Desde/hacia dónde? */}
+        <TransportHead v={v} tab={activeTab} setTab={setActiveTab} place={place} setPlace={setPlace}
+          L={{ arrival: T.arrival, departure: T.departure, move: T.moveAround, airport: U.airport, station: U.station, car: U.car, home: apartmentName, route: U.route }}
+          routeUrl={place !== 'car' && activeTab !== 'movearound' ? routeUrl(place, activeTab) : undefined}
+          picker={
             <div className="grid grid-cols-3 gap-2" data-testid="place-picker">
               {places.map(({ id, icon: Icon, label }) => (
                 <button
@@ -369,7 +354,11 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
                 </button>
               ))}
             </div>
+          }
+        />
 
+        {activeTab !== 'movearound' && (
+          <>
             {place === 'airport' && <AirportOptions dir={activeTab} />}
             {place === 'station' && <StationOptions dir={activeTab} />}
             {place === 'car' && <CarOptions />}
