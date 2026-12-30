@@ -8,7 +8,7 @@ import {
 import { Apartment, Language } from '@/lib/i18n';
 import TripLine, { TripWays, type TransportPlace, type TransportTab } from './TripLine';
 import FlightCard from './FlightCard';
-import WalkRoutes from './WalkRoutes';
+import WalkRoutes, { WalksTeaser } from './WalkRoutes';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -306,6 +306,8 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
               routeLabel={U.route}
               lang={currentLanguage}
             />
+
+            <WalksTeaser lang={currentLanguage} onOpen={() => { setActiveTab('movearound'); window.scrollTo(0, 0); }} />
 
             {place === 'airport' && <AirportOptions dir={activeTab} />}
             {place === 'station' && <StationOptions dir={activeTab} />}

@@ -34,7 +34,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: '¡Hola! Soy Rocío y te doy la bienvenida al {apt}. En un minuto te enseño todo lo que puedes hacer con esta web.',
-      transport: 'Aquí ves cómo llegar desde el aeropuerto, la estación o en coche, con tiempos y precios. Hasta tienes una pantalla para enseñarle la dirección al taxista.',
+      transport: 'Aquí ves cómo llegar y salir por aeropuerto, estación o coche, con tiempos y precios. Y para pasear, rutas desde el apartamento, algunas pensadas para familias con niños.',
       checkin: 'Las instrucciones de llegada, paso a paso y con fotos, para que entres al apartamento sin complicaciones.',
       wifi: 'La clave del Wi-Fi a un toque y cómo funciona todo en el apartamento.',
       tourism: 'Dónde comer cerca y qué pedir en cada sitio, las visitas imprescindibles con entradas oficiales, rutas a pie y los servicios del barrio: farmacias, supermercados, cajeros…',
@@ -53,7 +53,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Hi! I’m Rocío and welcome to {apt}. In one minute I’ll show you everything you can do with this website.',
-      transport: 'Here’s how to get here from the airport, the train station or by car, with times and prices. There’s even a screen to show the address to your taxi driver.',
+      transport: 'Here’s how to arrive and leave by airport, train station or car, with times and prices. And for exploring, walks from the apartment, some designed for families with children.',
       checkin: 'Arrival instructions, step by step and with photos, so you can get into the apartment hassle-free.',
       wifi: 'The Wi-Fi password in one tap and how everything works in the apartment.',
       tourism: 'Where to eat nearby and what to order at each place, the must-see sights with official tickets, walking routes and local services: pharmacies, supermarkets, ATMs…',
@@ -72,7 +72,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Bonjour ! Je suis Rocío et je vous souhaite la bienvenue au {apt}. En une minute, je vous montre tout ce que vous pouvez faire avec ce site.',
-      transport: 'Ici, comment venir depuis l’aéroport, la gare ou en voiture, avec durées et prix. Il y a même un écran pour montrer l’adresse au chauffeur de taxi.',
+      transport: 'Ici, comment arriver et repartir par l’aéroport, la gare ou en voiture, avec durées et prix. Et des balades depuis l’appartement, dont certaines pensées pour les familles avec enfants.',
       checkin: 'Les instructions d’arrivée, étape par étape et en photos, pour entrer dans l’appartement sans difficulté.',
       wifi: 'Le code Wi-Fi en un geste et le fonctionnement de tout l’appartement.',
       tourism: 'Où manger près d’ici et quoi commander dans chaque adresse, les visites incontournables avec billets officiels, des balades à pied et les services du quartier : pharmacies, supermarchés, distributeurs…',
@@ -91,7 +91,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Hallo! Ich bin Rocío und heiße Sie im {apt} willkommen. In einer Minute zeige ich Ihnen alles, was diese Website kann.',
-      transport: 'Hier sehen Sie, wie Sie vom Flughafen, vom Bahnhof oder mit dem Auto herkommen, mit Zeiten und Preisen. Es gibt sogar eine Ansicht, um dem Taxifahrer die Adresse zu zeigen.',
+      transport: 'Hier sehen Sie An- und Abreise über Flughafen, Bahnhof oder mit dem Auto, mit Zeiten und Preisen. Dazu Spaziergänge ab der Wohnung, einige speziell für Familien mit Kindern.',
       checkin: 'Die Anreise-Anleitung Schritt für Schritt mit Fotos, damit Sie problemlos in die Wohnung kommen.',
       wifi: 'Das WLAN-Passwort mit einem Tipp und wie alles in der Wohnung funktioniert.',
       tourism: 'Wo man in der Nähe isst und was man dort bestellt, die wichtigsten Sehenswürdigkeiten mit offiziellen Tickets, Spaziergänge und Services im Viertel: Apotheken, Supermärkte, Geldautomaten…',
@@ -110,7 +110,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Ciao! Sono Rocío e ti do il benvenuto al {apt}. In un minuto ti mostro tutto quello che puoi fare con questo sito.',
-      transport: 'Qui vedi come arrivare dall’aeroporto, dalla stazione o in auto, con tempi e prezzi. C’è anche una schermata per mostrare l’indirizzo al tassista.',
+      transport: 'Qui vedi come arrivare e ripartire da aeroporto, stazione o in auto, con tempi e prezzi. E passeggiate dall’appartamento, alcune pensate per famiglie con bambini.',
       checkin: 'Le istruzioni di arrivo, passo dopo passo e con foto, per entrare nell’appartamento senza complicazioni.',
       wifi: 'La password del Wi-Fi con un tocco e come funziona tutto nell’appartamento.',
       tourism: 'Dove mangiare vicino e cosa ordinare in ogni locale, le visite imperdibili con biglietti ufficiali, percorsi a piedi e i servizi del quartiere: farmacie, supermercati, bancomat…',
@@ -129,7 +129,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: '你好！我是 Rocío，欢迎来到 {apt}。花一分钟，我带你看看这个网站能做的一切。',
-      transport: '这里告诉你如何从机场、火车站或自驾前来，附有时间和价格，还有一个可以直接给出租车司机看地址的页面。',
+      transport: '这里告诉你如何经机场、火车站或自驾抵离，附有时间和价格。还有从公寓出发的步行路线，其中一些专为带孩子的家庭设计。',
       checkin: '图文并茂的入住步骤，让你轻松进入公寓。',
       wifi: '一键查看 Wi-Fi 密码，以及公寓里各种设备的使用方法。',
       tourism: '附近哪里吃、每家点什么，必去景点和官方门票，步行路线，以及周边服务：药店、超市、取款机……',
@@ -148,7 +148,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Cześć! Jestem Rocío, witaj w {apt}. W minutę pokażę ci wszystko, co możesz zrobić na tej stronie.',
-      transport: 'Tutaj dowiesz się, jak dojechać z lotniska, z dworca lub samochodem, z czasem i cenami. Jest nawet ekran, który pokażesz taksówkarzowi z adresem.',
+      transport: 'Tutaj dowiesz się, jak przyjechać i wyjechać przez lotnisko, dworzec lub samochodem, z czasem i cenami. Są też spacery od apartamentu, niektóre z myślą o rodzinach z dziećmi.',
       checkin: 'Instrukcja przyjazdu krok po kroku, ze zdjęciami, żebyś bez kłopotu wszedł do apartamentu.',
       wifi: 'Hasło do Wi-Fi jednym stuknięciem i jak działa wszystko w apartamencie.',
       tourism: 'Gdzie zjeść w pobliżu i co zamówić w każdym miejscu, zabytki, których nie można przegapić, z oficjalnymi biletami, trasy piesze i usługi w okolicy: apteki, supermarkety, bankomaty…',
@@ -167,7 +167,7 @@ export const HOST: Record<Language, HostText> = {
     name: 'Rocío',
     steps: {
       welcome: 'Olá! Sou a Rocío e dou-lhe as boas-vindas ao {apt}. Num minuto mostro-lhe tudo o que pode fazer com esta web.',
-      transport: 'Aqui está como chegar do aeroporto, da estação de trem ou de carro, com tempos e preços. Há até uma tela para mostrar o endereço ao taxista.',
+      transport: 'Aqui está como chegar e partir pelo aeroporto, pela estação de trem ou de carro, com tempos e preços. E passeios a pé a partir do apartamento, alguns pensados para famílias com crianças.',
       checkin: 'Instruções de chegada, passo a passo e com fotos, para entrar no apartamento sem complicações.',
       wifi: 'A senha do Wi-Fi com um toque e como funciona tudo no apartamento.',
       tourism: 'Onde comer por perto e o que pedir em cada lugar, as visitas imperdíveis com ingressos oficiais, rotas a pé e serviços do bairro: farmácias, supermercados, caixas eletrônicos…',

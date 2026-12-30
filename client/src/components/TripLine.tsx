@@ -8,28 +8,28 @@ export type TransportPlace = 'airport' | 'station' | 'car';
 
 type Ways = { title: string; hint: string } & Record<TransportPlace, string>;
 const TXT: Record<Language, { stay: string; arrival: Ways; departure: Ways }> = {
-  es: { stay: 'Durante su estancia',
+  es: { stay: 'Paseos, también con niños',
     arrival: { title: '3 formas de llegar', hint: 'Elija desde dónde viene', airport: 'Desde el aeropuerto', station: 'Desde Santa Justa (tren)', car: 'En coche' },
     departure: { title: '3 formas de irse', hint: 'Elija adónde va', airport: 'Al aeropuerto', station: 'A Santa Justa (tren)', car: 'En coche' } },
-  en: { stay: 'During your stay',
+  en: { stay: 'Walks, also with children',
     arrival: { title: '3 ways to arrive', hint: 'Choose where you are coming from', airport: 'From the airport', station: 'From Santa Justa (train)', car: 'By car' },
     departure: { title: '3 ways to leave', hint: 'Choose where you are going', airport: 'To the airport', station: 'To Santa Justa (train)', car: 'By car' } },
-  fr: { stay: 'Pendant votre séjour',
+  fr: { stay: 'Balades, aussi avec enfants',
     arrival: { title: '3 façons d’arriver', hint: 'Choisissez d’où vous venez', airport: 'Depuis l’aéroport', station: 'Depuis Santa Justa (train)', car: 'En voiture' },
     departure: { title: '3 façons de partir', hint: 'Choisissez où vous allez', airport: 'Vers l’aéroport', station: 'Vers Santa Justa (train)', car: 'En voiture' } },
-  de: { stay: 'Während Ihres Aufenthalts',
+  de: { stay: 'Spaziergänge, auch mit Kindern',
     arrival: { title: '3 Wege zur Anreise', hint: 'Wählen Sie, woher Sie kommen', airport: 'Vom Flughafen', station: 'Von Santa Justa (Zug)', car: 'Mit dem Auto' },
     departure: { title: '3 Wege zur Abreise', hint: 'Wählen Sie, wohin Sie fahren', airport: 'Zum Flughafen', station: 'Nach Santa Justa (Zug)', car: 'Mit dem Auto' } },
-  it: { stay: 'Durante il soggiorno',
+  it: { stay: 'Passeggiate, anche con bambini',
     arrival: { title: '3 modi per arrivare', hint: 'Scelga da dove arriva', airport: 'Dall’aeroporto', station: 'Da Santa Justa (treno)', car: 'In auto' },
     departure: { title: '3 modi per partire', hint: 'Scelga dove va', airport: 'All’aeroporto', station: 'A Santa Justa (treno)', car: 'In auto' } },
-  zh: { stay: '入住期间',
+  zh: { stay: '步行路线，也适合孩子',
     arrival: { title: '3 种到达方式', hint: '请选择您的出发地', airport: '从机场出发', station: '从圣胡斯塔火车站出发', car: '自驾' },
     departure: { title: '3 种离开方式', hint: '请选择您的目的地', airport: '前往机场', station: '前往圣胡斯塔火车站', car: '自驾' } },
-  pl: { stay: 'Podczas pobytu',
+  pl: { stay: 'Spacery, także z dziećmi',
     arrival: { title: '3 sposoby na przyjazd', hint: 'Proszę wybrać, skąd Państwo jadą', airport: 'Z lotniska', station: 'Z Santa Justa (pociąg)', car: 'Samochodem' },
     departure: { title: '3 sposoby na wyjazd', hint: 'Proszę wybrać, dokąd Państwo jadą', airport: 'Na lotnisko', station: 'Na Santa Justa (pociąg)', car: 'Samochodem' } },
-  pt: { stay: 'Durante a estadia',
+  pt: { stay: 'Passeios, também com crianças',
     arrival: { title: '3 formas de chegar', hint: 'Escolha de onde vem', airport: 'Do aeroporto', station: 'De Santa Justa (trem)', car: 'De carro' },
     departure: { title: '3 formas de ir embora', hint: 'Escolha para onde vai', airport: 'Para o aeroporto', station: 'Para Santa Justa (trem)', car: 'De carro' } },
 };
@@ -75,7 +75,7 @@ export default function TripLine({ tab, onChange, labels, lang }: {
             {id === 'movearound' ? <Footprints className="w-6 h-6" /> : <HouseArrow out={id === 'departure'} />}
           </span>
           <span className={`text-[13px] font-bold leading-tight ${tab === id ? 'text-primary' : ''}`}>{labels[id]}</span>
-          {sub && <span className="text-[11px] text-muted-foreground leading-tight">{sub}</span>}
+          {sub && <span className={`text-[11px] leading-tight ${id === 'movearound' ? 'font-semibold text-primary' : 'text-muted-foreground'}`}>{sub}</span>}
         </button>
       ))}
     </div>
