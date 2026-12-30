@@ -9,6 +9,14 @@ const KROSS_GUEST_URL = 'https://caprichosdesevilla.kross.travel/guest/my-reserv
 // Idiomas del portal de Kross; el resto (chino) abre en inglés.
 const KROSS_LANGS: Language[] = ['es', 'en', 'fr', 'de', 'it'];
 
+// Las visitas con comisión no se ofrecen en las primeras 24 h desde que el huésped abre la guía con su reserva:
+// contratarlas justo tras reservar puede contar como «servicios de viaje vinculados» (RDL 1/2007).
+const SEEN_KEY = 'cs_first_seen';
+export function toursAllowed(now = Date.now()): boolean {
+  if (!reservationTag()) return true;
+  try { return now - Number(localStorage.getItem(SEEN_KEY) || now) >= 864e5; } catch { return true; }
+}
+
 const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{16,64}$/i.test(s);
 
 // Se guarda al cargar la app, antes de que la navegación quite los parámetros del enlace.
@@ -28,6 +36,7 @@ const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{1
         localStorage.removeItem('cs_arrival_prep');
         localStorage.removeItem('cs_arrival_time');
       }
+      if (newReservation || !localStorage.getItem(SEEN_KEY)) localStorage.setItem(SEEN_KEY, String(Date.now()));
       localStorage.setItem(TAG_KEY, tag.toLowerCase());
     } catch { /* */ }
   }

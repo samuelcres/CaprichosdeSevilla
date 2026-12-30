@@ -3,7 +3,9 @@
 // las caminatas entre paradas. Distancia a pie ≈ línea recta × 1,3, a 75 m/min.
 import type { Apartment } from '@/lib/i18n';
 import { ibarraRestaurants, quevedoRestaurants, type Restaurant } from '@/lib/restaurantData';
-import { DAYS, PLANS, POIS, type DayPlan, type MealKind, type Poi } from '@/lib/itineraryData';
+import { DAYS, PLANS, POIS, SUNDAY_ITEMS, type DayItem, type DayPlan, type MealKind, type Poi } from '@/lib/itineraryData';
+import { canVisit, isHoliday, isShut, weekday } from '@/lib/openHours';
+import { STAY_PLAN } from '@/lib/stayPlanContent';
 import { APARTMENT_COORDS } from '@/lib/audioguiasContent';
 
 export type LatLng = [number, number];
@@ -60,10 +62,16 @@ function segment(from: LatLng, to: LatLng, bus: boolean): Segment {
 }
 
 export function resolvePlan(apartment: Apartment, days: number): ResolvedDay[] {
-  const home = APARTMENT_COORDS[apartment];
   const used = new Set<string>(); // no repetir restaurante en todo el viaje
+  const today = new Date().toISOString().slice(0, 10);
   return (PLANS[days] ?? PLANS[1]).map((dayId) => {
     const plan = DAYS[dayId];
+    return resolveDay(apartment, { ...plan, items: plan.items.filter((it) => it.kind !== 'stop' || !isShut(it.poi, today)) }, used);
+  });
+}
+
+function resolveDay(apartment: Apartment, plan: DayPlan, used: Set<string>): ResolvedDay {
+    const home = APARTMENT_COORDS[apartment];
     let prev: LatLng = home;
     // Coordenadas de la siguiente parada (o de casa) después de cada elemento del día
     const nextStop = (idx: number): LatLng => {
@@ -101,7 +109,72 @@ export function resolvePlan(apartment: Apartment, days: number): ResolvedDay[] {
       hasBus: items.some((i) => i.segment.mode === 'bus'),
       mapsUrl,
     };
-  });
+}
+
+// ---- Plan con las fechas de la reserva ----
+export interface StayDay { date: string; kind: 'arrival' | 'full' | 'departure'; day: ResolvedDay }
+
+const addDay = (date: string, n: number) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const MAX_DAYS = 30;
+
+/** Lo que se hace ese día: sin las paradas que estén cerradas a esa hora. */
+function itemsOn(plan: DayPlan, date: string): DayItem[] {
+  const base = (weekday(date) === 0 && SUNDAY_ITEMS[plan.id]) || plan.items;
+  const out = base.filter((it) => it.kind !== 'stop' || canVisit(it.poi, date, it.time));
+  // Si Itálica no abre, tampoco hacen falta los autobuses.
+  return out.some((it) => it.kind === 'stop' && it.poi === 'italica') ? out : out.filter((it) => it.kind !== 'stop' || it.poi !== 'plazaarmas');
+}
+
+const WEIGHT: Record<string, number> = { alcazar: 10, catedral: 10, bellasartes: 8, italica: 8 };
+function lost(plan: DayPlan, date: string): number {
+  const kept = new Set(itemsOn(plan, date).map((it) => (it.kind === 'stop' ? it.poi : '')));
+  return plan.items.reduce((sum, it) => sum + (it.kind === 'stop' && !kept.has(it.poi) ? WEIGHT[it.poi] ?? 2 : 0), 0);
+}
+
+/** Reparte los planes entre las fechas para perder lo menos posible por cierres; a igualdad, el orden de siempre. */
+function bestOrder(ids: string[], dates: string[]): string[] {
+  const cost = ids.map((id) => dates.map((d) => lost(DAYS[id], d)));
+  let best = ids, bestCost = Infinity;
+  const walk = (left: number[], order: number[], sum: number) => {
+    if (sum >= bestCost) return;
+    if (!left.length) { best = order.map((k) => ids[k]); bestCost = sum; return; }
+    left.forEach((k) => walk(left.filter((x) => x !== k), [...order, k], sum + cost[k][order.length]));
+  };
+  walk(ids.map((_, k) => k), [], 0);
+  return best;
+}
+
+const stop = (time: string, poi: string): DayItem => ({ time, kind: 'stop', poi });
+const meal = (time: string, kind: MealKind): DayItem => ({ time, kind: 'meal', meal: kind, near: 'apt' });
+
+/** `arrival`: hora de llegada conocida (HH:MM). La entrada es a las 15:00: antes no se propone nada desde el apartamento. */
+export function resolveStay(apartment: Apartment, from: string, to: string, arrival?: string | null): StayDay[] {
+  const nights = Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 864e5);
+  if (!(nights >= 1 && nights <= MAX_DAYS)) return [];
+  const full = Array.from({ length: nights - 1 }, (_, i) => addDay(from, i + 1));
+  const ids = PLANS[Math.min(full.length, 6)] ?? [];
+  const order = bestOrder(ids, full.slice(0, 6));
+  const used = new Set<string>();
+
+  // Primera tarde: un paseo que no se repita en los días siguientes. Con una sola noche, lo más bonito al aire libre.
+  const [h, min] = (arrival || '15:00').split(':').map(Number);
+  const ready = Math.max(h * 60 + min, 15 * 60) + 45;
+  const evening = full.length === 0
+    ? [stop('16:15', 'santacruz'), stop('17:45', 'torreoro'), stop('18:45', 'triana'), meal('21:00', 'dinner')]
+    : [meal('17:15', 'coffee'), stop('18:00', full.length <= 2 ? 'setas' : full.length >= 6 || !canVisit('sierpes', from, '18:00') ? 'santacruz' : 'sierpes'), meal('21:00', 'dinner')];
+  const after = (it: DayItem) => { const [a, b] = it.time.split(':').map(Number); return a * 60 + b >= ready; };
+  const first: DayPlan = { id: 'arrival', ...STAY_PLAN.arrival, items: evening.filter((it) => after(it) && (it.kind !== 'stop' || canVisit(it.poi, from, it.time))) };
+
+  return [
+    { date: from, kind: 'arrival', day: resolveDay(apartment, first, used) },
+    ...full.map((date, i): StayDay => {
+      const plan: DayPlan = order[i]
+        ? { ...DAYS[order[i]], items: itemsOn(DAYS[order[i]], date), ...(isHoliday(date) ? { intro: STAY_PLAN.holiday } : {}) }
+        : { id: 'free', ...STAY_PLAN.free, items: [meal('10:00', 'breakfast'), meal('21:00', 'dinner')] };
+      return { date, kind: 'full', day: resolveDay(apartment, plan, used) };
+    }),
+    { date: to, kind: 'departure', day: resolveDay(apartment, { id: 'departure', ...STAY_PLAN.departure, items: [meal('09:00', 'breakfast')] }, used) },
+  ];
 }
 
 export function formatKm(m: number, lang: string) {

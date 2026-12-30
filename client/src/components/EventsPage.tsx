@@ -10,7 +10,7 @@ import Flamenco from './Flamenco';
 import LiveEventCard, { LiveEvent, TEXTS } from './LiveEventCard';
 import EventLinks from './EventLinks';
 import { getEventsForDate, getEventsForMonth, categoryColors } from '@/lib/eventsData';
-import { format, addDays, startOfDay, isSameDay, isToday } from 'date-fns';
+import { format, addDays, startOfDay, isSameDay, isToday, isValid, parseISO } from 'date-fns';
 import { es, enUS, fr, de, it, zhCN, pl, pt } from 'date-fns/locale';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -52,8 +52,13 @@ const VIEW_LABEL: Record<Language, { agenda: string; flamenco: string }> = {
 
 export default function EventsPage({ apartment, onBack, onHome, t, currentLanguage, onLanguageChange }: EventsPageProps) {
   const [view, setView] = useState<'agenda' | 'flamenco'>(() => (new URLSearchParams(window.location.search).get('tab') === 'flamenco' ? 'flamenco' : 'agenda'));
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
+  // ?dia=AAAA-MM-DD: enlace desde el plan de la estancia
+  const [linkedDay] = useState<Date | null>(() => {
+    const d = new URLSearchParams(window.location.search).get('dia');
+    return d && /^\d{4}-\d{2}-\d{2}$/.test(d) && isValid(parseISO(d)) ? parseISO(d) : null;
+  });
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(linkedDay ?? new Date());
+  const [currentMonth, setCurrentMonth] = useState<Date>(linkedDay ?? new Date());
   const [showCalendar, setShowCalendar] = useState(false);
   const [sortBy, setSortBy] = useState<'time' | 'distance'>('time');
   const [liveEvents, setLiveEvents] = useState<LiveEvent[]>([]);
@@ -63,7 +68,9 @@ export default function EventsPage({ apartment, onBack, onHome, t, currentLangua
   const origin = apartment === 'ibarra' ? '37.3889,-5.9885' : '37.3954,-5.9930';
 
   const stripDays = useMemo(() => {
-    const today = startOfDay(new Date());
+    const now = startOfDay(new Date());
+    // Si el día enlazado no cabe en las dos semanas que se ven, la tira empieza en él.
+    const today = linkedDay && (linkedDay < now || linkedDay > addDays(now, 13)) ? linkedDay : now;
     return Array.from({ length: 14 }, (_, i) => addDays(today, i));
   }, []);
 

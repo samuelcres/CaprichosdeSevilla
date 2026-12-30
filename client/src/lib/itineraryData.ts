@@ -213,13 +213,13 @@ export const DAYS: Record<string, DayPlan> = {
     id: 'essential',
     title: T('Lo imprescindible en un día', 'The essentials in one day', 'L’essentiel en une journée', 'Das Wichtigste an einem Tag', 'L’essenziale in un giorno', '一日精华游', 'Najważniejsze w jeden dzień', 'O essencial num dia'),
     intro: T('Catedral, Alcázar, Santa Cruz, Plaza de España y atardecer en el río.', 'Cathedral, Alcázar, Santa Cruz, Plaza de España and sunset by the river.', 'Cathédrale, Alcázar, Santa Cruz, Plaza de España et coucher de soleil sur le fleuve.', 'Kathedrale, Alcázar, Santa Cruz, Plaza de España und Sonnenuntergang am Fluss.', 'Cattedrale, Alcázar, Santa Cruz, Plaza de España e tramonto sul fiume.', '大教堂、王宫、圣十字街区、西班牙广场，以及河畔日落。', 'Katedra, Alcázar, Santa Cruz, Plaza de España i zachód słońca nad rzeką.', 'Catedral, Alcázar, Santa Cruz, Plaza de España e pôr do sol junto ao rio.'),
-    items: [m('09:00', 'breakfast', 'apt'), s('09:45', 'catedral'), s('11:30', 'alcazar'), m('14:00', 'lunch', 'santacruz'), s('15:30', 'santacruz'), m('16:30', 'coffee', 'murillo'), s('17:15', 'plazaespana'), s('19:00', 'torreoro'), s('19:45', 'triana'), m('21:00', 'dinner', 'triana')],
+    items: [m('09:00', 'breakfast', 'apt'), s('09:30', 'alcazar'), s('12:15', 'catedral'), m('14:00', 'lunch', 'santacruz'), s('15:30', 'santacruz'), m('16:30', 'coffee', 'murillo'), s('17:15', 'plazaespana'), s('19:00', 'torreoro'), s('19:45', 'triana'), m('21:00', 'dinner', 'triana')],
   },
   monumental: {
     id: 'monumental',
     title: T('El corazón monumental', 'The monumental heart', 'Le cœur monumental', 'Das monumentale Herz', 'Il cuore monumentale', '古迹核心区', 'Zabytkowe serce', 'O coração monumental'),
     intro: T('El Alcázar a primera hora, la Catedral y el barrio de Santa Cruz a tu ritmo.', 'The Alcázar first thing, then the Cathedral and Santa Cruz at your own pace.', 'L’Alcázar à l’ouverture, puis la Cathédrale et Santa Cruz à votre rythme.', 'Früh in den Alcázar, dann Kathedrale und Santa Cruz in deinem Tempo.', 'L’Alcázar di prima mattina, poi la Cattedrale e Santa Cruz con calma.', '一早参观王宫，再按自己的节奏游览大教堂和圣十字街区。', 'Z samego rana Alcázar, potem katedra i Santa Cruz we własnym tempie.', 'O Alcázar logo de manhã, depois a Catedral e Santa Cruz com calma.'),
-    items: [m('09:00', 'breakfast', 'apt'), s('09:30', 'alcazar'), s('12:15', 'archivo'), s('13:00', 'catedral'), m('14:45', 'lunch', 'catedral'), s('16:45', 'santacruz'), s('17:45', 'venerables'), m('18:45', 'coffee', 'venerables'), s('19:30', 'murillo'), m('21:00', 'dinner', 'apt')],
+    items: [m('09:00', 'breakfast', 'apt'), s('09:30', 'alcazar'), s('12:15', 'archivo'), s('13:00', 'catedral'), m('14:45', 'lunch', 'catedral'), s('16:45', 'santacruz'), m('17:45', 'coffee', 'santacruz'), s('18:30', 'murillo'), m('21:00', 'dinner', 'apt')],
   },
   river: {
     id: 'river',
@@ -231,19 +231,19 @@ export const DAYS: Record<string, DayPlan> = {
     id: 'palaces',
     title: T('Palacios, Judería y Las Setas', 'Palaces, Jewish quarter and Las Setas', 'Palais, Judería et Las Setas', 'Paläste, Judería und Las Setas', 'Palazzi, Judería e Las Setas', '宫殿、犹太街区与 Las Setas', 'Pałace, dzielnica żydowska i Las Setas', 'Palácios, judiaria e as Setas'),
     intro: T('Casas-palacio, el barrio de San Bartolomé y las vistas de Las Setas.', 'Palace-houses, the San Bartolomé quarter and the views from Las Setas.', 'Maisons-palais, le quartier de San Bartolomé et la vue depuis Las Setas.', 'Palasthäuser, das Viertel San Bartolomé und der Blick von Las Setas.', 'Case-palazzo, il quartiere di San Bartolomé e la vista da Las Setas.', '宅邸宫殿、San Bartolomé 街区，以及 Las Setas 的景色。', 'Pałace-domy, dzielnica San Bartolomé i widoki z Las Setas.', 'Casas-palácio, o bairro de San Bartolomé e as vistas das Setas.'),
-    items: [m('09:00', 'breakfast', 'apt'), s('10:00', 'salvador'), s('11:00', 'pilatos'), s('12:30', 'sanbartolome'), m('14:00', 'lunch', 'alfalfa'), s('16:30', 'duenas'), m('17:45', 'coffee', 'duenas'), s('18:45', 'setas'), m('21:00', 'dinner', 'setas')],
+    items: [m('09:00', 'breakfast', 'apt'), s('10:15', 'salvador'), s('11:00', 'pilatos'), s('12:30', 'sanbartolome'), m('14:00', 'lunch', 'alfalfa'), s('16:30', 'duenas'), m('17:45', 'coffee', 'duenas'), s('18:45', 'setas'), m('21:00', 'dinner', 'setas')],
   },
   north: {
     id: 'north',
     title: T('Arte, San Lorenzo y la Macarena', 'Art, San Lorenzo and La Macarena', 'Art, San Lorenzo et la Macarena', 'Kunst, San Lorenzo und La Macarena', 'Arte, San Lorenzo e la Macarena', '艺术、圣洛伦索与 Macarena', 'Sztuka, San Lorenzo i La Macarena', 'Arte, San Lorenzo e a Macarena'),
     intro: T('El museo de pintura, los barrios del norte y la Alameda de noche.', 'The painting museum, the northern neighbourhoods and the Alameda at night.', 'Le musée de peinture, les quartiers du nord et l’Alameda le soir.', 'Das Gemäldemuseum, die nördlichen Viertel und die Alameda am Abend.', 'Il museo di pittura, i quartieri del nord e l’Alameda di sera.', '绘画博物馆、北部街区和夜晚的林荫广场。', 'Muzeum malarstwa, północne dzielnice i Alameda nocą.', 'O museu de pintura, os bairros do norte e a Alameda à noite.'),
-    items: [m('09:30', 'breakfast', 'apt'), s('10:15', 'bellasartes'), s('12:30', 'sanlorenzo'), m('13:45', 'lunch', 'alameda'), s('16:30', 'macarena'), m('18:00', 'coffee', 'macarena'), s('19:00', 'alameda'), m('21:00', 'dinner', 'alameda')],
+    items: [m('09:30', 'breakfast', 'apt'), s('10:15', 'bellasartes'), s('12:30', 'sanlorenzo'), m('13:45', 'lunch', 'alameda'), s('17:00', 'macarena'), m('18:15', 'coffee', 'macarena'), s('19:00', 'alameda'), m('21:00', 'dinner', 'alameda')],
   },
   triana: {
     id: 'triana',
     title: T('Triana a fondo y el río', 'Triana in depth and the river', 'Triana en profondeur et le fleuve', 'Triana ausführlich und der Fluss', 'Triana a fondo e il fiume', '深度游 Triana 与河上风光', 'Triana dogłębnie i rzeka', 'Triana a fundo e o rio'),
     intro: T('Mercado, cerámica y Santa Ana; por la tarde, barco y flamenco.', 'Market, ceramics and Santa Ana; in the afternoon, a boat trip and flamenco.', 'Marché, céramique et Santa Ana ; l’après-midi, bateau et flamenco.', 'Markt, Keramik und Santa Ana; nachmittags Bootsfahrt und Flamenco.', 'Mercato, ceramica e Santa Ana; il pomeriggio, barca e flamenco.', '市场、陶瓷和圣安娜教堂；下午乘船游河，再看弗拉门戈。', 'Targ, ceramika i Santa Ana; po południu rejs statkiem i flamenco.', 'Mercado, cerâmica e Santa Ana; à tarde, passeio de barco e flamenco.'),
-    items: [m('09:30', 'breakfast', 'apt'), s('10:30', 'mercadotriana'), s('11:15', 'sanjorge'), s('12:15', 'ceramica'), s('13:30', 'santaana'), m('14:15', 'lunch', 'santaana'), s('16:30', 'barco'), m('18:00', 'coffee', 'barco'), s('19:00', 'flamenco'), m('21:30', 'dinner', 'flamenco')],
+    items: [m('09:30', 'breakfast', 'apt'), s('10:30', 'mercadotriana'), s('11:30', 'ceramica'), s('12:45', 'santaana'), m('14:00', 'lunch', 'santaana'), s('16:30', 'barco'), m('18:00', 'coffee', 'barco'), s('19:00', 'flamenco'), m('21:30', 'dinner', 'flamenco')],
   },
   italica: {
     id: 'italica',
@@ -251,6 +251,12 @@ export const DAYS: Record<string, DayPlan> = {
     intro: T('Media mañana en la ciudad romana (autobús) y tarde de compras y tapas.', 'A morning at the Roman city (by bus), then shopping and tapas.', 'Une matinée dans la cité romaine (en bus), puis shopping et tapas.', 'Vormittags in die Römerstadt (mit dem Bus), danach Einkaufen und Tapas.', 'Mattinata nella città romana (in autobus), poi shopping e tapas.', '上午乘巴士去罗马古城，下午购物、吃 tapas。', 'Poranek w rzymskim mieście (autobusem), potem zakupy i tapas.', 'Uma manhã na cidade romana (de ônibus), depois compras e tapas.'),
     items: [m('08:30', 'breakfast', 'apt'), s('09:15', 'plazaarmas'), s('10:00', 'italica', 'bus'), s('13:15', 'plazaarmas', 'bus'), m('14:15', 'lunch', 'sierpes'), s('16:45', 'sierpes'), m('18:30', 'coffee', 'sierpes'), s('19:30', 'alfalfa'), m('21:00', 'dinner', 'alfalfa')],
   },
+};
+
+/** Los domingos la Catedral abre a las 14:30: esos días va por la tarde. */
+export const SUNDAY_ITEMS: Record<string, DayItem[]> = {
+  essential: [m('09:00', 'breakfast', 'apt'), s('09:30', 'alcazar'), s('12:15', 'santacruz'), m('13:30', 'lunch', 'santacruz'), s('14:45', 'catedral'), m('16:30', 'coffee', 'murillo'), s('17:15', 'plazaespana'), s('19:00', 'torreoro'), s('19:45', 'triana'), m('21:00', 'dinner', 'triana')],
+  monumental: [m('09:00', 'breakfast', 'apt'), s('09:30', 'alcazar'), s('12:15', 'archivo'), m('13:30', 'lunch', 'catedral'), s('15:00', 'catedral'), s('16:45', 'santacruz'), m('17:45', 'coffee', 'santacruz'), s('18:30', 'murillo'), m('21:00', 'dinner', 'apt')],
 };
 
 // Plan por número de días: cada día ocupa una zona distinta para no repetir caminatas.

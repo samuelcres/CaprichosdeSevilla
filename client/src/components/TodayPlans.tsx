@@ -32,7 +32,7 @@ function useSevilleDate(): string {
 }
 
 /** Agenda de un día (la misma que la sección Eventos); null mientras carga o si no hay fecha. */
-function useDayEvents(date: string | null, lang: Language, apartment: Apartment): LiveEvent[] | null {
+export function useDayEvents(date: string | null, lang: Language, apartment: Apartment): LiveEvent[] | null {
   const [events, setEvents] = useState<LiveEvent[] | null>(null);
   useEffect(() => {
     setEvents(null);
@@ -49,7 +49,7 @@ function useDayEvents(date: string | null, lang: Language, apartment: Apartment)
 
 const toDate = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 /** Fiestas y grandes citas de la ciudad, que no vienen en la agenda. */
-const cityEventsOn = (iso: string) => getEventsForDate(toDate(iso));
+export const cityEventsOn = (iso: string) => getEventsForDate(toDate(iso));
 const nextDay = (iso: string) => new Date(Date.parse(`${iso}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
 
 /** De más temprano a más tarde; los que no tienen hora, al final. */

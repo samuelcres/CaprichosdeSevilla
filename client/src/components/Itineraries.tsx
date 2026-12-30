@@ -1,10 +1,14 @@
 // «Itinerarios» (pestaña de Comer y visitar): planes de 1 a 6 días con salida y vuelta
 // al apartamento, mapa del recorrido y dónde comer en cada momento.
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { Clock, Footprints, Headphones, Home, Map as MapIcon, Navigation, Bus, Info, UtensilsCrossed, LocateFixed, Loader2, ChevronDown } from 'lucide-react';
 import type { Apartment, Language } from '@/lib/i18n';
 import { ITINERARY_UI, mealForTime, type MealKind } from '@/lib/itineraryData';
+import StayEvents from '@/components/StayEvents';
+import { STAY_PLAN_UI } from '@/lib/stayPlanContent';
+import { shortDay, useStayPlan } from '@/lib/useStayPlan';
+import { madridNow } from '@/lib/digitalKey';
 import { formatKm, nearestRestaurants, resolvePlan, restaurantCoords, walkMins, type LatLng, type ResolvedItem, type Segment } from '@/lib/itineraryPlanner';
 import { restaurantText, type Restaurant } from '@/lib/restaurantData';
 import { APARTMENT_COORDS, defaultAudioLang, guideById } from '@/lib/audioguiasContent';
@@ -174,10 +178,27 @@ function EatNow({ apartment, lang }: { apartment: Apartment; lang: Language }) {
 export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment: Apartment; lang: Language; onSeeVisit?: (visitId: string) => void }) {
   const ui = ITINERARY_UI[lang] ?? ITINERARY_UI.en;
   const [days, setDays] = useState<number>(readDays);
-  const [dayIdx, setDayIdx] = useState(0);
+  const stay = useStayPlan(apartment);
+  const su = STAY_PLAN_UI[lang] ?? STAY_PLAN_UI.en;
+  const [byStay, setByStay] = useState(stay.length > 0);
+  // Día del enlace (?dia=), hoy si la estancia ya ha empezado o, si no, el primero.
+  const [dayIdx, setDayIdx] = useState(() => {
+    const linked = new URLSearchParams(window.location.search).get('dia');
+    const today = madridNow().slice(0, 10);
+    return Math.max(0, stay.findIndex((d) => d.date === linked), linked ? 0 : stay.findIndex((d) => d.date === today));
+  });
   const [showMap, setShowMap] = useState(false);
-  const plan = useMemo(() => (days ? resolvePlan(apartment, days) : []), [apartment, days]);
+  const plan = useMemo(() => (byStay ? stay.map((d) => d.day) : days ? resolvePlan(apartment, days) : []), [apartment, days, byStay, stay]);
   const day = plan[Math.min(dayIdx, plan.length - 1)];
+  const stayDay = byStay ? stay[Math.min(dayIdx, stay.length - 1)] : undefined;
+  // Desde «Planifica tu llegada» (?dia=) se baja directamente al plan, que queda debajo de otras tarjetas.
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!stay.length || !new URLSearchParams(window.location.search).has('dia')) return;
+    const t = window.setTimeout(() => top.current?.scrollIntoView({ block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, []);
+  const switchMode = (dated: boolean) => { setByStay(dated); setDayIdx(0); setShowMap(false); };
 
   const choose = (n: number) => {
     setDays(n); setDayIdx(0); setShowMap(false);
@@ -186,10 +207,16 @@ export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment
 
   let stopN = 0;
   return (
-    <div className="space-y-4" data-testid="itineraries">
+    <div ref={top} className="space-y-4 scroll-mt-24" data-testid="itineraries">
       <div className="rounded-2xl bg-white/95 dark:bg-card border border-border p-4 shadow-sm">
-        <h2 className="text-xl font-bold leading-tight">{ui.title}</h2>
-        <p className="text-sm text-muted-foreground mt-1">{ui.intro}</p>
+        <h2 className="text-xl font-bold leading-tight">{byStay ? su.title : ui.title}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{byStay ? su.intro : ui.intro}</p>
+        {stay.length > 0 && (
+          <button type="button" onClick={() => switchMode(!byStay)} className="mt-1 min-h-10 text-sm font-semibold text-primary underline underline-offset-2" data-testid="itinerary-mode">
+            {byStay ? su.otherDays : su.myDates}
+          </button>
+        )}
+        {!byStay && <>
         <p className="mt-3 text-sm font-semibold" id="itinerary-days-label">{ui.howMany}</p>
         <div className="mt-2 grid grid-cols-6 gap-1.5" role="radiogroup" aria-labelledby="itinerary-days-label">
           {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -207,6 +234,7 @@ export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment
             </button>
           ))}
         </div>
+        </>}
       </div>
 
       {day && (
@@ -217,7 +245,7 @@ export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment
                 <button key={k} type="button" role="tab" aria-selected={k === dayIdx} onClick={() => { setDayIdx(k); setShowMap(false); }}
                   className={`shrink-0 rounded-full px-4 h-9 text-sm font-semibold border ${k === dayIdx ? 'bg-primary text-primary-foreground border-primary' : 'bg-white dark:bg-card border-border'}`}
                   data-testid={`itinerary-day-${k + 1}`}>
-                  {ui.day(k + 1)}
+                  {byStay ? shortDay(stay[k].date, lang) : ui.day(k + 1)}
                 </button>
               ))}
             </div>
@@ -225,14 +253,18 @@ export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment
 
           <section className="rounded-2xl bg-white/95 dark:bg-card border border-border p-4 shadow-sm space-y-3" aria-labelledby="itinerary-day-title">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">{ui.day(dayIdx + 1)} · {ui.days(days)}</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">{stayDay ? shortDay(stayDay.date, lang, true) : `${ui.day(dayIdx + 1)} · ${ui.days(days)}`}</p>
               <h3 id="itinerary-day-title" className="text-lg font-bold leading-tight">{day.plan.title[lang] ?? day.plan.title.es}</h3>
               <p className="text-sm text-muted-foreground">{day.plan.intro[lang] ?? day.plan.intro.es}</p>
-              <p className="mt-1 text-xs font-semibold inline-flex items-center gap-1" data-testid="itinerary-total">
+              {day.items.length > 0 && <p className="mt-1 text-xs font-semibold inline-flex items-center gap-1" data-testid="itinerary-total">
                 <Footprints className="w-3.5 h-3.5" aria-hidden="true" />{ui.total} {formatKm(day.walkMetres, lang)} · ≈ {Math.round(day.walkMinutes / 5) * 5} min{day.hasBus ? ` + 🚌` : ''}
-              </p>
+              </p>}
+              {stayDay && day.items.length === 0 && <p className="mt-1 text-sm font-semibold">{su.late}</p>}
             </div>
 
+            {stayDay && stayDay.kind !== 'departure' && <StayEvents date={stayDay.date} apartment={apartment} lang={lang} />}
+
+            {day.items.length > 0 && <>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setShowMap((v) => !v)} aria-expanded={showMap} className="inline-flex items-center gap-1.5 rounded-xl border border-primary/40 px-3 h-10 text-sm font-semibold text-primary" data-testid="itinerary-map-toggle">
                 <MapIcon className="w-4 h-4" aria-hidden="true" />{showMap ? ui.hideMap : ui.mapRoute}
@@ -267,6 +299,7 @@ export default function Itineraries({ apartment, lang, onSeeVisit }: { apartment
               </li>
             </ol>
             <p className="text-xs text-muted-foreground flex gap-1"><Info className="w-3.5 h-3.5 shrink-0 mt-px" aria-hidden="true" />{ui.orientative}</p>
+            </>}
           </section>
         </>
       )}

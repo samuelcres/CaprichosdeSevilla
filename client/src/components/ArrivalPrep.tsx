@@ -9,7 +9,10 @@ import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalon
 import type { Apartment, Language } from '@/lib/i18n';
 import { visitDetails } from '@/lib/visitData';
 import { arrivalTimeOnFile, knownArrival } from '@/lib/arrivalTime';
-import { checkinOpened, clearCheckinOpened, markCheckinOpened, onlineCheckinUrl } from '@/lib/reservation';
+import { checkinOpened, clearCheckinOpened, markCheckinOpened, onlineCheckinUrl, toursAllowed } from '@/lib/reservation';
+import { STAY_PLAN_UI, tourUrl } from '@/lib/stayPlanContent';
+import { useStayPlan } from '@/lib/useStayPlan';
+import { StayPreview } from './StayEvents';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 
@@ -37,6 +40,9 @@ interface Props {
 export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChange }: Props) {
   const A = ARRIVAL[lang] || ARRIVAL.en;
   const [, setLocation] = useLocation();
+  const S = STAY_PLAN_UI[lang] || STAY_PLAN_UI.en;
+  const stay = useStayPlan(apartment);
+  const [tours] = useState(() => toursAllowed());
   // La llave digital ya está en el móvil: Kross da por hecho el check-in online.
   const [confirmed] = useState(registrationConfirmed);
   // La hora de llegada ya está en la reserva: no hay que volver a pedírsela.
@@ -138,9 +144,30 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
             <a href={visitUrl('alcazar')} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="link-book-alcazar">{A.visitAlcazar}<ExternalLink className="w-4 h-4" /></a>
             <a href={visitUrl('catedral')} target="_blank" rel="noopener noreferrer" className={linkBtn} data-testid="link-book-catedral">{A.visitCathedral}<ExternalLink className="w-4 h-4" /></a>
             <button type="button" onClick={() => go('/tourism?tab=visits')} className="w-full inline-flex items-center justify-center gap-1 text-sm font-semibold text-primary py-1" data-testid="button-all-visits">{I.cta}<ChevronRight className="w-4 h-4" /></button>
+            {tours && (
+              <div className="border-t border-border pt-3" data-testid="arrival-tours">
+                <p className="text-sm font-semibold">{S.toursTitle}</p>
+                <div className="divide-y divide-border">
+                  {(['tour', 'flamenco', 'boat'] as const).map((k) => (
+                    <a key={k} href={tourUrl(k, lang)} target="_blank" rel="noopener noreferrer sponsored" className="flex items-center justify-between gap-2 min-h-12 py-2 text-sm font-semibold text-primary" data-testid={`link-tour-${k}`}>
+                      {S[k]}<ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+                <p className="text-[11px] text-muted-foreground">{S.toursNote}</p>
+              </div>
+            )}
           </>
         );
       case 'itinerary':
+        if (stay.length) {
+          return (
+            <>
+              <StayPreview stay={stay} apartment={apartment} lang={lang} onDay={(d) => go(`/tourism?tab=itinerary&dia=${d}`)} />
+              <button type="button" onClick={() => go(`/tourism?tab=itinerary&dia=${stay[0].date}`)} className={linkBtn} data-testid="button-itineraries">{S.stepCta}<ChevronRight className="w-4 h-4" /></button>
+            </>
+          );
+        }
         return <button type="button" onClick={() => go('/tourism?tab=itinerary')} className={linkBtn} data-testid="button-itineraries">{I.cta}<ChevronRight className="w-4 h-4" /></button>;
       case 'route':
         return <button type="button" onClick={() => go('/transport')} className={linkBtn}>{I.cta}<ChevronRight className="w-4 h-4" /></button>;
@@ -188,7 +215,7 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
 
         <ol className="space-y-3" data-testid="arrival-steps">
           {ORDER.map((id, i) => {
-            const I = A.items[id];
+            const I = id === 'itinerary' && stay.length ? { title: S.stepTitle, text: S.stepText } : A.items[id];
             const isDone = done.includes(id);
             const isOpen = open === id;
             return (
