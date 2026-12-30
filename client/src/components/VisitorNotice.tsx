@@ -1,5 +1,8 @@
 // Quien abre la guía sin una reserva en curso: se le dice que no está personalizada y se le lleva a la web oficial para reservar.
-import { CalendarHeart } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CalendarHeart, ChevronRight } from 'lucide-react';
+import HostCharacter from '@/components/HostCharacter';
+import VisitorPitch, { PITCH, markPitchSeen, pitchSeen } from '@/components/VisitorPitch';
 import { isGuest, reserveUrl } from '@/lib/guestAccess';
 import { GUEST_ONLY } from '@/components/GuestOnly';
 import type { Language } from '@/lib/i18n';
@@ -17,8 +20,21 @@ export const VISITOR: Record<Language, Texts> = {
   pt: { title: 'Guia não personalizado', text: 'Guia personalizado após a reserva.', locked: 'Só para hóspedes', events: 'Agenda de Sevilha' },
 };
 
+/** Vuelve a abrir la presentación de Rocío (botón de la ayuda). */
+const OPEN_PITCH = 'cs:visitor-pitch';
+export const openPitch = () => window.dispatchEvent(new Event(OPEN_PITCH));
+
 /** `bar`: versión de una línea, bajo la cabecera de cada sección. */
 export default function VisitorNotice({ lang, bar = false }: { lang: Language; bar?: boolean }) {
+  const [pitch, setPitch] = useState(false);
+  useEffect(() => {
+    if (bar || isGuest()) return;
+    const show = () => setPitch(true);
+    window.addEventListener(OPEN_PITCH, show);
+    // La primera vez, Rocío lo cuenta sin que haya que pulsar nada.
+    const id = pitchSeen() ? 0 : window.setTimeout(() => { markPitchSeen(); show(); }, 700);
+    return () => { window.removeEventListener(OPEN_PITCH, show); window.clearTimeout(id); };
+  }, [bar]);
   if (isGuest()) return null;
   const V = VISITOR[lang] || VISITOR.en;
   const button = (
@@ -35,12 +51,17 @@ export default function VisitorNotice({ lang, bar = false }: { lang: Language; b
     );
   }
   return (
-    <section className="rounded-2xl bg-white dark:bg-card border-2 border-primary/40 shadow-sm px-3 py-2 flex items-center gap-3" data-testid="visitor-notice">
-      <div className="flex-1 min-w-0">
-        <p className="font-bold text-sm sm:text-base text-foreground leading-tight">{V.title}</p>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-snug">{V.text}</p>
-      </div>
+    <section className="rounded-2xl bg-white dark:bg-card border-2 border-primary/40 shadow-sm pl-1.5 pr-3 py-1.5 flex items-center gap-2" data-testid="visitor-notice">
+      <button type="button" onClick={() => setPitch(true)} className="flex-1 min-w-0 flex items-center gap-1.5 text-left" data-testid="button-pitch">
+        <HostCharacter className="w-11 h-14 shrink-0" />
+        <span className="min-w-0">
+          <span className="block font-bold text-sm sm:text-base text-foreground leading-tight">{V.title}</span>
+          <span className="block text-xs sm:text-sm text-muted-foreground leading-snug">{V.text}</span>
+          <span className="flex items-center text-sm font-semibold text-primary leading-tight">{(PITCH[lang] || PITCH.en).more}<ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" /></span>
+        </span>
+      </button>
       {button}
+      <VisitorPitch open={pitch} onOpenChange={setPitch} lang={lang} />
     </section>
   );
 }
