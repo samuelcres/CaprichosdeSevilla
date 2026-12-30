@@ -6,6 +6,7 @@ import { BookOpen } from 'lucide-react';
 import GuideDialog from '@/components/GuideDialog';
 import VisitorNotice from '@/components/VisitorNotice';
 import BrandLogo from '@/components/BrandLogo';
+import { GUIDE_TITLE } from '@/lib/guideTitle';
 import ibarraPhotoUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoPhotoUrl from '@assets/FotoQuevedo_1759702831586.webp';
 import sevilleBgUrl from '@assets/plaza-espana-bg.webp';
@@ -97,13 +98,15 @@ export default function ApartmentSelector({
 
       <div className="relative z-10 flex-1 min-h-0 flex flex-col items-center sm:justify-center p-3 sm:p-4">
         <div className="w-full max-w-2xl flex-1 min-h-0 flex flex-col gap-3 sm:flex-none sm:block sm:space-y-8">
-          <div className="text-center space-y-2 sm:space-y-6 shrink-0">
-            <div className="mx-auto w-fit rounded-2xl bg-white/80 dark:bg-card/80 backdrop-blur-sm px-3 py-2 sm:px-4 sm:py-3">
-              <BrandLogo variant="full" className="h-24 sm:h-36 md:h-44 mx-auto object-contain" />
+          <div className="text-center space-y-2 max-sm:[@media(max-height:700px)]:space-y-1 sm:space-y-6 shrink-0">
+            <div className="max-sm:[@media(max-height:620px)]:hidden mx-auto w-fit rounded-2xl bg-white/80 dark:bg-card/80 backdrop-blur-sm px-3 py-2 sm:px-4 sm:py-3">
+              <BrandLogo variant="full" className="h-24 max-sm:[@media(max-height:700px)]:h-12 sm:h-36 md:h-44 mx-auto object-contain" />
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-tight">
-              {title}
+              <span className="block text-lg sm:text-2xl">{GUIDE_TITLE[currentLanguage] || GUIDE_TITLE.en} </span>
+              Caprichos de Sevilla
             </h1>
+            <p className="text-sm sm:text-lg text-foreground">{title}</p>
           </div>
           <VisitorNotice lang={currentLanguage} />
 

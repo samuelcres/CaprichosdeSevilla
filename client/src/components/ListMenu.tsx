@@ -4,6 +4,7 @@ import type { Chapter } from '@/components/ScrollMenu';
 import { VISITOR } from '@/components/VisitorNotice';
 import { isGuest } from '@/lib/guestAccess';
 import { GUEST_FOOD, GUEST_WALKS, guestAudience } from '@/lib/guests';
+import { GUIDE_TITLE } from '@/lib/guideTitle';
 import type { Apartment, Language } from '@/lib/i18n';
 
 type Subtitles = Record<string, string> & { welcome: string; wifiIbarra: string };
@@ -70,12 +71,15 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
 
   return (
     <div className="flex-1 flex flex-col gap-2 sm:block sm:space-y-5" data-testid="menu-list">
-      <div className="relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden grow-[2] basis-[4.25rem] [@media(min-height:621px)_and_(max-height:700px)]:basis-11 [@media(max-height:620px)]:basis-10 max-h-36 sm:max-h-none sm:h-80 flex flex-col justify-end">
+      <div className="relative -mx-3 -mt-3 sm:mx-0 sm:mt-0 sm:rounded-3xl overflow-hidden grow-[2] basis-[4.25rem] [@media(min-height:621px)_and_(max-height:700px)]:basis-11 [@media(max-height:620px)]:basis-10 min-h-fit max-h-36 sm:max-h-none sm:h-80 flex flex-col justify-end">
         <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'left 25%' }} />
-        <div className="relative px-4 py-2.5 [@media(min-height:621px)_and_(max-height:700px)]:py-1.5 sm:p-6 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
+        <div className="relative px-4 py-2.5 max-sm:[@media(max-height:780px)]:py-1 sm:p-6 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
           <div className="absolute inset-x-0 bottom-0 -top-4" style={TEXT_SHADE} />
-          <p className="relative text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(min-height:621px)_and_(max-height:700px)]:hidden">{greeting || (guest ? T.welcome : V.title)}</p>
-          <h1 className="relative text-[1.6rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
+          {guest && <p className="relative text-xs sm:text-sm font-semibold uppercase tracking-widest max-sm:[@media(max-height:780px)]:leading-tight max-sm:[@media(max-height:700px)]:hidden">{greeting || T.welcome}</p>}
+          <h1 className="relative text-[1.6rem] max-sm:[@media(max-height:780px)]:text-[1.35rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>
+            <span className="block text-[1.05rem] max-sm:[@media(max-height:780px)]:text-[15px] max-sm:[@media(max-height:780px)]:leading-tight sm:text-2xl">{GUIDE_TITLE[lang] || GUIDE_TITLE.en} </span>
+            {apartmentName}
+          </h1>
         </div>
       </div>
 

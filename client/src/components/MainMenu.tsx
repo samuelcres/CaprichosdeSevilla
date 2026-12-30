@@ -18,6 +18,7 @@ import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { Headphones, ClipboardCheck } from 'lucide-react';
 import VisitorNotice from '@/components/VisitorNotice';
+import { GUIDE_TITLE } from '@/lib/guideTitle';
 import { isGuest } from '@/lib/guestAccess';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
 import { isDepartureEve, stayPhase } from '@/components/Extras';
@@ -383,7 +384,10 @@ function HomeTop({ apartment, apartmentName, lang, onAudioguides, onToday }: {
   return (
     <div className="menu-top shrink-0 space-y-2" data-tour="tools">
       <div className="text-center">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">{apartmentName}</h1>
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight">
+          <span className="block text-base sm:text-lg">{GUIDE_TITLE[lang] || GUIDE_TITLE.en} </span>
+          {apartmentName}
+        </h1>
         {greeting && <p className="text-sm text-muted-foreground">{greeting}</p>}
       </div>
       <HomeShortcuts apartment={apartment} lang={lang} onGo={onToday} />
