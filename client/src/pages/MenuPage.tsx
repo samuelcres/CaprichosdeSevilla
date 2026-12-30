@@ -1,3 +1,4 @@
+import { TRANSPORT_TITLE } from '@/components/ListMenu';
 import { useApp } from '@/context/AppContext';
 import { useLocation } from 'wouter';
 import MainMenu, { getMenuIcons } from '@/components/MainMenu';
@@ -20,7 +21,7 @@ export default function MenuPage() {
   const icons = getMenuIcons();
 
   const options = [
-    { id: 'transport', icon: icons.transport, title: t.menu.transport },
+    { id: 'transport', icon: icons.transport, title: TRANSPORT_TITLE[language] ?? t.menu.transport },
     { id: 'checkin', icon: icons.checkin, title: t.menu.checkin },
     { id: 'wifi', icon: icons.wifi, title: t.menu.wifi },
     { id: 'tourism', icon: icons.tourism, title: t.menu.tourism },

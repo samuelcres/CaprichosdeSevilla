@@ -82,6 +82,26 @@ function WalkDetails({ walk, apartment, lang }: { walk: Walk; apartment: Apartme
   );
 }
 
+/** Aviso en Llegada y Salida: durante la estancia hay paseos, también para familias. */
+export function WalksTeaser({ lang, onOpen }: { lang: Language; onOpen: () => void }) {
+  const ui = WALK_UI[lang] ?? WALK_UI.en;
+  return (
+    <button type="button" onClick={onOpen} className="w-full rounded-2xl bg-white border border-border shadow-sm p-3 flex items-center gap-3 text-left" data-testid="walks-teaser">
+      <img src={guideById('03').photoSmall} alt="" loading="lazy" className="w-16 h-16 rounded-xl object-cover shrink-0" />
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold leading-tight">{ui.title}</span>
+        <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-primary">
+          {AUDIENCES.map((a) => {
+            const Icon = AUDIENCE_ICON[a];
+            return <span key={a} className="inline-flex items-center gap-1"><Icon className="w-3.5 h-3.5" aria-hidden="true" />{ui[a]}</span>;
+          })}
+        </span>
+      </span>
+      <ChevronRight className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+    </button>
+  );
+}
+
 export default function WalkRoutes({ apartment, lang }: { apartment: Apartment; lang: Language }) {
   const ui = WALK_UI[lang] ?? WALK_UI.en;
   const [, setLocation] = useLocation();
