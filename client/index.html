@@ -3,6 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Reparación automática: si no carga el código de la web (copia defectuosa guardada en el móvil o
+      // versión nueva publicándose), quita las copias malas y vuelve a cargar. Como mucho 4 veces por minuto.
+      (function () {
+        var KEY = 'cs_repair', busy = false;
+        function repair() {
+          if (busy || navigator.onLine === false) return;
+          var now = Date.now(), tries = [];
+          try { tries = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return now - t < 60000; }); } catch (e) { return; }
+          if (tries.length >= 4) return;
+          busy = true;
+          tries.push(now);
+          try { sessionStorage.setItem(KEY, JSON.stringify(tries)); } catch (e) { return; }
+          var clean = !window.caches ? Promise.resolve() : caches.keys().then(function (names) {
+            return Promise.all(names.map(function (n) {
+              return caches.open(n).then(function (c) {
+                return c.keys().then(function (reqs) {
+                  return Promise.all(reqs.map(function (r) {
+                    if (new URL(r.url).pathname === '/') return;
+                    return c.match(r, { ignoreVary: true }).then(function (res) {
+                      if (res && (res.headers.get('content-type') || '').indexOf('text/html') >= 0) return c.delete(r, { ignoreVary: true });
+                    });
+                  }));
+                });
+              });
+            }));
+          });
+          clean.catch(function () {}).then(function () {
+            setTimeout(function () { location.reload(); }, (tries.length - 1) * 5000);
+          });
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target, u = t && (t.src || t.href);
+          if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK') && u && u.indexOf(location.origin + '/assets/') === 0) repair();
+        }, true);
+        window.addEventListener('vite:preloadError', repair);
+      })();
+    </script>
     <title>Caprichos de Sevilla - Guía Virtual</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
