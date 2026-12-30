@@ -7,14 +7,14 @@ import type { Language } from '@/lib/i18n';
 interface Texts { title: string; text: string; locked: string; events: string }
 
 export const VISITOR: Record<Language, Texts> = {
-  es: { title: 'Guía sin personalizar', text: 'No hay ninguna reserva activa. Al reservar, tendrás la guía hecha a tu medida.', locked: 'Solo para huéspedes', events: 'Agenda de Sevilla' },
-  en: { title: 'Guide not personalised', text: 'There’s no active booking. Book with us and the guide will be tailored to you.', locked: 'Guests only', events: 'What’s on in Seville' },
-  fr: { title: 'Guide non personnalisé', text: 'Aucune réservation active. En réservant, vous aurez un guide adapté à votre séjour.', locked: 'Réservé aux voyageurs', events: 'L’agenda de Séville' },
-  de: { title: 'Guide nicht personalisiert', text: 'Keine aktive Buchung. Nach der Buchung ist der Guide auf Sie zugeschnitten.', locked: 'Nur für Gäste', events: 'Veranstaltungen in Sevilla' },
-  it: { title: 'Guida non personalizzata', text: 'Nessuna prenotazione attiva. Prenotando avrai la guida su misura per te.', locked: 'Solo per gli ospiti', events: 'Eventi a Siviglia' },
-  zh: { title: '未个性化的指南', text: '目前没有有效预订。预订后，您将获得专属定制的指南。', locked: '仅限住客', events: '塞维利亚活动' },
-  pl: { title: 'Przewodnik ogólny', text: 'Nie jest spersonalizowany, bo nie ma aktywnej rezerwacji. Po rezerwacji dopasujemy go do Ciebie.', locked: 'Tylko dla gości', events: 'Wydarzenia w Sewilli' },
-  pt: { title: 'Guia não personalizado', text: 'Não há nenhuma reserva ativa. Ao reservar, terá o guia feito à sua medida.', locked: 'Só para hóspedes', events: 'Agenda de Sevilha' },
+  es: { title: 'Guía sin personalizar', text: 'Guía personalizada tras reservar.', locked: 'Solo para huéspedes', events: 'Agenda de Sevilla' },
+  en: { title: 'Guide not personalised', text: 'Personalised guide once you book.', locked: 'Guests only', events: 'What’s on in Seville' },
+  fr: { title: 'Guide non personnalisé', text: 'Guide personnalisé après réservation.', locked: 'Réservé aux voyageurs', events: 'L’agenda de Séville' },
+  de: { title: 'Guide nicht personalisiert', text: 'Personalisierter Guide nach der Buchung.', locked: 'Nur für Gäste', events: 'Veranstaltungen in Sevilla' },
+  it: { title: 'Guida non personalizzata', text: 'Guida personalizzata dopo la prenotazione.', locked: 'Solo per gli ospiti', events: 'Eventi a Siviglia' },
+  zh: { title: '未个性化的指南', text: '预订后即可获得个性化指南。', locked: '仅限住客', events: '塞维利亚活动' },
+  pl: { title: 'Przewodnik ogólny', text: 'Spersonalizowany przewodnik po rezerwacji.', locked: 'Tylko dla gości', events: 'Wydarzenia w Sewilli' },
+  pt: { title: 'Guia não personalizado', text: 'Guia personalizado após a reserva.', locked: 'Só para hóspedes', events: 'Agenda de Sevilha' },
 };
 
 /** `bar`: versión de una línea, bajo la cabecera de cada sección. */
