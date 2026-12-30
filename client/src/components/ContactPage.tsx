@@ -5,6 +5,7 @@ import FeedbackCard from './FeedbackCard';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import InvoiceCard from './InvoiceCard';
 import { useEffect } from 'react';
+import { isGuest } from '@/lib/guestAccess';
 import { hostWhatsAppLink } from '@/lib/whatsapp';
 import { HOST_EMAIL } from '@/lib/feedbackContent';
 import { Mail, Phone } from 'lucide-react';
@@ -104,7 +105,8 @@ export default function ContactPage({ apartment, onBack, onHome, t, currentLangu
 
         <HealthSection apartment={apartment} lang={currentLanguage} />
 
-        <InvoiceCard apartment={apartment} lang={currentLanguage} />
+        {/* La factura, solo con el enlace personal de una reserva. */}
+        {isGuest() && <InvoiceCard apartment={apartment} lang={currentLanguage} />}
 
         <FeedbackCard apartment={apartment} lang={currentLanguage} />
 

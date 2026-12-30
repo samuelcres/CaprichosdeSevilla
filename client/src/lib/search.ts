@@ -238,9 +238,11 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
   const fb = FEEDBACK[lang] ?? FEEDBACK.es;
   docs.push({ id: 'feedback', section: 'contact', title: fb.title, text: `${fb.intro} ${fb.textLabel}.` });
 
-  // Factura
-  const inv = INVOICE[lang] ?? INVOICE.es;
-  docs.push({ id: 'invoice', section: 'contact', title: inv.title, text: `${inv.subject}. ${inv.intro}` });
+  // Factura: solo la ven los huéspedes (ContactPage)
+  if (isGuest()) {
+    const inv = INVOICE[lang] ?? INVOICE.es;
+    docs.push({ id: 'invoice', section: 'contact', title: inv.title, text: `${inv.subject}. ${inv.intro}` });
+  }
 
   // Restaurantes y comida rápida del apartamento
   const restaurants = apartment === 'ibarra' ? ibarraRestaurants : quevedoRestaurants;
