@@ -1,6 +1,7 @@
 import '@fontsource/fraunces/latin-700.css';
 import heroPhoto from '@assets/menu/portada-triana.webp';
 import type { Chapter } from '@/components/ScrollMenu';
+import { GUEST_WALKS, guestAudience } from '@/lib/guests';
 import type { Apartment, Language } from '@/lib/i18n';
 
 type Subtitles = Record<string, string> & { welcome: string; wifiIbarra: string };
@@ -52,7 +53,12 @@ interface ListMenuProps {
  */
 export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, shortcuts, greeting }: ListMenuProps) {
   const T = TEXT[lang] || TEXT.en;
-  const subtitle = (id: string) => (id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra : T[id]);
+  const audience = guestAudience();
+  const subtitle = (id: string) => (
+    id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra
+    : id === 'transport' && audience ? GUEST_WALKS[audience][lang].menu
+    : T[id]
+  );
 
   return (
     <div className="flex-1 flex flex-col gap-2 sm:block sm:space-y-5" data-testid="menu-list">
