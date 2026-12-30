@@ -1,5 +1,6 @@
 import { Car, Footprints, Home, Navigation, Plane, Train } from 'lucide-react';
 import type { Language } from '@/lib/i18n';
+import { GUEST_WALKS, guestAudience } from '@/lib/guests';
 import { stayDay } from './Extras';
 
 export type TransportTab = 'arrival' | 'departure' | 'movearound';
@@ -52,9 +53,10 @@ export default function TripLine({ tab, onChange, labels, lang }: {
   tab: TransportTab; onChange: (t: TransportTab) => void; labels: Record<TransportTab, string>; lang: Language;
 }) {
   const X = TXT[lang] || TXT.en;
+  const audience = guestAudience();
   const steps: { id: TransportTab; sub: string | null }[] = [
     { id: 'arrival', sub: stayDay('from', lang) },
-    { id: 'movearound', sub: X.stay },
+    { id: 'movearound', sub: audience ? GUEST_WALKS[audience][lang].walks : X.stay },
     { id: 'departure', sub: stayDay('to', lang) },
   ];
   return (

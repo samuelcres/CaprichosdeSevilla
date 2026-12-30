@@ -2,6 +2,7 @@
 // Con el tag, la app monta el enlace al check-in online de esa reserva
 // (registro de viajeros para SES.Hospedajes), igual que el que manda Kross por correo.
 import type { Language } from '@/lib/i18n';
+import { captureGuests } from '@/lib/guests';
 
 const TAG_KEY = 'cs_reservation_tag';
 const KROSS_GUEST_URL = 'https://caprichosdesevilla.kross.travel/guest/my-reservation/tag/';
@@ -15,18 +16,22 @@ const isTag = (s: string | null | undefined): s is string => !!s && /^[a-f0-9]{1
   if (typeof window === 'undefined') return;
   // En los mensajes «Llave» enviados hasta el 28 dic 2026, Kross se comía «#key» y el tag llegaba con la llave pegada:
   // tag=<tag>=https://share.baintex.com/… (la llave la recoge digitalKey.ts).
-  const tag = new URLSearchParams(window.location.search).get('tag')?.split('=')[0].trim();
+  const params = new URLSearchParams(window.location.search);
+  let newReservation = false;
+  const tag = params.get('tag')?.split('=')[0].trim();
   if (isTag(tag)) {
     try {
       const prev = localStorage.getItem(TAG_KEY);
       // Otra reserva en el mismo móvil: los pasos de la llegada empiezan de cero.
-      if (prev && prev !== tag.toLowerCase()) {
+      newReservation = prev !== tag.toLowerCase();
+      if (prev && newReservation) {
         localStorage.removeItem('cs_arrival_prep');
         localStorage.removeItem('cs_arrival_time');
       }
       localStorage.setItem(TAG_KEY, tag.toLowerCase());
     } catch { /* */ }
   }
+  captureGuests(params, newReservation);
 })();
 
 export function reservationTag(): string | null {
