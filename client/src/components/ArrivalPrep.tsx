@@ -2,7 +2,7 @@
 // reservar visitas, itinerarios, cómo llegar, cómo entrar, consignas y guardar la app). Cada paso se marca en el móvil del huésped.
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Ticket, Map as MapIcon, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper } from 'lucide-react';
+import { Check, ClipboardCheck, Clock, Bus, DoorOpen, Ticket, Map as MapIcon, Luggage, Smartphone, ChevronRight, ExternalLink, PartyPopper, Users } from 'lucide-react';
 import PageHeader from './PageHeader';
 import { ArrivalTimeCard, requestScrollTo } from './StayHelp';
 import { ARRIVAL, REGISTRATION_URL, PrepItemId, PREP_ORDER as ORDER, isStandalone, readDone, registrationConfirmed, writeDone } from '@/lib/arrivalContent';
@@ -109,6 +109,13 @@ export default function ArrivalPrep({ apartment, lang, t, onBack, onLanguageChan
         }
         return (
           <>
+            <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 p-3 flex gap-2.5" data-testid="registration-reminder">
+              <Users className="w-5 h-5 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden="true" />
+              <div className="space-y-1">
+                <p className="text-sm font-semibold">{A.registrationReminder}</p>
+                <p className="text-xs text-muted-foreground">{A.registrationReminderText}</p>
+              </div>
+            </div>
             <p className="text-sm font-semibold">{A.registrationNeed}</p>
             <ul className="text-sm text-muted-foreground list-disc pl-5 space-y-0.5">
               {A.registrationList.map((x) => <li key={x}>{x}</li>)}
