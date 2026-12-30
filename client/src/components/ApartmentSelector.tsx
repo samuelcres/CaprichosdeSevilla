@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { BookOpen } from 'lucide-react';
 import GuideDialog from '@/components/GuideDialog';
+import VisitorNotice from '@/components/VisitorNotice';
 import BrandLogo from '@/components/BrandLogo';
 import ibarraPhotoUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoPhotoUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -104,6 +105,7 @@ export default function ApartmentSelector({
               {title}
             </h1>
           </div>
+          <VisitorNotice lang={currentLanguage} />
 
           <div className="flex-1 min-h-0 grid grid-cols-1 grid-rows-2 gap-3 sm:grid-rows-none md:grid-cols-2 sm:gap-6">
             <Card

@@ -3,16 +3,19 @@
 //   Abre los pasos de acceso. Es solo una puerta visual: la puerta de verdad la abre la llave de Baintex.
 // - ?acceso=<clave>: además descifra el wifi en el móvil (lib/wifiAccess.ts). La clave no está en el código.
 import { digitalKey, hashParams, madridNow, normalizeDate } from '@/lib/digitalKey';
+import type { Language } from '@/lib/i18n';
 import { reservationTag } from '@/lib/reservation';
 
 const ACCESS_KEY = 'cs_guest_access';
 const LINK_KEY = 'cs_personal_link';
 const STAY_KEY = 'cs_stay';
 const ACCESS_RE = /^[a-f0-9]{32}$/i;
-/** Días tras la salida en los que el móvil sigue contando como de un huésped. */
-const GRACE_DAYS = 3;
+/** Días tras la salida en los que el móvil sigue contando como de un huésped (los mismos que se pide la opinión: stayPhase). */
+const GRACE_DAYS = 14;
 
-export const RESERVE_URL = 'https://book.krossbooking.com/caprichosdesevilla';
+// Web oficial, donde se reserva directamente. No está en polaco: se abre en inglés.
+const OFFICIAL_WEB = 'https://caprichosdesevilla.com/';
+export const reserveUrl = (lang: Language) => OFFICIAL_WEB + (lang === 'es' ? '' : lang === 'pl' ? 'en' : lang);
 
 interface PersonalLink { personal: boolean; to: string | null } // to: AAAA-MM-DD
 

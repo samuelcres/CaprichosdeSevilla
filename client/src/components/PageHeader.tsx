@@ -4,6 +4,7 @@ import BrandLogo from '@/components/BrandLogo';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
 import { languages, Language, Apartment } from '@/lib/i18n';
+import VisitorNotice from '@/components/VisitorNotice';
 import BottomNav from '@/components/BottomNav';
 import {
   DropdownMenu,
@@ -123,6 +124,7 @@ export default function PageHeader({ onBack, onHome, title, currentLanguage, onL
         </div>
       </div>
     </header>
+    {!/^\/(wifi|checkin)/.test(window.location.pathname) && <VisitorNotice lang={currentLanguage} bar />}
     <BottomNav />
     </>
   );

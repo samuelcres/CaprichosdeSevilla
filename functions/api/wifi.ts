@@ -1,7 +1,8 @@
 // GET /api/wifi?apartment=ibarra|quevedo
 // SOLO PARA LA TRANSICIÓN: da el wifi a los huéspedes cuyo enlace es anterior a la clave (?acceso=).
 // No comprueba quién pregunta: solo vale para las claves actuales, hasta que se cambien.
-// Al cambiar las claves del wifi: BORRAR este archivo. No poner nunca aquí las claves nuevas
+// Al cambiar las claves del wifi: quitar WIFI y contestar siempre 410 (así los móviles olvidan la clave vieja).
+// No poner nunca aquí las claves nuevas
 // (van cifradas con scripts/huespedes/sellar-wifi.mjs).
 const WIFI: Record<string, { ssid: string; password: string }> = {
   ibarra: { ssid: 'REDWIFI_DCCZ', password: 'SCAZ94sb7xQNNGPd' },

@@ -16,9 +16,9 @@ import ListMenu from '@/components/ListMenu';
 import { getMenuView, saveMenuView, VIEW_LABEL, type MenuView } from '@/lib/menuView';
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
-import { Headphones, ClipboardCheck, CalendarHeart } from 'lucide-react';
-import { GUEST_ONLY } from '@/components/GuestOnly';
-import { isGuest, RESERVE_URL } from '@/lib/guestAccess';
+import { Headphones, ClipboardCheck } from 'lucide-react';
+import VisitorNotice from '@/components/VisitorNotice';
+import { isGuest } from '@/lib/guestAccess';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
 import { isDepartureEve, stayPhase } from '@/components/Extras';
 import { REVIEW } from '@/lib/extrasI18n';
@@ -94,7 +94,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
 
   // La primera vez que se abre la web, Rocío presenta la app.
   useEffect(() => {
-    if (hostTourSeen()) return;
+    if (!isGuest() || hostTourSeen()) return; // da la bienvenida al apartamento: solo a huéspedes
     const id = window.setTimeout(() => setHostOpen(true), 700);
     return () => window.clearTimeout(id);
   }, []);
@@ -316,6 +316,14 @@ function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: 
   const phase = stayPhase();
   const lastDay = phase === 'lastDay';
   const eve = isDepartureEve();
+  if (!isGuest()) {
+    return (
+      <div className="space-y-1.5 sm:space-y-3 w-full max-w-2xl sm:max-w-none mx-auto" data-testid="home-shortcuts">
+        <div className="[@media(max-height:700px)]:hidden"><WeatherStrip apartment={apartment} lang={lang} /></div>
+        <VisitorNotice lang={lang} />
+      </div>
+    );
+  }
   const showArrival = phase === 'before' || (phase === 'unknown' && !arrivalPrepComplete());
   return (
     <div className="space-y-1.5 sm:space-y-3 w-full max-w-2xl sm:max-w-none mx-auto" data-testid="home-shortcuts">
@@ -332,13 +340,7 @@ function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: 
           <MapPin className="w-6 h-6 text-primary" />
           {LOCATION_LABEL[lang] || LOCATION_LABEL.en}
         </a>
-        {!isGuest() && (
-          <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className={ORANGE} data-testid="button-reserve">
-            <CalendarHeart className="w-6 h-6" />
-            {(GUEST_ONLY[lang] || GUEST_ONLY.en).reserve}
-          </a>
-        )}
-        {isGuest() && showArrival && (
+        {showArrival && (
           <button type="button" onClick={() => onGo('llegada')} className={ORANGE} data-testid="button-arrival-prep">
             <ClipboardCheck className="w-6 h-6" />
             {(ARRIVAL[lang] || ARRIVAL.en).title}

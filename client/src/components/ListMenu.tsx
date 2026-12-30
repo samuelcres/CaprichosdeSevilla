@@ -1,6 +1,7 @@
 import '@fontsource/fraunces/latin-700.css';
 import heroPhoto from '@assets/menu/portada-triana.webp';
 import type { Chapter } from '@/components/ScrollMenu';
+import { VISITOR } from '@/components/VisitorNotice';
 import { isGuest } from '@/lib/guestAccess';
 import { GUEST_FOOD, GUEST_WALKS, guestAudience } from '@/lib/guests';
 import type { Apartment, Language } from '@/lib/i18n';
@@ -55,10 +56,15 @@ interface ListMenuProps {
 export default function ListMenu({ options, apartment, apartmentName, lang, onSelect, shortcuts, greeting }: ListMenuProps) {
   const T = TEXT[lang] || TEXT.en;
   const audience = guestAudience();
+  const guest = isGuest();
+  const V = VISITOR[lang] || VISITOR.en;
   const subtitle = (id: string) => (
-    id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra
+    !guest && (id === 'wifi' || id === 'checkin') ? V.locked
+    : !guest && id === 'events' ? V.events
+    : !guest ? T[id]
+    :     id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra
     : id === 'transport' && audience ? GUEST_WALKS[audience][lang].menu
-    : id === 'tourism' && audience && isGuest() ? GUEST_FOOD[audience][lang]
+    : id === 'tourism' && audience ? GUEST_FOOD[audience][lang]
     : T[id]
   );
 
@@ -68,7 +74,7 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
         <img src={heroPhoto} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'left 25%' }} />
         <div className="relative px-4 py-2.5 [@media(min-height:621px)_and_(max-height:700px)]:py-1.5 sm:p-6 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
           <div className="absolute inset-x-0 bottom-0 -top-4" style={TEXT_SHADE} />
-          <p className="relative text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(min-height:621px)_and_(max-height:700px)]:hidden">{greeting || T.welcome}</p>
+          <p className="relative text-xs sm:text-sm font-semibold uppercase tracking-widest [@media(min-height:621px)_and_(max-height:700px)]:hidden">{greeting || (guest ? T.welcome : V.title)}</p>
           <h1 className="relative text-[1.6rem] sm:text-5xl font-bold leading-tight" style={{ fontFamily: "'Fraunces', Georgia, serif" }}>{apartmentName}</h1>
         </div>
       </div>

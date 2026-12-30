@@ -5,6 +5,7 @@ import { Clock, LogOut, Sparkles, LifeBuoy, ChevronDown, ChevronRight, Check, Ma
 import { SiWhatsapp } from 'react-icons/si';
 import type { Apartment, Language } from '@/lib/i18n';
 import { STAY_HELP } from '@/lib/stayHelpContent';
+import { isGuest } from '@/lib/guestAccess';
 import { knownArrival, saveToldArrival } from '@/lib/arrivalTime';
 import { HOST_WHATSAPP } from '@/lib/whatsapp';
 import PlansButton from '@/components/TodayPlans';
@@ -261,6 +262,7 @@ export function IssuesCard({ apartment, lang }: { apartment: Apartment; lang: La
 
 /** Saludo de la portada con el nombre y, antes de la llegada, las fechas: «¡Hola, Laura! · 30 ene – 2 feb». */
 export function stayGreeting(lang: Language): string | null {
+  if (!isGuest()) return null;
   const phase = stayPhase();
   if (phase === 'unknown') return null;
   const name = guestName();

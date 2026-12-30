@@ -21,12 +21,13 @@ async function unseal(apartment: Apartment, key: string): Promise<Wifi | null> {
   } catch { return null; } // clave antigua o de otra web
 }
 
-/** Falla si no hay conexión; null si /api/wifi ya no existe (transición terminada). */
+/** Falla si no hay conexión; null si contesta 410 (transición terminada). */
 async function fetchLegacy(apartment: Apartment): Promise<Wifi | null> {
   const r = await fetch(`/api/wifi?apartment=${apartment}`, { cache: 'no-store' });
-  if (!r.ok) throw new Error(`wifi ${r.status}`);
-  const w = (r.headers.get('content-type') || '').includes('json') ? await r.json() : null;
-  return valid(w) ? w : null;
+  if (r.status === 410) return null;
+  const w = await r.json(); // mientras se publica una versión, Cloudflare puede contestar con la portada: falla y se reintenta
+  if (!valid(w)) throw new Error(`wifi ${r.status}`);
+  return w;
 }
 
 const known: Partial<Record<Apartment, Wifi>> = {};
@@ -39,7 +40,7 @@ export async function loadWifi(apartment: Apartment): Promise<Wifi | null> {
   let w = key ? await unseal(apartment, key) : null;
   if (!w) {
     try {
-      w = await fetchLegacy(apartment);
+      w = await fetchLegacy(apartment).catch(() => new Promise<void>((ok) => setTimeout(ok, 1500)).then(() => fetchLegacy(apartment)));
       try {
         if (w) localStorage.setItem(CACHE + apartment, JSON.stringify(w));
         else localStorage.removeItem(CACHE + apartment); // no enseñar una clave que ya no vale

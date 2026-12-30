@@ -1,3 +1,5 @@
+import { VISITOR } from '@/components/VisitorNotice';
+import { isGuest } from '@/lib/guestAccess';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, List } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
@@ -57,7 +59,8 @@ export default function ScrollMenu({ chapters, apartment, lang, onSelect, onShow
     return () => observer.disconnect();
   }, [chapters.length]);
 
-  const text = (id: string) => (id === 'events' ? eventsPhrase(lang) : id === 'wifi' && apartment === 'ibarra' ? H.wifiIbarra : H.steps[id as HostStep]);
+  const visitor = VISITOR[lang] || VISITOR.en;
+  const text = (id: string) => (!isGuest() && (id === 'wifi' || id === 'checkin') ? visitor.locked : !isGuest() && id === 'events' ? visitor.events : id === 'events' ? eventsPhrase(lang) : id === 'wifi' && apartment === 'ibarra' ? H.wifiIbarra : H.steps[id as HostStep]);
   const open = (id: string) => { rememberChapter(id); onSelect(id); };
 
   return (

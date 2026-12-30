@@ -2,7 +2,7 @@
 import { CalendarHeart, KeyRound } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { waMessage } from '@/components/StayHelp';
-import { RESERVE_URL } from '@/lib/guestAccess';
+import { reserveUrl } from '@/lib/guestAccess';
 import type { Apartment, Language } from '@/lib/i18n';
 
 interface Texts { title: string; wifi: string; access: string; ask: string; askMsg: string; noStay: string; reserve: string }
@@ -34,7 +34,7 @@ export default function GuestOnly({ what, apartment, lang }: { what: 'wifi' | 'a
       </a>
       <div className="border-t border-border pt-3 text-center space-y-2">
         <p className="text-sm text-muted-foreground">{T.noStay}</p>
-        <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm py-2.5" data-testid="button-reserve">
+        <a href={reserveUrl(lang)} target="_blank" rel="noopener noreferrer" className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground font-semibold text-sm py-2.5" data-testid="button-reserve">
           <CalendarHeart className="w-4 h-4" />{T.reserve}
         </a>
       </div>
