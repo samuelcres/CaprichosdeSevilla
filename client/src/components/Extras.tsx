@@ -401,6 +401,18 @@ function loadForecast(apartment: Apartment) {
 // Días que caben a lo ancho; con más, la franja se desplaza en horizontal y asoma el siguiente.
 const STRIP_DAYS = 5;
 
+/** Bajo cada día: «Llegada», «Salida» o la línea que une los días del medio. */
+function StayMark({ label, from, to }: { label: string | null; from: boolean; to: boolean }) {
+  const line = (on: boolean) => <span className={`flex-1 h-0.5 ${on ? 'bg-primary/30' : ''}`} />;
+  return (
+    <div className="flex items-center h-2.5" data-testid="stay-mark">
+      {line(from)}
+      {label && <span className="px-0.5 text-[9px] sm:text-[11px] leading-none font-bold text-primary lowercase">{label}</span>}
+      {line(to)}
+    </div>
+  );
+}
+
 /**
  * Franja de la portada: el tiempo de cada día de la estancia (o de los próximos días, si no hay fechas).
  * Durante la estancia empieza por hoy.
@@ -422,12 +434,14 @@ export function WeatherStrip({ apartment, lang }: { apartment: Apartment; lang: 
         .filter(({ d }) => d >= today && d >= stay.from && d <= stay.to)
     : [];
   const tooFar = differenceInCalendarDays(parseISO(stay.from), new Date()) >= 16;
+  const known = phase !== 'unknown' && phase !== 'after'; // con fechas reales se marcan la llegada y la salida
+  const mark = (d: string) => (!known ? null : d === stay.from ? (lang === 'en' ? 'arrive' : W.arrival) : d === stay.to ? (lang === 'en' ? 'depart' : W.departure) : null);
 
   return (
     <>
       <div
         onClick={() => setOpen(true)}
-        className="w-full min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl bg-white dark:bg-card shadow-sm px-2.5 py-1 text-foreground cursor-pointer"
+        className="w-full min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl bg-white dark:bg-card shadow-sm px-2.5 py-1 [@media(max-height:700px)]:py-0.5 text-foreground cursor-pointer"
         data-testid="weather-strip"
       >
         {/* El clic sube al contenedor. */}
@@ -438,8 +452,9 @@ export function WeatherStrip({ apartment, lang }: { apartment: Apartment; lang: 
           <div className="flex-1 min-w-0 flex overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-testid="weather-days">
             {days.map(({ d, i }) => (
               <div key={d} className={`${days.length > STRIP_DAYS ? 'shrink-0 basis-[22%]' : 'flex-1 min-w-0'} text-center text-xs sm:text-sm leading-tight whitespace-nowrap`}>
-                <div><span className="text-muted-foreground">{format(parseISO(d), 'EEEEEE', { locale })}</span> {wmoEmoji(daily!.weather_code[i])}</div>
+                <div><span className={mark(d) ? 'font-bold text-primary' : 'text-muted-foreground'}>{format(parseISO(d), 'EEEEEE', { locale })}</span> {wmoEmoji(daily!.weather_code[i])}</div>
                 <div><b>{Math.round(daily!.temperature_2m_max[i])}°</b> <span className="text-muted-foreground">{Math.round(daily!.temperature_2m_min[i])}°</span></div>
+                {known && <StayMark label={mark(d)} from={d > stay.from && days.length > 1} to={d < stay.to} />}
               </div>
             ))}
           </div>
