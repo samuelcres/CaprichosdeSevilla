@@ -4,15 +4,17 @@ import { format, addDays, parseISO, isValid, differenceInCalendarDays } from 'da
 import { es, enUS, fr, de, it, zhCN, pl, pt } from 'date-fns/locale';
 import {
   ShoppingCart, Pill, Landmark, Shirt, Store, Croissant, MapPin, Hospital, Phone, Navigation, ExternalLink,
-  Stethoscope, Ticket, Footprints, Clock, X, Star, HeartPulse, Eye, Map as MapIcon, Lightbulb,
+  Stethoscope, Ticket, Footprints, Clock, X, Star, HeartPulse, Eye, Map as MapIcon, Lightbulb, ChevronRight,
 } from 'lucide-react';
+import { useLocation } from 'wouter';
+import { WALK_UI } from '@/lib/walkRoutes';
 import { BAZAARS, BAZAAR_UI, Bazaar, bazaarHours } from '@/lib/bazaarData';
 import { NEARBY, NEARBY_UI } from '@/lib/nearbyData';
 import { usePlaceInfo } from '@/lib/usePlaceInfo';
 import { Apartment, Language } from '@/lib/i18n';
 import {
   BARRIO, SERVICE_QUERY, ServiceId, HEALTH, HOSPITAL, PHARMACY_24H, PHARMACY_GUARD_URL,
-  TICKETS, ticketUrl, ROUTES, ROUTES_UI, WEATHER, REVIEW, REVIEW_LINKS, PLACES_UI, googleReviewUrl,
+  TICKETS, ticketUrl, WEATHER, REVIEW, REVIEW_LINKS, PLACES_UI, googleReviewUrl,
 } from '@/lib/extrasI18n';
 
 const COORDS: Record<Apartment, { lat: number; lng: number }> = {
@@ -226,11 +228,11 @@ export function HealthSection({ apartment, lang }: { apartment: Apartment; lang:
   );
 }
 
-/* ============ Entradas + rutas a pie (Visitas) ============ */
-export function TicketsAndWalks({ apartment, lang }: { apartment: Apartment; lang: Language }) {
+/* ============ Entradas + enlace a las rutas a pie (Visitas) ============ */
+export function TicketsAndWalks({ lang }: { lang: Language }) {
   const T = TICKETS[lang] || TICKETS.en;
-  const R = ROUTES_UI[lang] || ROUTES_UI.en;
-  const routes = ROUTES[apartment];
+  const W = WALK_UI[lang] || WALK_UI.en;
+  const [, setLocation] = useLocation();
   return (
     <div className="space-y-3">
       <section className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 space-y-3" data-testid="tickets-banner">
@@ -247,35 +249,9 @@ export function TicketsAndWalks({ apartment, lang }: { apartment: Apartment; lan
         </div>
       </section>
 
-      <section className="space-y-2.5" data-testid="walk-routes">
-        <h3 className="font-bold text-base px-1 flex items-center gap-2"><Footprints className="w-5 h-5 text-primary" />{R.title}</h3>
-        {routes.map((r) => {
-          const dest = r.stops[r.stops.length - 1];
-          const waypoints = r.stops.slice(0, -1).map(encodeURIComponent).join('|');
-          const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(ADDRESS[apartment])}&destination=${encodeURIComponent(dest)}&waypoints=${waypoints}&travelmode=walking`;
-          return (
-            <article key={r.id} className="rounded-2xl bg-white border border-border shadow-sm p-4 space-y-3">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="font-bold leading-tight">{r.title[lang] || r.title.en}</p>
-                  <p className="text-[13px] text-muted-foreground leading-snug mt-0.5">{r.text[lang] || r.text.en}</p>
-                </div>
-                <span className="shrink-0 text-right text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-1">≈ {r.hours} h · {r.km} km</span>
-              </div>
-              <ol className="flex flex-wrap items-center gap-1 text-xs">
-                <li className="rounded-full bg-primary text-primary-foreground px-2 py-1 font-semibold">🏠</li>
-                {r.stops.map((s) => (
-                  <li key={s} className="flex items-center gap-1">
-                    <span className="text-muted-foreground">›</span>
-                    <span className="rounded-full bg-muted px-2 py-1">{s.replace(/, Sevilla$/, '').replace(/ de Sevilla$/, '')}</span>
-                  </li>
-                ))}
-              </ol>
-              <a href={url} target="_blank" rel="noopener noreferrer" className={`${btnOutline} w-full`}><Navigation className="w-4 h-4 text-primary" />{R.open}</a>
-            </article>
-          );
-        })}
-      </section>
+      <button type="button" onClick={() => setLocation('/transport?tab=movearound&ruta=todas')} className={`${btnOutline} w-full`} data-testid="button-walk-routes">
+        <Footprints className="w-4 h-4 text-primary" />{W.seeAll}<ChevronRight className="w-4 h-4 text-primary" />
+      </button>
     </div>
   );
 }

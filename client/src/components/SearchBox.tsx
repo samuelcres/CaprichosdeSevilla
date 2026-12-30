@@ -133,8 +133,9 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
     setOpen(false);
     if (hit.guideId) return setLocation(`/audioguias?guia=${hit.guideId}`);
     if (hit.id === 'flamenco') return setLocation('/events?tab=flamenco');
+    if (hit.id.startsWith('walk:')) return setLocation(`/transport?tab=movearound&ruta=${hit.id.slice(5)}`);
     if (hit.section === 'tourism') {
-      const tab = /^(rest|fast):/.test(hit.id) ? 'restaurants' : /^(visit|route):|^tickets$/.test(hit.id) ? 'visits' : /^barrio:/.test(hit.id) ? 'barrio' : hit.id === 'itinerary' ? 'itinerary' : null;
+      const tab = /^(rest|fast):/.test(hit.id) ? 'restaurants' : /^(visit):|^tickets$/.test(hit.id) ? 'visits' : /^barrio:/.test(hit.id) ? 'barrio' : hit.id === 'itinerary' ? 'itinerary' : null;
       if (tab) return setLocation(`/tourism?tab=${tab}`);
     }
     setLocation(`/${hit.section}`);

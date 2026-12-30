@@ -11,9 +11,10 @@ import { KITCHEN, TV } from '@/lib/kitchenTvGuides';
 import { QV_WASHER, QV_KITCHEN, QV_TV } from '@/lib/quevedoGuides';
 import { INVOICE } from '@/lib/invoiceContent';
 import { FEEDBACK } from '@/lib/feedbackContent';
-import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, ROUTES, REVIEW } from '@/lib/extrasI18n';
+import { BARRIO, HEALTH, HOSPITAL, PHARMACY_24H, TICKETS, REVIEW } from '@/lib/extrasI18n';
 import { AUDIO_UI, GUIDES, NEIGHBOURHOOD_GUIDE } from '@/lib/audioguiasContent';
-import { ITINERARY_UI, DAYS } from '@/lib/itineraryData';
+import { ITINERARY_UI, DAYS, POIS } from '@/lib/itineraryData';
+import { STOP_NAME, WALK_TEXT, WALK_UI, walksFor } from '@/lib/walkRoutes';
 
 export type SearchSection = 'transport' | 'checkin' | 'wifi' | 'tourism' | 'events' | 'contact' | 'audioguias';
 
@@ -90,6 +91,8 @@ const CONCEPTS: string[][] = [
   ['factura', 'recibo', 'invoice', 'receipt', 'facture', 'rechnung', 'quittung', 'fattura', 'ricevuta', '发票', 'faktura', 'fatura'],
   ['sugerencia', 'sugerencias', 'mejora', 'suggestion', 'improvement', 'feedback', 'amelioration', 'vorschlag', 'verbesserung', 'suggerimento', 'miglioramento', '建议', 'sugestia', 'ulepszenie', 'sugestao', 'melhoria'],
   ['paseo', 'ruta', 'pasear', 'walk', 'route', 'balade', 'spaziergang', 'passeggiata', '散步'],
+  ['ninos', 'nino', 'hijos', 'familia', 'familias', 'children', 'kids', 'family', 'enfants', 'famille', 'kinder', 'familie', 'bambini', 'famiglia', '孩子', '家庭', 'dzieci', 'rodzina', 'criancas'],
+  ['pareja', 'parejas', 'romantico', 'romantica', 'couple', 'couples', 'romantic', 'romantique', 'paar', 'zweit', 'romantisch', 'coppia', 'romantico', '情侣', '浪漫', 'dwoje', 'romantyczny', 'casal', 'dois'],
   ['audioguia', 'audioguias', 'audio', 'escuchar', 'rocio', 'audio guide', 'audioguide', 'audioguides', 'listen', 'ecouter', 'audioguidage', 'horen', 'anhoren', 'horfuhrung', 'audioguida', 'audioguide', 'ascoltare', '语音导览', '导览', '收听'],
   ['itinerario', 'itinerarios', 'ruta', 'rutas', 'plan', 'dias', 'itinerary', 'itineraries', 'days', 'itineraire', 'itineraires', 'jours', 'route', 'routen', 'tage', 'itinerari', 'giorni', '行程', '路线', '天'],
   ['flamenco', 'tablao', 'tablaos', 'baile', 'espectaculo', 'show', 'dance', 'danse', 'tanz', 'danza', 'spettacolo', '弗拉门戈'],
@@ -213,12 +216,13 @@ export function buildIndex(lang: Language, apartment: Apartment): SearchDoc[] {
   // Entradas, paseos y reseña
   const tk: any = TICKETS[lang] ?? TICKETS.es;
   docs.push({ id: 'tickets', section: 'tourism', title: tk.title, text: `${tk.text} ${tk.alcazar}. ${tk.cathedral}.` });
-  for (const r of ROUTES[apartment] ?? []) {
+  for (const w of walksFor(apartment)) {
+    const wt = WALK_TEXT[w.id], wu = WALK_UI[lang] ?? WALK_UI.es;
     docs.push({
-      id: `route:${r.id}`,
-      section: 'tourism',
-      title: (r.title as any)[lang] ?? (r.title as any).es,
-      text: `${(r.text as any)[lang] ?? (r.text as any).es} ${r.stops.join(', ')}. ${r.km} km · ${r.hours} h.`,
+      id: `walk:${w.id}`,
+      section: 'transport',
+      title: wt.title[lang] ?? wt.title.es,
+      text: `${wt.why[lang]} ${wu.title}. ${w.audiences.map((a) => `${wu[a]}.`).join(' ')} ${w.stops.map((s) => (STOP_NAME[s.place] ?? POIS[s.place].title)[lang]).join(', ')}. ${(w.metres / 1000).toFixed(1)} km · ${w.totalMinutes} min.`,
     });
   }
   const rv: any = REVIEW[lang] ?? REVIEW.es;

@@ -1,0 +1,43 @@
+{
+  "places": {
+    "alfalfa": [37.39037, -5.99076], "salvador": [37.39007, -5.99269], "setas": [37.39312, -5.99185],
+    "sanfrancisco": [37.38835, -5.99410], "catedral": [37.38615, -5.99182], "archivo": [37.38471, -5.99304],
+    "alcazar": [37.38450, -5.99216], "santacruz": [37.38484, -5.99059], "reinoso": [37.38534, -5.98953],
+    "susona": [37.38452, -5.99034], "agua": [37.38436, -5.98980], "refinadores": [37.38550, -5.98761],
+    "cabezarey": [37.39010, -5.98960], "sanbartolome": [37.38758, -5.98654],
+    "torreoro": [37.38240, -5.99632], "santelmo": [37.38050, -5.99680], "betis": [37.38330, -5.99969],
+    "puentetriana": [37.38624, -6.00242], "maestranza": [37.38596, -5.99842], "mercadotriana": [37.38575, -6.00355],
+    "ceramica": [37.38555, -6.00465], "santaana": [37.38345, -6.00010],
+    "murillo": [37.38430, -5.98755], "plazaespana": [37.37720, -5.98690], "patos": [37.37468, -5.98895],
+    "plazaamerica": [37.37131, -5.98824],
+    "duenas": [37.39538, -5.98941], "mercadoferia": [37.39949, -5.99161], "macarena": [37.40235, -5.98945],
+    "alameda": [37.39888, -5.99374], "sanlorenzo": [37.39718, -5.99615]
+  },
+  "homes": { "ibarra": [37.3889, -5.9885], "quevedo": [37.3954, -5.9930] },
+  "routes": [
+    { "id": "primero", "for": ["parejas", "familias"], "guide": { "ibarra": "13", "quevedo": "13" }, "stops": {
+      "ibarra": [["alfalfa", 5], ["salvador", 5], ["setas", 10]],
+      "quevedo": [["setas", 10], ["alfalfa", 5], ["salvador", 5]] } },
+    { "id": "besos", "for": ["parejas"], "guide": { "ibarra": "08", "quevedo": "08" }, "stops": {
+      "ibarra": [["cabezarey", 5], ["reinoso", 5], ["susona", 5], ["agua", 5], ["refinadores", 5], ["sanbartolome", 5]],
+      "quevedo": [["cabezarey", 5], ["sanbartolome", 5], ["refinadores", 5], ["agua", 5], ["susona", 5], ["reinoso", 5]] } },
+    { "id": "tesoro", "for": ["familias"], "guide": { "ibarra": "01", "quevedo": "01" }, "stops": {
+      "ibarra": [["cabezarey", 5], ["salvador", 10], ["sanfrancisco", 10], ["catedral", 10], ["alcazar", 5], ["reinoso", 5]],
+      "quevedo": [["setas", 10], ["cabezarey", 5], ["reinoso", 5], ["alcazar", 5], ["catedral", 10], ["sanfrancisco", 10], ["salvador", 10]] } },
+    { "id": "atardecer", "for": ["parejas"], "guide": { "ibarra": "10", "quevedo": "10" }, "stops": {
+      "ibarra": [["catedral", 5], ["torreoro", 10], ["santelmo", 5], ["betis", 30], ["puentetriana", 10]],
+      "quevedo": [["catedral", 5], ["torreoro", 10], ["santelmo", 5], ["betis", 30], ["puentetriana", 10]] } },
+    { "id": "imprescindibles", "for": [], "guide": { "ibarra": "02", "quevedo": "02" }, "stops": {
+      "ibarra": [["santacruz", 15], ["alcazar", 10], ["archivo", 10], ["catedral", 20], ["sanfrancisco", 10], ["salvador", 10]],
+      "quevedo": [["salvador", 10], ["sanfrancisco", 10], ["catedral", 20], ["archivo", 10], ["alcazar", 10], ["santacruz", 15]] } },
+    { "id": "macarena", "for": ["familias"], "guide": { "ibarra": "11", "quevedo": "11" }, "stops": {
+      "ibarra": [["duenas", 5], ["mercadoferia", 20], ["macarena", 20], ["alameda", 25]],
+      "quevedo": [["sanlorenzo", 10], ["alameda", 25], ["macarena", 20], ["mercadoferia", 20], ["duenas", 5]] } },
+    { "id": "triana", "for": ["parejas"], "guide": { "ibarra": "09", "quevedo": "09" }, "stops": {
+      "ibarra": [["maestranza", 5], ["puentetriana", 10], ["mercadotriana", 25], ["ceramica", 15], ["santaana", 10]],
+      "quevedo": [["maestranza", 5], ["puentetriana", 10], ["mercadotriana", 25], ["ceramica", 15], ["santaana", 10]] } },
+    { "id": "parque", "for": ["familias"], "guide": { "ibarra": "03", "quevedo": "03" }, "stops": {
+      "ibarra": [["murillo", 10], ["plazaespana", 45], ["patos", 20], ["plazaamerica", 20]],
+      "quevedo": [["murillo", 10], ["plazaespana", 45], ["patos", 20], ["plazaamerica", 20]] } }
+  ]
+}

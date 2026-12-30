@@ -9,7 +9,7 @@ import type { LatLng, ResolvedDay } from '@/lib/itineraryPlanner';
 
 const MEAL_EMOJI = { breakfast: '🥐', lunch: '🍽️', coffee: '☕', dinner: '🍷' } as const;
 
-const badge = (html: string, size = 28, bg = '#ea7a3b', radius = '9999px') =>
+export const badge = (html: string, size = 28, bg = '#ea7a3b', radius = '9999px') =>
   L.divIcon({
     className: '',
     html: `<span style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:${radius};background:${bg};color:#fff;font:700 13px system-ui,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${html}</span>`,

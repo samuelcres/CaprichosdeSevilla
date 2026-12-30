@@ -173,49 +173,6 @@ export function ticketUrl(kind: 'alcazar' | 'cathedral', lang: string): string {
 /** Si la web es la de reservas de la Catedral, la devuelve en el idioma del huésped. */
 export const localizeTicketUrl = (url: string, lang: string) => (url.startsWith(TICKET_URLS.cathedral) ? ticketUrl('cathedral', lang) : url);
 
-export interface WalkRoute { id: string; stops: string[]; km: string; hours: string; title: L6<string>; text: L6<string> }
-
-export const ROUTES: Record<Apartment, WalkRoute[]> = {
-  ibarra: [
-    {
-      id: 'santa-cruz', km: '2,5', hours: '2',
-      stops: ['Plaza de Santa Cruz, Sevilla', 'Jardines de Murillo, Sevilla', 'Patio de Banderas, Sevilla', 'Catedral de Sevilla', 'Archivo General de Indias, Sevilla'],
-      title: { es: 'Santa Cruz y Catedral', en: 'Santa Cruz & Cathedral', fr: 'Santa Cruz et Cathédrale', de: 'Santa Cruz & Kathedrale', it: 'Santa Cruz e Cattedrale', zh: '圣十字区与大教堂', pl: 'Santa Cruz i katedra', pt: 'Santa Cruz e Catedral' },
-      text: { es: 'Callejuelas del antiguo barrio judío hasta la Giralda.', en: 'Narrow lanes of the old Jewish quarter up to the Giralda.', fr: 'Ruelles de l’ancien quartier juif jusqu’à la Giralda.', de: 'Gassen des alten jüdischen Viertels bis zur Giralda.', it: 'Vicoli dell’antico quartiere ebraico fino alla Giralda.', zh: '穿过老犹太区的小巷，直到吉拉尔达塔。', pl: 'Wąskie uliczki dawnej dzielnicy żydowskiej aż do Giraldy.', pt: 'Vielas da antiga judiaria até à Giralda.' },
-    },
-    {
-      id: 'plaza-espana', km: '3,5', hours: '2',
-      stops: ['Jardines de Murillo, Sevilla', 'Plaza de España, Sevilla', 'Parque de María Luisa, Sevilla', 'Torre del Oro, Sevilla'],
-      title: { es: 'Plaza de España y el río', en: 'Plaza de España & the river', fr: 'Plaza de España et le fleuve', de: 'Plaza de España & der Fluss', it: 'Plaza de España e il fiume', zh: '西班牙广场与河畔', pl: 'Plaza de España i rzeka', pt: 'Plaza de España e o rio' },
-      text: { es: 'Jardines, la Plaza de España y vuelta por la Torre del Oro.', en: 'Gardens, Plaza de España and back via the Torre del Oro.', fr: 'Jardins, Plaza de España et retour par la Torre del Oro.', de: 'Gärten, Plaza de España und zurück über den Torre del Oro.', it: 'Giardini, Plaza de España e ritorno dalla Torre del Oro.', zh: '花园、西班牙广场，经黄金塔返回。', pl: 'Ogrody, Plaza de España i powrót obok Torre del Oro.', pt: 'Jardins, Plaza de España e regresso pela Torre del Oro.' },
-    },
-  ],
-  quevedo: [
-    {
-      id: 'alameda-macarena', km: '3', hours: '2',
-      stops: ['Setas de Sevilla', 'Alameda de Hércules, Sevilla', 'Basílica de la Macarena, Sevilla', 'Murallas de la Macarena, Sevilla'],
-      title: { es: 'Setas, Alameda y Macarena', en: 'Setas, Alameda & Macarena', fr: 'Setas, Alameda et Macarena', de: 'Setas, Alameda & Macarena', it: 'Setas, Alameda e Macarena', zh: '都市阳伞、阿拉梅达与马卡雷纳', pl: 'Setas, Alameda i Macarena', pt: 'Setas, Alameda e Macarena' },
-      text: { es: 'El Sevilla más vivo: miradores, terrazas y murallas.', en: 'Lively Seville: viewpoints, terraces and city walls.', fr: 'La Séville vivante : belvédères, terrasses et remparts.', de: 'Lebendiges Sevilla: Aussicht, Terrassen und Stadtmauer.', it: 'La Siviglia più viva: belvedere, terrazze e mura.', zh: '最有活力的塞维利亚：观景台、露台与古城墙。', pl: 'Sewilla tętniąca życiem: punkty widokowe, tarasy i mury miejskie.', pt: 'A Sevilha mais viva: miradouros, esplanadas e muralhas.' },
-    },
-    {
-      id: 'centro-triana', km: '4', hours: '2,5',
-      stops: ['Plaza del Salvador, Sevilla', 'Catedral de Sevilla', 'Torre del Oro, Sevilla', 'Puente de Triana, Sevilla', 'Mercado de Triana, Sevilla'],
-      title: { es: 'Del centro a Triana', en: 'From the centre to Triana', fr: 'Du centre à Triana', de: 'Vom Zentrum nach Triana', it: 'Dal centro a Triana', zh: '从市中心到特里亚纳', pl: 'Z centrum do Triany', pt: 'Do centro a Triana' },
-      text: { es: 'Catedral, río y el barrio de la cerámica y el flamenco.', en: 'Cathedral, river and the district of ceramics and flamenco.', fr: 'Cathédrale, fleuve et le quartier de la céramique et du flamenco.', de: 'Kathedrale, Fluss und das Viertel der Keramik und des Flamenco.', it: 'Cattedrale, fiume e il quartiere della ceramica e del flamenco.', zh: '大教堂、河畔，以及陶瓷与弗拉门戈之乡。', pl: 'Katedra, rzeka i dzielnica ceramiki i flamenco.', pt: 'Catedral, rio e o bairro da cerâmica e do flamenco.' },
-    },
-  ],
-};
-export const ROUTES_UI: L6<{ title: string; open: string }> = {
-  es: { title: 'Paseos a pie desde el apartamento', open: 'Abrir ruta' },
-  en: { title: 'Walks from the apartment', open: 'Open route' },
-  fr: { title: 'Balades à pied depuis l’appartement', open: 'Ouvrir l’itinéraire' },
-  de: { title: 'Spaziergänge ab der Wohnung', open: 'Route öffnen' },
-  it: { title: 'Passeggiate dall’appartamento', open: 'Apri percorso' },
-  zh: { title: '从公寓出发的步行路线', open: '打开路线' },
-  pl: { title: 'Spacery od apartamentu', open: 'Otwórz trasę' },
-  pt: { title: 'Passeios a partir do apartamento', open: 'Abrir rota' },
-};
-
 /* ---------- Tiempo ---------- */
 export const WEATHER: L6<{ chip: string; city: string; soon: string; title: string; arrival: string; departure: string; noForecast: string; tooFar: string; heat: string; rain: string; source: string; close: string; rainProb: string }> = {
   es: { chip: 'El tiempo en tu estancia', city: 'El tiempo en Sevilla', soon: 'Previsión disponible 16 días antes', title: 'El tiempo durante tu estancia', arrival: 'Llegada', departure: 'Salida', noForecast: 'No se pudo cargar la previsión. Inténtalo más tarde.', tooFar: 'La previsión estará disponible unos días antes de tu llegada (hasta 16 días vista).', heat: 'Mucho calor: evita caminar de 14:00 a 18:00 y bebe agua.', rain: 'Posible lluvia: lleva paraguas.', source: 'Previsión: Open-Meteo', close: 'Cerrar', rainProb: 'lluvia' },

@@ -8,6 +8,7 @@ import {
 import { Apartment, Language } from '@/lib/i18n';
 import TripLine, { TripWays, type TransportPlace, type TransportTab } from './TripLine';
 import FlightCard from './FlightCard';
+import WalkRoutes from './WalkRoutes';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
@@ -86,7 +87,11 @@ const btnPrimary = 'inline-flex items-center justify-center gap-1.5 rounded-xl b
 const btnOutline = 'inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-white text-sm font-semibold py-2.5 px-2';
 
 export default function TransportPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: TransportPageProps) {
-  const [activeTab, setActiveTab] = useState<TransportTab>('arrival');
+  const [activeTab, setActiveTab] = useState<TransportTab>(() => {
+    // ?tab=movearound (enlaces desde el buscador y Visitas)
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    return tab === 'movearound' || tab === 'departure' ? tab : 'arrival';
+  });
   const [place, setPlace] = useState<TransportPlace>('airport');
   const [driverText, setDriverText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -319,6 +324,7 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
                 </p>
               </div>
             </div>
+            <WalkRoutes apartment={apartment} lang={currentLanguage} />
             {[
               { icon: Bus, color: 'bg-sky-100 text-sky-700', title: T.localTransport.busStops, map: nearbyUrl('parada+autobus'), web: { url: 'https://www.tussam.es', label: 'TUSSAM' } },
               { icon: Bike, color: 'bg-red-100 text-red-700', title: T.localTransport.bikeStations, map: nearbyUrl('sevici'), web: { url: T.localTransport.seviciUrl, label: 'Sevici' } },

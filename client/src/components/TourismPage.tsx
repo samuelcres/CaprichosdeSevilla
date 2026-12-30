@@ -713,7 +713,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
                 <span className="block text-xs opacity-90">{(AUDIO_UI[currentLanguage] || AUDIO_UI.en).menuDesc}</span>
               </span>
             </button>
-            <TicketsAndWalks apartment={apartment} lang={currentLanguage} />
+            <TicketsAndWalks lang={currentLanguage} />
             <Accordion type="multiple" className="space-y-4">
               {visitCategoryIds.map((categoryId) => {
                 const visitsInCategory = visitDetails.filter(v => v.category === categoryId);
