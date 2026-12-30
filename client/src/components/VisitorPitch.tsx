@@ -1,6 +1,6 @@
 // Rocío cuenta a quien aún no ha reservado qué tendrá con la guía personalizada.
 // Todo a la vista y sin efectos, para leerlo de un vistazo. Solo se anuncia lo que la guía ya hace con una reserva.
-import { CalendarDays, CalendarHeart, DoorOpen, KeyRound, Users, X, BellRing } from 'lucide-react';
+import { CalendarDays, CalendarHeart, DoorOpen, KeyRound, Map, Users, X, BellRing } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import HostCharacter from '@/components/HostCharacter';
 import { GUEST_ONLY } from '@/components/GuestOnly';
@@ -12,12 +12,13 @@ export function pitchSeen(): boolean { try { return localStorage.getItem(SEEN_KE
 export function markPitchSeen() { try { localStorage.setItem(SEEN_KEY, '1'); } catch { /* */ } }
 
 type Item = [title: string, text: string];
-interface Texts { hello: string; intro: string; dates: Item; plans: Item; entry: Item; key: Item; reminders: Item; keep: string; booked: string; more: string }
+interface Texts { hello: string; intro: string; dates: Item; daily: Item; plans: Item; entry: Item; key: Item; reminders: Item; keep: string; booked: string; more: string }
 
 export const PITCH: Record<Language, Texts> = {
   es: {
     hello: '¡Hola, soy Rocío!', intro: 'Estás viendo la guía general. Si reservas, la preparo para ti:',
     dates: ['Con tu nombre y tus fechas', 'El tiempo de tus días y, durante la estancia, los eventos de hoy y de mañana.'],
+    daily: ['Un plan para cada día', 'Visitas, eventos y dónde comer, ordenados según tus fechas.'],
     plans: ['Planes para los que venís', 'Paseos en pareja o en familia con niños, desde la puerta.'],
     entry: ['Tu llegada, paso a paso', 'Cómo entrar, con fotos, y la clave del wifi.'],
     key: ['La llave, en tu móvil', 'Tras el check-in online, abres la puerta desde la guía.'],
@@ -27,6 +28,7 @@ export const PITCH: Record<Language, Texts> = {
   en: {
     hello: 'Hi, I’m Rocío!', intro: 'This is the general guide. If you book, I’ll set it up for you:',
     dates: ['With your name and dates', 'The weather for your days and, during your stay, what’s on today and tomorrow.'],
+    daily: ['A plan for every day', 'Sights, events and places to eat, arranged around your dates.'],
     plans: ['Plans for your group', 'Walks for couples or for families with children, from the door.'],
     entry: ['Your arrival, step by step', 'How to get in, with photos, and the Wi-Fi password.'],
     key: ['The key on your phone', 'After online check-in, you open the door from the guide.'],
@@ -36,6 +38,7 @@ export const PITCH: Record<Language, Texts> = {
   fr: {
     hello: 'Bonjour, je suis Rocío !', intro: 'Voici le guide général. Si vous réservez, je le prépare pour vous :',
     dates: ['À votre nom et à vos dates', 'La météo de vos journées et, pendant le séjour, les événements du jour et du lendemain.'],
+    daily: ['Un programme pour chaque jour', 'Visites, événements et bonnes tables, organisés selon vos dates.'],
     plans: ['Des idées pour votre groupe', 'Balades en couple ou en famille avec enfants, dès la porte.'],
     entry: ['Votre arrivée, pas à pas', 'Comment entrer, avec photos, et le code wifi.'],
     key: ['La clé sur votre téléphone', 'Après le check-in en ligne, vous ouvrez la porte depuis le guide.'],
@@ -45,6 +48,7 @@ export const PITCH: Record<Language, Texts> = {
   de: {
     hello: 'Hallo, ich bin Rocío!', intro: 'Das ist der allgemeine Guide. Wenn Sie buchen, richte ich ihn für Sie ein:',
     dates: ['Mit Ihrem Namen und Ihren Daten', 'Das Wetter für Ihre Tage und während des Aufenthalts die Events von heute und morgen.'],
+    daily: ['Ein Plan für jeden Tag', 'Sehenswürdigkeiten, Events und Restaurants, passend zu Ihren Daten.'],
     plans: ['Ideen, die zu Ihnen passen', 'Spaziergänge zu zweit oder mit Kindern, direkt ab der Tür.'],
     entry: ['Ihre Ankunft, Schritt für Schritt', 'So kommen Sie hinein, mit Fotos, dazu das WLAN-Passwort.'],
     key: ['Der Schlüssel auf dem Handy', 'Nach dem Online-Check-in öffnen Sie die Tür über den Guide.'],
@@ -54,6 +58,7 @@ export const PITCH: Record<Language, Texts> = {
   it: {
     hello: 'Ciao, sono Rocío!', intro: 'Questa è la guida generale. Se prenoti, la preparo per te:',
     dates: ['Con il tuo nome e le tue date', 'Il meteo dei tuoi giorni e, durante il soggiorno, gli eventi di oggi e di domani.'],
+    daily: ['Un programma per ogni giorno', 'Visite, eventi e dove mangiare, organizzati in base alle tue date.'],
     plans: ['Idee per chi viaggia con te', 'Passeggiate in coppia o in famiglia con bambini, dalla porta.'],
     entry: ['Il tuo arrivo, passo dopo passo', 'Come entrare, con foto, e la password del wifi.'],
     key: ['La chiave sul telefono', 'Dopo il check-in online, apri la porta dalla guida.'],
@@ -63,6 +68,7 @@ export const PITCH: Record<Language, Texts> = {
   zh: {
     hello: '您好，我是 Rocío！', intro: '您现在看到的是通用指南。预订后，我会为您专门准备：',
     dates: ['显示您的姓名和日期', '入住期间的天气，以及今天和明天的活动。'],
+    daily: ['每日行程安排', '根据您的日期安排景点、活动和用餐地点。'],
     plans: ['适合您同行者的安排', '从门口出发的双人漫步或亲子路线。'],
     entry: ['一步步带您入住', '附照片的进门说明和 Wi-Fi 密码。'],
     key: ['手机就是钥匙', '完成在线登记后，即可在指南中开门。'],
@@ -72,6 +78,7 @@ export const PITCH: Record<Language, Texts> = {
   pl: {
     hello: 'Cześć, jestem Rocío!', intro: 'To jest przewodnik ogólny. Po rezerwacji przygotuję go dla Ciebie:',
     dates: ['Z Twoim imieniem i datami', 'Pogoda na Twoje dni, a podczas pobytu wydarzenia na dziś i jutro.'],
+    daily: ['Plan na każdy dzień', 'Zwiedzanie, wydarzenia i miejsca na posiłek, dopasowane do Twoich dat.'],
     plans: ['Pomysły dla Waszej grupy', 'Spacery we dwoje lub z dziećmi, prosto spod drzwi.'],
     entry: ['Przyjazd krok po kroku', 'Jak wejść, ze zdjęciami, oraz hasło Wi-Fi.'],
     key: ['Klucz w telefonie', 'Po zameldowaniu online otwierasz drzwi z przewodnika.'],
@@ -81,6 +88,7 @@ export const PITCH: Record<Language, Texts> = {
   pt: {
     hello: 'Olá, sou a Rocío!', intro: 'Este é o guia geral. Se reservar, preparo-o para si:',
     dates: ['Com o seu nome e as suas datas', 'O tempo dos seus dias e, durante a estadia, os eventos de hoje e de amanhã.'],
+    daily: ['Um plano para cada dia', 'Visitas, eventos e onde comer, organizados pelas suas datas.'],
     plans: ['Planos para quem vem', 'Passeios a dois ou em família com crianças, desde a porta.'],
     entry: ['A sua chegada, passo a passo', 'Como entrar, com fotos, e a senha do wifi.'],
     key: ['A chave no telemóvel', 'Depois do check-in online, abre a porta a partir do guia.'],
@@ -89,7 +97,7 @@ export const PITCH: Record<Language, Texts> = {
   },
 };
 
-const ITEMS = [['dates', CalendarDays], ['plans', Users], ['entry', DoorOpen], ['key', KeyRound], ['reminders', BellRing]] as const;
+const ITEMS = [['dates', CalendarDays], ['daily', Map], ['plans', Users], ['entry', DoorOpen], ['key', KeyRound], ['reminders', BellRing]] as const;
 
 export default function VisitorPitch({ open, onOpenChange, lang }: { open: boolean; onOpenChange: (open: boolean) => void; lang: Language }) {
   const P = PITCH[lang] || PITCH.en;
