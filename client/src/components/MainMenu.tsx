@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical } from 'lucide-react';
+import { Bus, Key, Wifi, MapPin, Phone, ArrowLeft, PartyPopper, BookOpen, UtensilsCrossed, Moon, Sun, GalleryVertical, Star } from 'lucide-react';
 import { useNightMode, NIGHT_LABEL } from '@/lib/theme';
 import { SiWhatsapp } from 'react-icons/si';
 import GuideDialog from '@/components/GuideDialog';
@@ -19,6 +19,7 @@ import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { Headphones, ClipboardCheck } from 'lucide-react';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
 import { stayPhase } from '@/components/Extras';
+import { REVIEW } from '@/lib/extrasI18n';
 
 const APARTMENT_ADDRESS: Record<Apartment, string> = {
   ibarra: 'Calle Conde de Ibarra, 11-13, 41004 Sevilla',
@@ -105,6 +106,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
   const goToday = (target: HomeTarget) => {
     if (target === 'checkout') { requestScrollTo('checkout'); onSelect('checkin'); }
     else if (target === 'review') { requestScrollTo('review'); onSelect('contact'); }
+    else if (target === 'departure') onSelect('transport?tab=departure');
     else onSelect(target);
   };
 
@@ -296,18 +298,22 @@ function NightToggle({ lang }: { lang: string }) {
 
 /* ───────── Portada: nombre, tiempo y mapa; buscador a la izquierda y Rocío (audioguías) a la derecha ───────── */
 
-type HomeTarget = 'llegada' | TodayTarget;
+type HomeTarget = 'llegada' | 'departure' | TodayTarget;
+
+const DEPARTURE_LABEL: Record<Language, string> = { es: 'Transporte de salida', en: 'Departure transport', fr: 'Transport pour le départ', de: 'Transport zur Abreise', it: 'Trasporto per la partenza', zh: '离开时的交通', pl: 'Transport na wyjazd', pt: 'Transporte de saída' };
 
 const SHORTCUT = 'flex-1 min-w-0 min-h-12 [@media(min-height:621px)_and_(max-height:700px)]:min-h-10 [@media(max-height:620px)]:min-h-9 flex items-center gap-2 rounded-2xl shadow-sm px-2.5 py-1 text-left text-sm [@media(max-height:620px)]:text-[13px] sm:text-base font-bold leading-tight [@media(max-height:620px)]:leading-none focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/50 [&_svg]:shrink-0';
 const ORANGE = `${SHORTCUT} bg-primary text-primary-foreground`;
 
-/** Accesos de la portada: el tiempo día a día y, debajo, la ubicación y «Planifica tu llegada» (o «Hoy», desde el día de llegada). */
+/** Accesos de la portada: el tiempo día a día y, debajo, la ubicación y «Planifica tu llegada» (o «Hoy», desde el día de llegada).
+ * El día de salida se añade otra fila: el transporte de salida y «¿Cómo ha ido?», que lleva a la reseña en Contacto. */
 function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: Language; onGo: (target: HomeTarget) => void }) {
   const phase = stayPhase();
   const showArrival = phase === 'before' || (phase === 'unknown' && !arrivalPrepComplete());
   return (
     <div className="space-y-1.5 sm:space-y-3 w-full max-w-2xl sm:max-w-none mx-auto" data-testid="home-shortcuts">
-      <WeatherStrip apartment={apartment} lang={lang} />
+      {/* El último día, en pantallas muy bajas, el tiempo deja su sitio a la fila de la salida. */}
+      <div className={phase === 'lastDay' ? '[@media(max-height:620px)]:hidden' : ''}><WeatherStrip apartment={apartment} lang={lang} /></div>
       <div className="flex gap-1.5 sm:gap-4">
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APARTMENT_ADDRESS[apartment])}`}
@@ -327,6 +333,18 @@ function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: 
         )}
         <TodayButton apartment={apartment} lang={lang} onGo={onGo} className={ORANGE} />
       </div>
+      {phase === 'lastDay' && (
+        <div className="flex gap-1.5 sm:gap-4" data-testid="last-day-shortcuts">
+          <button type="button" onClick={() => onGo('departure')} className={ORANGE} data-testid="button-departure-transport">
+            <Bus className="w-6 h-6" />
+            <span className="flex-1 min-w-0">{DEPARTURE_LABEL[lang] || DEPARTURE_LABEL.en}</span>
+          </button>
+          <button type="button" onClick={() => onGo('review')} className={ORANGE} data-testid="button-how-was-it">
+            <Star className="w-6 h-6 fill-current" />
+            <span className="flex-1 min-w-0">{(REVIEW[lang] || REVIEW.en).title}</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

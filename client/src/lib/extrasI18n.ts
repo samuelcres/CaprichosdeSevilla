@@ -187,7 +187,7 @@ export const WEATHER: L6<{ chip: string; city: string; soon: string; title: stri
 
 /* ---------- Reseña ---------- */
 export const REVIEW: L6<{ title: string; text: string; google: string; googleHint: string; other: string }> = {
-  es: { title: '¿Qué tal tu estancia?', text: '¿Te ha gustado? Cuéntalo en Google, nos ayuda muchísimo ⭐ ¡Solo te lleva un minuto, gracias!', google: 'Contarlo en Google', googleHint: 'Se abre Google con las estrellas listas para puntuar.', other: 'O en la plataforma donde reservaste:' },
+  es: { title: '¿Cómo ha ido?', text: '¿Te ha gustado? Cuéntalo en Google, nos ayuda muchísimo ⭐ ¡Solo te lleva un minuto, gracias!', google: 'Contarlo en Google', googleHint: 'Se abre Google con las estrellas listas para puntuar.', other: 'O en la plataforma donde reservaste:' },
   en: { title: 'How was your stay?', text: 'Did you like it? Tell others on Google, it helps us so much ⭐ It only takes a minute, thank you!', google: 'Share it on Google', googleHint: 'Google opens with the stars ready to rate.', other: 'Or on the platform where you booked:' },
   fr: { title: 'Comment s’est passé votre séjour ?', text: 'Vous avez aimé ? Racontez-le sur Google, cela nous aide énormément ⭐ Une minute suffit, merci !', google: 'Le raconter sur Google', googleHint: 'Google s’ouvre avec les étoiles prêtes à noter.', other: 'Ou sur la plateforme de réservation :' },
   de: { title: 'Wie war Ihr Aufenthalt?', text: 'Hat es Ihnen gefallen? Erzählen Sie es auf Google, das hilft uns sehr ⭐ Es dauert nur eine Minute, danke!', google: 'Auf Google erzählen', googleHint: 'Google öffnet sich direkt mit den Sternen zum Bewerten.', other: 'Oder auf der Buchungsplattform:' },

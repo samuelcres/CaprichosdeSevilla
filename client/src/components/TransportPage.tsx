@@ -8,6 +8,7 @@ import {
 import { Apartment, Language } from '@/lib/i18n';
 import TripLine, { TripWays, type TransportPlace, type TransportTab } from './TripLine';
 import FlightCard from './FlightCard';
+import { stayPhase } from './Extras';
 import WalkRoutes, { WalksTeaser } from './WalkRoutes';
 import { TransportCredits } from './TransportPhotos';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
@@ -90,7 +91,9 @@ export default function TransportPage({ onBack, onHome, apartment, t, currentLan
   const [activeTab, setActiveTab] = useState<TransportTab>(() => {
     // ?tab=movearound (enlaces desde el buscador y Visitas)
     const tab = new URLSearchParams(window.location.search).get('tab');
-    return tab === 'movearound' || tab === 'departure' ? tab : 'arrival';
+    if (tab === 'movearound' || tab === 'departure') return tab;
+    // El día de salida se abre directamente en Salida.
+    return stayPhase() === 'lastDay' ? 'departure' : 'arrival';
   });
   const [place, setPlace] = useState<TransportPlace>('airport');
   const [driverText, setDriverText] = useState<string | null>(null);
