@@ -342,6 +342,12 @@ export function stayPhase(today: Date = new Date()): StayPhase {
   } catch { return 'unknown'; }
 }
 
+/** Víspera de la salida (en estancias de una noche, el propio día de llegada). */
+export function isDepartureEve(today: Date = new Date()): boolean {
+  const phase = stayPhase(today);
+  return (phase === 'arrival' || phase === 'during') && stayPhase(addDays(today, 1)) === 'lastDay';
+}
+
 // Fechas de la estancia para mostrar (p. ej. «30 ene – 2 feb»), o null si el enlace no las traía.
 /** Fechas de la estancia para un mensaje al anfitrión: «27/12/2026 – 30/12/2026». */
 export function stayDates(): string | null {

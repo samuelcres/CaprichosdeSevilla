@@ -72,7 +72,7 @@ export default function PlansButton({ lang, apartment, className }: { lang: Lang
       <button type="button" onClick={() => setOpen(true)} className={className} data-testid="button-today">
         <span className="flex-1 min-w-0">
           {T.title}{' '}
-          <span className="text-xs sm:text-sm font-medium leading-tight">{T.cta}</span>
+          <span data-cta className="text-xs sm:text-sm font-medium leading-tight">{T.cta}</span>
           <span className="flex items-center gap-1 text-xs sm:text-sm font-medium leading-tight" data-testid="today-events-count">
             <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />{events && total > 0 ? U.count(total) : U.eventsToday}
           </span>
