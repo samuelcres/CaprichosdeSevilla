@@ -17,7 +17,7 @@ import { getMenuView, saveMenuView, VIEW_LABEL, type MenuView } from '@/lib/menu
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
 import { Headphones, ClipboardCheck } from 'lucide-react';
-import VisitorNotice from '@/components/VisitorNotice';
+import VisitorNotice, { openPitch } from '@/components/VisitorNotice';
 import { GUIDE_TITLE } from '@/lib/guideTitle';
 import { isGuest } from '@/lib/guestAccess';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
@@ -257,7 +257,7 @@ export default function MainMenu({ options, onSelect, onBack, apartment, apartme
         currentLanguage={currentLanguage}
         apartment={apartment}
         onNavigate={(id) => onSelect(id)}
-        onReplayHost={() => { setGuideOpen(false); window.setTimeout(() => setHostOpen(true), 250); }}
+        onReplayHost={() => { setGuideOpen(false); window.setTimeout(() => (isGuest() ? setHostOpen(true) : openPitch()), 250); }}
       />
 
       <InstallBanner lang={currentLanguage} />
