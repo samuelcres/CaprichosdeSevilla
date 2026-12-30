@@ -273,14 +273,6 @@ export const translations = {
       copy: 'Copiar',
       copied: 'Copiado',
       scanQR: 'O escanea el código QR',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Comer y Visitar',
@@ -730,14 +722,6 @@ export const translations = {
       copy: 'Copy',
       copied: 'Copied',
       scanQR: 'Or scan QR code',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Eat & Visit',
@@ -1187,14 +1171,6 @@ export const translations = {
       copy: 'Copier',
       copied: 'Copié',
       scanQR: 'Ou scanner le code QR',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Manger et Visiter',
@@ -1644,14 +1620,6 @@ export const translations = {
       copy: 'Kopieren',
       copied: 'Kopiert',
       scanQR: 'Oder QR-Code scannen',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Essen & Entdecken',
@@ -2101,14 +2069,6 @@ export const translations = {
       copy: 'Copia',
       copied: 'Copiato',
       scanQR: 'O scansiona il codice QR',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Mangiare e Visitare',
@@ -2558,14 +2518,6 @@ export const translations = {
       copy: '复制',
       copied: '已复制',
       scanQR: '或扫描二维码',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: '美食与游览',
@@ -3015,14 +2967,6 @@ export const translations = {
       copy: 'Kopiuj',
       copied: 'Skopiowano',
       scanQR: 'Albo zeskanuj kod QR',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Jedzenie i zwiedzanie',
@@ -3472,14 +3416,6 @@ export const translations = {
       copy: 'Copiar',
       copied: 'Copiado',
       scanQR: 'Ou leia o código QR',
-      ibarra: {
-        ssid: 'REDWIFI_DCCZ',
-        password: 'SCAZ94sb7xQNNGPd',
-      },
-      quevedo: {
-        ssid: 'REDWIFI_uSGd',
-        password: 'TtdzDQ9DR4DcRkES',
-      },
     },
     tourism: {
       title: 'Comer e visitar',

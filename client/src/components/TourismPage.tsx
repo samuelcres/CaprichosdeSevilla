@@ -19,6 +19,7 @@ import { SEVILLA_LISTS, ZONE_LABEL, type SevillaZone } from '@/lib/sevillaRecs';
 import { Home, Loader2, MapPinned, Sunrise, Building2, Lightbulb } from 'lucide-react';
 const PlacesMap = lazy(() => import('./PlacesMap'));
 import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
+import PersonalPicks from './PersonalPicks';
 import FastFoodCard, { fastFoodLabels } from './FastFoodCard';
 import { TicketsAndWalks, BarrioPanel } from './Extras';
 import { BARRIO, localizeTicketUrl } from '@/lib/extrasI18n';
@@ -546,6 +547,7 @@ export default function TourismPage({ onBack, onHome, apartment, t, currentLangu
       />
 
       <div className="relative z-10 max-w-4xl mx-auto p-4 md:p-6 space-y-6">
+        <PersonalPicks apartment={apartment} lang={currentLanguage} />
         <div className="grid grid-cols-6 sm:flex gap-1.5 sm:gap-2 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl">
           <Button
             variant={activeTab === 'restaurants' ? 'default' : 'ghost'}

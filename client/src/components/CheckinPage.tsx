@@ -4,6 +4,8 @@ import { ArrivalTimeCard, LockCard, CheckoutCard, consumeScrollTarget } from './
 import { ARRIVAL, registrationDone } from '@/lib/arrivalContent';
 import { useLocation } from 'wouter';
 import { ClipboardCheck } from 'lucide-react';
+import GuestOnly from './GuestOnly';
+import { isGuest } from '@/lib/guestAccess';
 import DigitalKeyCard from './DigitalKeyCard';
 import { APT_NAME, DOOR_STEP, baintexStepImage } from '@/lib/doorStep';
 import { Card, CardContent } from '@/components/ui/card';
@@ -43,6 +45,7 @@ interface CheckinPageProps {
 export default function CheckinPage({ onBack, onHome, apartment, t, currentLanguage, onLanguageChange }: CheckinPageProps) {
   const steps = apartment === 'ibarra' ? t.checkin.ibarra : t.checkin.quevedo;
   useEffect(() => { consumeScrollTarget(); }, []);
+  const guest = isGuest(); // sin el enlace personal no se enseñan los pasos de acceso
   const [zoom, setZoom] = useState<number | null>(null);
   const [, setLocation] = useLocation();
 
@@ -143,9 +146,9 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           </div>
         </div>
 
-        <DigitalKeyCard lang={currentLanguage} apartment={apartment} />
+        {guest ? <DigitalKeyCard lang={currentLanguage} apartment={apartment} /> : <GuestOnly what="access" apartment={apartment} lang={currentLanguage} />}
 
-        {!registrationDone() && (
+        {guest && !registrationDone() && (
           <button
             type="button"
             onClick={() => setLocation('/llegada')}
@@ -158,10 +161,10 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           </button>
         )}
 
-        <ArrivalTimeCard apartment={apartment} lang={currentLanguage} />
+        {guest && <ArrivalTimeCard apartment={apartment} lang={currentLanguage} />}
 
         {/* Pasos: foto a la izquierda y texto a la derecha, con línea de progreso */}
-        <ol id="checkin-steps" className="relative space-y-3 scroll-mt-24" data-testid="checkin-steps">
+        {guest && <ol id="checkin-steps" className="relative space-y-3 scroll-mt-24" data-testid="checkin-steps">
           {allSteps.map((step, index) => (
             <li key={index} className="relative" data-testid={`card-step-${index + 1}`}>
               {index < allSteps.length - 1 && (
@@ -228,7 +231,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
               </div>
             </li>
           ))}
-        </ol>
+        </ol>}
 
         {/* Foto ampliada */}
         {zoom !== null && stepImages[zoom] && createPortal(
@@ -275,7 +278,7 @@ export default function CheckinPage({ onBack, onHome, apartment, t, currentLangu
           document.body
         )}
 
-        <LockCard lang={currentLanguage} apartment={apartment} />
+        {guest && <LockCard lang={currentLanguage} apartment={apartment} />}
 
         <CheckoutCard apartment={apartment} lang={currentLanguage} />
 

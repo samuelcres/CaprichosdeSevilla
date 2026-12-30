@@ -1,6 +1,9 @@
 // Buscador de la guía: índice de todo el contenido de la app (en el idioma del
 // huésped y solo de su apartamento) y búsqueda tolerante a acentos y sinónimos.
 // Funciona sin conexión; la respuesta redactada la añade /api/ask si está disponible.
+import { isGuest } from '@/lib/guestAccess';
+import { GUEST_ONLY } from '@/components/GuestOnly';
+import { knownWifi } from '@/lib/wifiAccess';
 import { translations, Language, Apartment } from '@/lib/i18n';
 import { ibarraRestaurants, quevedoRestaurants, restaurantText } from '@/lib/restaurantData';
 import { ibarraFastFood, quevedoFastFood } from '@/lib/fastFoodData';
@@ -120,6 +123,8 @@ function flattenTranslations(lang: Language, apartment: Apartment, docs: SearchD
     for (const [key, value] of Object.entries(node)) {
       // solo el apartamento del huésped (claves como quevedo, stopQuevedo, quevedoInfo…)
       if (key.toLowerCase().includes(other)) continue;
+      // pasos de acceso: solo con el enlace personal
+      if (path[0] === 'checkin' && /^step\d$/.test(key) && !isGuest()) continue;
       // ya se indexan aparte, con más detalle
       if (key === 'visitItems' || key === 'recommendedDishes') continue;
       if (typeof value === 'string') {
@@ -149,13 +154,14 @@ function flattenTranslations(lang: Language, apartment: Apartment, docs: SearchD
   }
 
   const w = root.wifi;
-  const cred = w?.[apartment];
-  if (cred) {
+  const cred = knownWifi(apartment);
+  if (w) {
     docs.push({
       id: 'wifi:credentials',
       section: 'wifi',
       title: w.title,
-      text: `${w.password}: ${cred.password}. ${w.network}: ${cred.ssid}.`,
+      // sin el enlace personal no hay clave: el resultado lleva a la página, que explica cómo verla
+      text: cred ? `${w.password}: ${cred.password} · ${w.network}: ${cred.ssid}` : isGuest() ? `${w.password}. ${w.network}.` : (GUEST_ONLY[lang] ?? GUEST_ONLY.en).wifi,
     });
   }
 }
@@ -319,7 +325,7 @@ interface Prepared {
 const cache = new Map<string, Prepared[]>();
 
 function prepared(lang: Language, apartment: Apartment): Prepared[] {
-  const key = `${lang}:${apartment}`;
+  const key = `${lang}:${apartment}:${isGuest()}:${knownWifi(apartment)?.password ?? ''}`;
   let p = cache.get(key);
   if (!p) {
     p = buildIndex(lang, apartment).map((doc) => ({

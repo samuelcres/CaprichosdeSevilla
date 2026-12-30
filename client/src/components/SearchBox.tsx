@@ -4,6 +4,7 @@ import { Search, Sparkles, ArrowRight, Loader2, X, Headphones, Clock } from 'luc
 import { SiWhatsapp } from 'react-icons/si';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Language, Apartment } from '@/lib/i18n';
+import { loadWifi } from '@/lib/wifiAccess';
 import type { SearchHit, SearchSection } from '@/lib/search';
 
 // El índice de búsqueda (todos los textos de la guía) se descarga al abrir el buscador.
@@ -98,6 +99,7 @@ export default function SearchBox({ apartment, lang }: { apartment: Apartment; l
   // resultados de la guía mientras se escribe (instantáneo, sin conexión)
   const [ready, setReady] = useState(!!searchFn);
   useEffect(() => { if (!ready) loadSearch().then(() => setReady(true)); }, [ready]);
+  useEffect(() => { loadWifi(apartment); }, [apartment]); // para responder con la clave a los huéspedes
   const hits = useMemo(() => (searchFn ? searchFn(query, lang, apartment, 8) : []), [query, lang, apartment, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // respuesta redactada al enviar la pregunta

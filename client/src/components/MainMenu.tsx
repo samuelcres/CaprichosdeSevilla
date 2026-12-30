@@ -16,7 +16,9 @@ import ListMenu from '@/components/ListMenu';
 import { getMenuView, saveMenuView, VIEW_LABEL, type MenuView } from '@/lib/menuView';
 import HostCharacter from '@/components/HostCharacter';
 import { AUDIO_UI } from '@/lib/audioguiasContent';
-import { Headphones, ClipboardCheck } from 'lucide-react';
+import { Headphones, ClipboardCheck, CalendarHeart } from 'lucide-react';
+import { GUEST_ONLY } from '@/components/GuestOnly';
+import { isGuest, RESERVE_URL } from '@/lib/guestAccess';
 import { ARRIVAL, arrivalPrepComplete } from '@/lib/arrivalContent';
 import { isDepartureEve, stayPhase } from '@/components/Extras';
 import { REVIEW } from '@/lib/extrasI18n';
@@ -330,7 +332,13 @@ function HomeShortcuts({ apartment, lang, onGo }: { apartment: Apartment; lang: 
           <MapPin className="w-6 h-6 text-primary" />
           {LOCATION_LABEL[lang] || LOCATION_LABEL.en}
         </a>
-        {showArrival && (
+        {!isGuest() && (
+          <a href={RESERVE_URL} target="_blank" rel="noopener noreferrer" className={ORANGE} data-testid="button-reserve">
+            <CalendarHeart className="w-6 h-6" />
+            {(GUEST_ONLY[lang] || GUEST_ONLY.en).reserve}
+          </a>
+        )}
+        {isGuest() && showArrival && (
           <button type="button" onClick={() => onGo('llegada')} className={ORANGE} data-testid="button-arrival-prep">
             <ClipboardCheck className="w-6 h-6" />
             {(ARRIVAL[lang] || ARRIVAL.en).title}

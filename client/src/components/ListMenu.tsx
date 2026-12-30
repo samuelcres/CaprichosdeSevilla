@@ -1,7 +1,8 @@
 import '@fontsource/fraunces/latin-700.css';
 import heroPhoto from '@assets/menu/portada-triana.webp';
 import type { Chapter } from '@/components/ScrollMenu';
-import { GUEST_WALKS, guestAudience } from '@/lib/guests';
+import { isGuest } from '@/lib/guestAccess';
+import { GUEST_FOOD, GUEST_WALKS, guestAudience } from '@/lib/guests';
 import type { Apartment, Language } from '@/lib/i18n';
 
 type Subtitles = Record<string, string> & { welcome: string; wifiIbarra: string };
@@ -57,6 +58,7 @@ export default function ListMenu({ options, apartment, apartmentName, lang, onSe
   const subtitle = (id: string) => (
     id === 'wifi' && apartment === 'ibarra' ? T.wifiIbarra
     : id === 'transport' && audience ? GUEST_WALKS[audience][lang].menu
+    : id === 'tourism' && audience && isGuest() ? GUEST_FOOD[audience][lang]
     : T[id]
   );
 

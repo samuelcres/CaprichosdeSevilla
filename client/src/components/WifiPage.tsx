@@ -1,7 +1,12 @@
 import { Router as RouterIcon } from 'lucide-react';
-import { IssuesCard, RouterPanel, ROUTER_TAB_KEY } from './StayHelp';
+import { SiWhatsapp } from 'react-icons/si';
+import { IssuesCard, RouterPanel, ROUTER_TAB_KEY, waMessage } from './StayHelp';
 import { STAY_HELP } from '@/lib/stayHelpContent';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import qrcode from 'qrcode-generator';
+import GuestOnly from './GuestOnly';
+import { isGuest } from '@/lib/guestAccess';
+import { loadWifi, type Wifi as WifiData } from '@/lib/wifiAccess';
 import PageHeader from './PageHeader';
 import { Copy, Check, Wifi, AirVent, WashingMachine, QrCode, CookingPot, Tv } from 'lucide-react';
 import { AC, WASHER, UI, APARTMENT_APPLIANCES } from '@/lib/applianceGuides';
@@ -10,10 +15,19 @@ import { QV_WASHER, QV_KITCHEN, QV_TV, QV_CONTROLS } from '@/lib/quevedoGuides';
 import { AcPanel, WasherPanel, KitchenPanel, QuevedoKitchenPanel, QvWasherControls, TvPanel, qvWasherPhoto, qvWasherPanelPhoto, qvTvPhoto } from './ApplianceGuides';
 import { Apartment, Language } from '@/lib/i18n';
 import { useToast } from '@/hooks/use-toast';
-import qrIbarraUrl from '@assets/QR Ibarra_1759701422984.png';
-import qrQuevedoUrl from '@assets/QR Quevedo.png';
 import ibarraImageUrl from '@assets/FotoIbarra_1759702831594.webp';
 import quevedoImageUrl from '@assets/FotoQuevedo_1759702831586.webp';
+
+const WIFI_FAIL: Record<Language, { text: string; retry: string; msg: string }> = {
+  es: { text: 'No hemos podido cargar la clave. Comprueba que tienes datos móviles.', retry: 'Reintentar', msg: 'No puedo ver la clave del wifi en la guía. ¿Me la podéis enviar?' },
+  en: { text: 'We couldn’t load the password. Check that you have mobile data.', retry: 'Try again', msg: 'I can’t see the Wi-Fi password in the guide. Could you send it to me?' },
+  fr: { text: 'Impossible de charger le code. Vérifiez vos données mobiles.', retry: 'Réessayer', msg: 'Je ne vois pas le code wifi dans le guide. Pouvez-vous me l’envoyer ?' },
+  de: { text: 'Das Passwort konnte nicht geladen werden. Prüfen Sie Ihre mobilen Daten.', retry: 'Erneut versuchen', msg: 'Ich sehe das WLAN-Passwort im Guide nicht. Können Sie es mir schicken?' },
+  it: { text: 'Non siamo riusciti a caricare la password. Controlla i dati mobili.', retry: 'Riprova', msg: 'Non vedo la password del wifi nella guida. Potete inviarmela?' },
+  zh: { text: '无法加载密码。请检查手机网络。', retry: '重试', msg: '我在指南中看不到 Wi-Fi 密码，可以发给我吗？' },
+  pl: { text: 'Nie udało się wczytać hasła. Sprawdź dane komórkowe.', retry: 'Spróbuj ponownie', msg: 'Nie widzę hasła Wi-Fi w przewodniku. Czy możecie mi je przesłać?' },
+  pt: { text: 'Não conseguimos carregar a senha. Verifique os dados móveis.', retry: 'Tentar novamente', msg: 'Não vejo a senha do wifi no guia. Podem enviá-la?' },
+};
 
 interface WifiPageProps {
   onBack: () => void;
@@ -46,8 +60,26 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
     { id: 'router' as const, label: (STAY_HELP[currentLanguage] || STAY_HELP.en).routerTab, icon: RouterIcon },
   ];
 
-  const wifiData = apartment === 'ibarra' ? t.wifi.ibarra : t.wifi.quevedo;
-  const qrCode = apartment === 'ibarra' ? qrIbarraUrl : qrQuevedoUrl;
+  // undefined: cargando · null: no se ha podido leer
+  const guest = isGuest();
+  const [wifiData, setWifiData] = useState<WifiData | null | undefined>(undefined);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!guest) return;
+    let alive = true;
+    setWifiData(undefined);
+    loadWifi(apartment).then((w) => { if (alive) setWifiData(w); });
+    return () => { alive = false; };
+  }, [apartment, guest, attempt]);
+  const F = WIFI_FAIL[currentLanguage] || WIFI_FAIL.en;
+  const qrCode = useMemo(() => {
+    if (!wifiData) return '';
+    const esc = (s: string) => s.replace(/([\\;,:"])/g, '\\$1');
+    const qr = qrcode(0, 'M');
+    qr.addData(`WIFI:T:WPA;S:${esc(wifiData.ssid)};P:${esc(wifiData.password)};;`);
+    qr.make();
+    return qr.createDataURL(6, 12);
+  }, [wifiData]);
 
   const copyValue = async (value: string, key: 'ssid' | 'password') => {
     try {
@@ -105,7 +137,21 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
           </div>
         )}
 
-        {tab === 'wifi' && (
+        {tab === 'wifi' && !guest && <GuestOnly what="wifi" apartment={apartment} lang={currentLanguage} />}
+        {tab === 'wifi' && guest && !wifiData && (
+          <section className="rounded-2xl bg-white border border-border shadow-sm p-4 min-h-32 flex flex-col items-center justify-center gap-3 text-center" aria-live="polite" data-testid="panel-wifi-status">
+            {wifiData === undefined
+              ? <span className="w-8 h-8 rounded-full border-4 border-primary/30 border-t-primary animate-spin" />
+              : (
+                <>
+                  <p className="text-sm text-foreground">{F.text}</p>
+                  <button type="button" onClick={() => setAttempt((n) => n + 1)} className="min-h-11 rounded-xl bg-primary/10 text-primary font-semibold text-sm px-5" data-testid="button-wifi-retry">{F.retry}</button>
+                  <a href={waMessage(apartment, currentLanguage, F.msg)} target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center gap-2 rounded-xl bg-green-600 text-white font-semibold text-sm px-5"><SiWhatsapp className="w-4 h-4" />WhatsApp</a>
+                </>
+              )}
+          </section>
+        )}
+        {tab === 'wifi' && wifiData && (
           <section className="rounded-2xl bg-white border border-border shadow-sm p-4 space-y-3" data-testid="panel-wifi">
             {[
               { label: t.wifi.network, value: wifiData.ssid, key: 'ssid' as const },

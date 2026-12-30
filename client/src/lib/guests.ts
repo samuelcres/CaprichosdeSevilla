@@ -20,6 +20,12 @@ export function guestAudience(): Audience | null {
   return n === 2 ? 'parejas' : n >= 3 ? 'familias' : null;
 }
 
+/** Frase de «Comer y visitar» en la portada. Corta: en el móvil no puede pasar de una línea. */
+export const GUEST_FOOD: Record<Audience, Record<Language, string>> = {
+  parejas: { es: 'Tapas y planes para dos', en: 'Tapas and plans for two', fr: 'Tapas et idées à deux', de: 'Tapas und Ideen zu zweit', it: 'Tapas e idee per due', zh: '小吃与双人推荐', pl: 'Tapas i pomysły dla dwojga', pt: 'Tapas e planos a dois' },
+  familias: { es: 'Tapas y planes en familia', en: 'Tapas and family plans', fr: 'Tapas et idées en famille', de: 'Tapas und Familienideen', it: 'Tapas e idee in famiglia', zh: '小吃与家庭推荐', pl: 'Tapas i pomysły dla rodzin', pt: 'Tapas e planos em família' },
+};
+
 interface WalkLabels { menu: string; walks: string }
 /** `menu`: frase de Transporte en la portada. `walks`: nombre de los paseos dentro de Transporte. */
 export const GUEST_WALKS: Record<Audience, Record<Language, WalkLabels>> = {

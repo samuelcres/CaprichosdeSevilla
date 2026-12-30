@@ -6,6 +6,8 @@ import '@/lib/reservation';
 import '@/lib/digitalKey';
 // Hora de llegada que ya dio el huésped (?hora= o detrás de la llave).
 import '@/lib/arrivalTime';
+// Enlace personal y clave de huésped (?acceso=): después de la reserva y la llave, que consulta.
+import '@/lib/guestAccess';
 // Vista del menú (?vista=): también se lee antes de la redirección.
 import '@/lib/menuView';
 
