@@ -118,20 +118,21 @@ export default function WifiPage({ onBack, onHome, apartment, t, currentLanguage
       />
 
       <div className="relative z-10 max-w-2xl mx-auto p-4 md:p-6 space-y-4">
+        {/* Etiquetas largas (Waschmaschine, Klimaanlage): con 6 pestañas, dos filas; con 5, ancho según el texto */}
         {tabs.length > 1 && (
-          <div className="grid gap-1.5 p-1.5 bg-white/90 border border-border shadow-sm rounded-xl" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }} data-testid="apartment-tabs">
+          <div className={`${tabs.length > 5 ? 'grid grid-cols-[repeat(3,auto)] sm:grid-cols-6 gap-1.5' : 'flex gap-1 min-[360px]:gap-1.5'} p-1.5 bg-white/90 border border-border shadow-sm rounded-xl`} data-testid="apartment-tabs">
             {tabs.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
-                className={`flex flex-col items-center justify-center gap-1 rounded-lg py-2 px-1 text-xs leading-tight text-center min-h-14 transition-colors ${
+                className={`flex flex-1 basis-auto flex-col items-center justify-center gap-1 rounded-lg py-2 px-0.5 min-[360px]:px-1 text-xs leading-tight text-center min-h-14 transition-colors ${
                   tab === id ? 'bg-primary text-primary-foreground shadow-sm font-semibold' : 'text-foreground hover:bg-muted'
                 }`}
                 data-testid={`tab-${id}`}
               >
                 <Icon className="w-5 h-5" />
-                {label}
+                {id === 'wifi' ? <span className="whitespace-nowrap">{label}</span> : label}
               </button>
             ))}
           </div>
