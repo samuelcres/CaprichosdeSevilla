@@ -1,7 +1,8 @@
 import type { Language } from '@/lib/i18n';
 
 // Dos formas de ver el menú principal: una lista con todo (list) o una sección cada vez (scroll).
-// Se empieza por la lista; el huésped puede cambiar y se recuerda su elección.
+// Al abrir la guía se empieza siempre por la lista; si el huésped cambia, se recuerda solo mientras no cierre la pestaña
+// (Samuel, 31 dic 2026: antes quedaba guardado en el móvil y la siguiente guía se abría en modo scroll).
 export type MenuView = 'list' | 'scroll';
 
 const VIEW_KEY = 'cs.menuView';
@@ -16,10 +17,10 @@ const toView = (v: string | null): MenuView | null =>
 let current: MenuView = (() => {
   const fromUrl = toView(new URLSearchParams(window.location.search).get('vista'));
   if (fromUrl) { store(fromUrl); return fromUrl; }
-  try { return toView(localStorage.getItem(VIEW_KEY)) ?? 'list'; } catch { return 'list'; }
+  try { localStorage.removeItem(VIEW_KEY); return toView(sessionStorage.getItem(VIEW_KEY)) ?? 'list'; } catch { return 'list'; }
 })();
 
-function store(view: MenuView) { try { localStorage.setItem(VIEW_KEY, view); } catch { /* */ } }
+function store(view: MenuView) { try { sessionStorage.setItem(VIEW_KEY, view); } catch { /* */ } }
 
 export function getMenuView(): MenuView { return current; }
 export function saveMenuView(view: MenuView) { current = view; store(view); }
